@@ -1,6 +1,13 @@
 # INF6150-Projet
 
+## Pré-requis
+- Node.js (https://nodejs.org)
 
+## Installation
+```bash
+npm install
+npm start
+```
 
 ## Getting started
 
