@@ -1,6 +1,7 @@
 import './App.css'
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
-
+import Accueil from './pages/accueil/Accueil'
+import Authentification from './pages/authentification/Authentification'
 
 function App() {
   return (
