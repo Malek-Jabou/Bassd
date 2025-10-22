@@ -1,0 +1,19 @@
+.conteneur-erreur {
+  height: 3rem;
+}
+
+.texte-blanc {
+  color: var(--blanc-texte);
+}
+
+.texte-gris {
+  color: var(--gris-texte);
+}
+
+.background-form{
+  background: radial-gradient(circle,rgba(126, 122, 130, 1) 0%, rgba(30, 30, 30, 1) 119%);;
+}
+
+.bouton-connexion {
+  background: rgba(62, 39, 82, 1)
+}
