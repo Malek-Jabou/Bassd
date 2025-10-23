@@ -11,7 +11,7 @@
 }
 
 .background-form{
-  background: radial-gradient(circle,rgba(126, 122, 130, 1) 0%, rgba(30, 30, 30, 1) 119%);;
+  background: var(--blanc-texte);
 }
 
 .bouton-connexion {
