@@ -108,4 +108,10 @@ Albums_Musiques "0..*" -- "1" Musiques
 Musiques "1" -- "0..*" Musiques_Genres
 Musiques_Genres "0..*" -- "1" GenresMusicaux
 
+note right of Utilisateurs
+Les utilisateurs ont un rôle bien défini
+(auditeur ou artiste). Un utilisateur artiste peut
+faire des manipulations sur les tables de musique, etc.
+end note
+
 @enduml
