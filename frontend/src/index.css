@@ -11,9 +11,18 @@
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  --blanc-texte: #F1F1F1;
-  --gris-texte: #707070;
+  --blanc: #F1F1F1;
+  --gris: #707070;
 }
+
+.blanc {
+  color: var(--blanc);
+}
+
+.gris {
+  color: var(--gris);
+}
+
 
 a {
   font-weight: 500;

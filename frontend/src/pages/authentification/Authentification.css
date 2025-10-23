@@ -2,16 +2,8 @@
   height: 3rem;
 }
 
-.texte-blanc {
-  color: var(--blanc-texte);
-}
-
-.texte-gris {
-  color: var(--gris-texte);
-}
-
 .background-form{
-  background: var(--blanc-texte);
+  background: var(--blanc);
 }
 
 .bouton-connexion {
