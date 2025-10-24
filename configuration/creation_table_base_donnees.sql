@@ -55,9 +55,9 @@ CREATE TABLE IF NOT EXISTS albums (
   id_album INTEGER PRIMARY KEY,
   id_artiste INTEGER NOT NULL,
   titre TEXT NOT NULL,
+  type TEXT NOT NULL CHECK(type in ('single', 'microalbum', 'album', 'compilation')),
   date_publication DATE NOT NULL,
   chemin_image TEXT NOT NULL,
-  type TEXT NOT NULL CHECK(type in ('single', 'microalbum', 'album', 'compilation')),
   FOREIGN KEY (id_artiste) REFERENCES utilisateurs(id_utilisateur)
 );
 
