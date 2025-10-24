@@ -22,9 +22,9 @@ CREATE TABLE IF NOT EXISTS musiques (
 CREATE TABLE IF NOT EXISTS profils (
   id_profil INTEGER PRIMARY KEY,
   id_utilisateur INTEGER NOT NULL,
-  id_derniere_chanson_jouee INTEGER NOT NULL,
-  biographie TEXT NOT NULL,
-  pays TEXT NOT NULL,
+  id_derniere_chanson_jouee INTEGER,
+  biographie TEXT,
+  pays TEXT,
   date_creation_compte DATE NOT NULL,
   FOREIGN KEY (id_utilisateur) REFERENCES utilisateurs(id_utilisateur) ON DELETE CASCADE,
   FOREIGN KEY (id_derniere_chanson_jouee) REFERENCES musiques(id_musique) ON DELETE CASCADE
@@ -43,11 +43,11 @@ CREATE TABLE IF NOT EXISTS listes_lecture (
   id_liste_lecture INTEGER PRIMARY KEY,
   id_utilisateur INTEGER NOT NULL,
   nom_liste TEXT NOT NULL,
-  description_liste TEXT NOT NULL,
+  description_liste TEXT,
   nom_createur TEXT NOT NULL,
   date_creation DATE NOT NULL,
   est_publique BOOLEAN NOT NULL,
-  chemin_image TEXT NOT NULL,
+  chemin_image TEXT,
   FOREIGN KEY (id_utilisateur) REFERENCES utilisateurs(id_utilisateur) ON DELETE CASCADE
 );
 
@@ -57,7 +57,7 @@ CREATE TABLE IF NOT EXISTS albums (
   titre TEXT NOT NULL,
   type TEXT NOT NULL CHECK(type in ('single', 'microalbum', 'album', 'compilation')),
   date_publication DATE NOT NULL,
-  chemin_image TEXT NOT NULL,
+  chemin_image TEXT,
   FOREIGN KEY (id_artiste) REFERENCES utilisateurs(id_utilisateur)
 );
 
