@@ -15,7 +15,6 @@ CREATE TABLE IF NOT EXISTS musiques (
   duree INTEGER NOT NULL,
   date_publication DATE NOT NULL,
   paroles TEXT,
-  chemin_image TEXT NOT NULL,
   chemin_mp3 TEXT NOT NULL,
   FOREIGN KEY (id_artiste) REFERENCES utilisateurs(id_utilisateur)
 );
@@ -58,6 +57,7 @@ CREATE TABLE IF NOT EXISTS albums (
   titre TEXT NOT NULL,
   date_publication DATE NOT NULL,
   chemin_image TEXT NOT NULL,
+  type TEXT NOT NULL CHECK(type in ('single', 'microalbum', 'album', 'compilation'))
   FOREIGN KEY (id_artiste) REFERENCES utilisateurs(id_utilisateur)
 );
 
