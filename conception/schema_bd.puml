@@ -45,6 +45,7 @@ entity Albums {
     * id_album : INTEGER <<PK>>
     * id_artiste : INTEGER <<FK>>
     * titre : TEXT
+    * type : TEXT
     * date_publication : DATE
     * chemin_image : TEXT
 }
@@ -66,7 +67,6 @@ entity Musiques {
     * duree : INTEGER
     * date_publication : DATE
     * paroles : TEXT
-    * chemin_image : TEXT
     * chemin_mp3 : TEXT
 }
 
@@ -112,6 +112,11 @@ note right of Utilisateurs
 Les utilisateurs ont un rôle bien défini
 (auditeur ou artiste). Un utilisateur artiste peut
 faire des manipulations sur les tables de musique, etc.
+end note
+
+note right of Albums
+Un "album" peut être un album régulier,
+un microalbum, un single ou une compilation
 end note
 
 @enduml
