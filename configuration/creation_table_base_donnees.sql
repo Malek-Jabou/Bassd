@@ -16,12 +16,13 @@ CREATE TABLE IF NOT EXISTS musiques (
   date_publication DATE NOT NULL,
   paroles TEXT,
   chemin_mp3 TEXT NOT NULL,
+  UNIQUE(id_artiste, titre),
   FOREIGN KEY (id_artiste) REFERENCES utilisateurs(id_utilisateur)
 );
 
 CREATE TABLE IF NOT EXISTS profils (
   id_profil INTEGER PRIMARY KEY,
-  id_utilisateur INTEGER NOT NULL,
+  id_utilisateur INTEGER NOT NULL UNIQUE,
   id_derniere_chanson_jouee INTEGER,
   biographie TEXT,
   pays TEXT,
@@ -32,7 +33,7 @@ CREATE TABLE IF NOT EXISTS profils (
 
 CREATE TABLE IF NOT EXISTS preferences (
   id_preference INTEGER PRIMARY KEY,
-  id_utilisateur INTEGER NOT NULL,
+  id_utilisateur INTEGER NOT NULL UNIQUE,
   volume_principal INTEGER NOT NULL,
   theme_application TEXT NOT NULL CHECK(theme_application in ('clair', 'sombre')),
   langue_systeme TEXT NOT NULL,
@@ -58,6 +59,7 @@ CREATE TABLE IF NOT EXISTS albums (
   type TEXT NOT NULL CHECK(type in ('single', 'microalbum', 'album', 'compilation')),
   date_publication DATE NOT NULL,
   chemin_image TEXT,
+  UNIQUE (id_artiste, titre, type),
   FOREIGN KEY (id_artiste) REFERENCES utilisateurs(id_utilisateur)
 );
 
@@ -77,6 +79,14 @@ CREATE TABLE IF NOT EXISTS listes_musiques (
     FOREIGN KEY (id_musique) REFERENCES musiques(id_musique) ON DELETE CASCADE
 );
 
+CREATE TABLE IF NOT EXISTS artistes_musiques (
+    id_artiste INTEGER NOT NULL,
+    id_musique INTEGER NOT NULL,
+    PRIMARY KEY (id_artiste, id_musique),
+    FOREIGN KEY (id_artiste) REFERENCES utilisateurs(id_utilisateur) ON DELETE CASCADE,
+    FOREIGN KEY (id_musique) REFERENCES musiques(id_musique) ON DELETE CASCADE
+);
+
 CREATE TABLE IF NOT EXISTS artistes_albums (
     id_artiste INTEGER NOT NULL,
     id_album INTEGER NOT NULL,
@@ -87,7 +97,7 @@ CREATE TABLE IF NOT EXISTS artistes_albums (
 
 CREATE TABLE IF NOT EXISTS genres_musicaux (
   id_genre INTEGER PRIMARY KEY,
-  nom_genre TEXT NOT NULL
+  nom_genre TEXT NOT NULL UNIQUE
 );
 
 CREATE TABLE IF NOT EXISTS musiques_genre (
