@@ -1,0 +1,60 @@
+.custom-range-darkgrey {
+  -webkit-appearance: none;
+  flex-grow: 1;
+  height: 12px;
+  border-radius: 6px;
+  background-color: #222; /* dark gray track */
+  margin: 0 12px;
+  cursor: pointer;
+}
+
+/* Chrome / Safari */
+.custom-range-darkgrey::-webkit-slider-runnable-track {
+  height: 12px;
+  border-radius: 6px;
+  background: linear-gradient(
+    to right,
+    #777 0%,
+    #777 var(--progress, 0%),
+    #333 var(--progress, 0%),
+    #333 100%
+  );
+}
+
+.custom-range-darkgrey::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #aaa;
+  border: 2px solid #888;
+  margin-top: -2px;
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+
+.custom-range-darkgrey::-webkit-slider-thumb:hover {
+  transform: scale(1.2);
+}
+
+/* Firefox */
+.custom-range-darkgrey::-moz-range-track {
+  height: 12px;
+  border-radius: 6px;
+  background: #333;
+}
+
+.custom-range-darkgrey::-moz-range-progress {
+  background-color: #777;
+  height: 12px;
+  border-radius: 6px;
+}
+
+.custom-range-darkgrey::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  background: #aaa;
+  border-radius: 50%;
+  border: 2px solid #888;
+  cursor: pointer;
+}
