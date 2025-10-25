@@ -1,9 +1,11 @@
 .custom-range-darkgrey {
-  -webkit-appearance: none;
+  -webkit-appearance: none; /* Chrome, Safari */
+  -moz-appearance: none;    /* Firefox */
+  appearance: none; 
   flex-grow: 1;
   height: 12px;
   border-radius: 6px;
-  background-color: #222; /* dark gray track */
+  background-color: #222;
   margin: 0 12px;
   cursor: pointer;
 }
