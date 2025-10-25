@@ -1,8 +1,6 @@
 import './Accueil.css'
-export default function accueil() {
-  return (
-    <div>
-    Hello
-    </div>
-  );
+import Joueur_musique from '../../components/controles/Joueur_musique';
+
+export default function Accueil() {
+  return <div> <Joueur_musique /> </div>;
 }

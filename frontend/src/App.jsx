@@ -1,8 +1,9 @@
 import './App.css'
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
-import Accueil from './pages/accueil/Accueil';
+import Accueil from './pages/accueil/Accueil.jsx';
 import Authentification from './pages/authentification/Authentification';
 import Adhesion from './pages/adhesion/Adhesion';
+import 'bootstrap-icons/font/bootstrap-icons.css';
 
 function App() {
   return (
