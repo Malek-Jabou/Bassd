@@ -12,7 +12,7 @@ NOM_SCRIPT_CREATION_BD = "creation_table_base_donnees.sql"
 MSG_CREATION_REP_REUSSIE = "Création des répertoires de ressources réussie !"
 MSG_CREATION_BD_REUSSIE = "Création initiale de la BD réussie !"
 MSG_ERR_REP_EXISTANTS = "Erreur : les répertoires associés aux ressources sont déjà existants."
-MSG_ERR_SQLITE3 = "Une erreur s'est produite lors de la création de la BD."
+MSG_ERR_SQLITE3 = "Erreur lors de la création de la BD : "
 
 def creer_structure_ressources():
 
@@ -44,8 +44,8 @@ def initialiser_bd():
         connexion.close()
         print(MSG_CREATION_BD_REUSSIE)
 
-    except sqlite3.Error:
-        print(MSG_ERR_SQLITE3)
+    except sqlite3.Error as erreur:
+        print(MSG_ERR_SQLITE3 + str(erreur))
         exit(1)
 
 creer_structure_ressources()
