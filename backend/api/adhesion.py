@@ -4,7 +4,7 @@ router = APIRouter(
     prefix="/adherer" 
 )
 
-@router.get("/")
+@router.post("/")
 def envoyer_courriel_confirmation():
-    print("1")
+    return {"message": "ok"}
 
