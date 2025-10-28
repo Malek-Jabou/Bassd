@@ -2,13 +2,9 @@ import './Adhesion.css'
 export default function Adherer() {
  
   function estFormulaireRempli() {
-    const MESSAGE_ERREUR_CHAMPS_MANQUANT = "Veuillez remplir tous les champs"
-    const inputs = document.getElementByTagName('input');
-    for (let i = 0; i < inputs.length(); i++) {
+    const inputs = document.getElementsByTagName('input');
+    for (let i = 0; i < inputs.length; i++) {
       if (inputs[i].value === null || inputs[i].value === "") {
-        // Afficher message d'erreur
-        const conteneurErreur = document.getElementById('conteneur-erreur');
-        conteneurErreur.innerHTML = MESSAGE_ERREUR_CHAMPS_MANQUANT;
         return false
       }
     }
@@ -25,13 +21,22 @@ export default function Adherer() {
 
   function validerFormulaire(e) {
     e.preventDefault();
+    const MESSAGE_ERREUR_CHAMPS_MANQUANT = "Veuillez remplir tous les champs"
+    const MESSAGE_ERREUR_EMAIL_UTILISE = "L'adresse courriel est déjà utilisé"
+    const MESSAGE_ERREUR_NOM_UTILISATEUR_UTILISE = "Le nom d'utilisateur à déjà été sélectionné"
+
     if (estFormulaireRempli()) {
       if (estEmailDejaUtilise) {
-
+        const conteneurErreur = document.getElementById('conteneur-erreur');
+        conteneurErreur.innerHTML = MESSAGE_ERREUR_EMAIL_UTILISE;
       }
       if (estNomUtilisateurDejaUtilise()) {
-
+        const conteneurErreur = document.getElementById('conteneur-erreur');
+        conteneurErreur.innerHTML = MESSAGE_ERREUR_NOM_UTILISATEUR_UTILISE;
       }
+    } else {
+        const conteneurErreur = document.getElementById('conteneur-erreur');
+        conteneurErreur.innerHTML = MESSAGE_ERREUR_CHAMPS_MANQUANT;
     }
 
   }
