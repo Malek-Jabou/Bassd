@@ -4,7 +4,7 @@ import './Profil.css';
 export default function Profil() {
   return (
     <div className="page-profil">
-      <div className="profil-card">
+      <div className="container-profil">
         <h1>Profil</h1>
 
         <div className="section-profil">
