@@ -1,0 +1,9 @@
+.profil-card {
+  width: 100%;              
+  max-width: 900px;         
+  background: var(--blanc);
+  padding: 40px;
+  border-radius: 5px;
+  color: #707070;
+  text-align: center;
+}
