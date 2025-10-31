@@ -1,6 +1,5 @@
 .container-profil {
-  width: 100%;              
-  max-width: 900px;         
+  width: 900px;              
   background: var(--blanc);
   padding: 40px;
   border-radius: 5px;
@@ -16,7 +15,19 @@
   margin-bottom: 10px;
 }
 
-.profil-info {
+.infos-profil {
   text-align: left;
   margin: 20px 0;
 }
+
+.bio {
+  border-radius: 5px;
+  border: 1px solid black;
+
+}
+
+.titre {
+  text-align: left;
+}
+
+
