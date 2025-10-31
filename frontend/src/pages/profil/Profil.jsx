@@ -25,7 +25,7 @@ export default function Profil() {
         </div>
 
         <div className="bouton">
-          <button>Modifier</button>
+          <button>  <a className="lien" href="/ModifierProfil" >Modifier</a></button>
           <button>Déconnexion</button>
         </div>
       </div>

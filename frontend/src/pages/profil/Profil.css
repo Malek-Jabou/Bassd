@@ -30,7 +30,11 @@
   text-align: left;
 }
 
-
+.lien {
+  font-weight: bold;
+  text-decoration:none;
+  color: #F1F1F1;
+}
 
 .bouton button{
   margin: 10px;
@@ -40,3 +44,4 @@
   color: #F1F1F1;
   width: 150px;
 }
+

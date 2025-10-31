@@ -4,6 +4,7 @@ import Accueil from './pages/accueil/Accueil.jsx';
 import Authentification from './pages/authentification/Authentification';
 import Adhesion from './pages/adhesion/Adhesion';
 import Profil from "./pages/profil/Profil";
+import ModifierProfil from "./pages/modifier_profil/ModifierProfil";
 import 'bootstrap-icons/font/bootstrap-icons.css';
 
 function App() {
@@ -14,6 +15,7 @@ function App() {
         <Route path="/authentification" element={<Authentification />} />
         <Route path="/adhesion" element={<Adhesion />} />
         <Route path="/profil" element={<Profil />} />
+        <Route path="/modifier_profil" element={<ModifierProfil />} />
       </Routes>
     </Router>
   );
