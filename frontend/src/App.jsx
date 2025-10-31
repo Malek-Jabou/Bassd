@@ -3,7 +3,7 @@ import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import Accueil from './pages/accueil/Accueil.jsx';
 import Authentification from './pages/authentification/Authentification';
 import Adhesion from './pages/adhesion/Adhesion';
-import Profil from "./pages/profil/Profil.jsx";
+import Profil from "./pages/profil/Profil";
 import 'bootstrap-icons/font/bootstrap-icons.css';
 
 function App() {
