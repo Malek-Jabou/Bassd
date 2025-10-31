@@ -24,7 +24,7 @@ export default function Profil() {
           <p> </p>
         </div>
 
-        <div className="boutons-profil">
+        <div className="bouton">
           <button>Modifier</button>
           <button>Déconnexion</button>
         </div>

@@ -31,3 +31,12 @@
 }
 
 
+
+.bouton button{
+  margin: 10px;
+  margin-top: 20px;
+  background: #3E2752;
+  border-radius: 4px;
+  color: #F1F1F1;
+  width: 150px;
+}
