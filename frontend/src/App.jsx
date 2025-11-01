@@ -4,7 +4,7 @@ import Accueil from './pages/accueil/Accueil.jsx';
 import Authentification from './pages/authentification/Authentification';
 import Adhesion from './pages/adhesion/Adhesion';
 import Profil from "./pages/profil/Profil";
-import ModifierProfil from "./pages/modifier_profil/ModifierProfil";
+import ModifierProfil from "./pages/modifier_profil/ModifierProfil.jsx";
 import 'bootstrap-icons/font/bootstrap-icons.css';
 
 function App() {
