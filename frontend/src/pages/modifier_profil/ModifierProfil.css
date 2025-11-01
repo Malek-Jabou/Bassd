@@ -1,0 +1,31 @@
+.formulaire {
+  background-color: #F1F1F1;
+  padding: 20px;
+  width: 900px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 20px;
+  border-radius: 5px;
+}
+
+.formulaire input,
+.formulaire textarea {
+  width: 100%;
+  padding: 8px;
+  border-radius: 5px;
+  border-color: #707070;
+  color: #707070;
+  background-color: #F1F1F1
+
+}
+
+.formulaire button {
+  padding: 10px;
+  border-radius: 6px;
+  color: white;
+  border: none;
+  cursor: pointer;
+}
+
+
