@@ -1,5 +1,5 @@
 import './ModifierProfil.css';
-import { useState } from "react";   
+import { useState } from "react";
 
 
 
@@ -7,49 +7,64 @@ export default function ModifierProfil() {
   const [formData, setFormData] = useState({
     nom: "placeholder",
     courriel: "placeholder@example.com",
-    mot_de_passe: "",
+    mot_de_passe: "okok",
     bio: "placeholder..",
   });
 
+  const [afficherMotDePasse, setAfficherMotDePasse] = useState(false);
+
+
   function changement(e) {
+    setFormData({
+      ...formData,
+      [e.target.name]: e.target.value,
+    });
   }
 
   function soumission(e) {
   }
 
   return (
-    
+
     <form className="formulaire" onSubmit={soumission}>
       <h2>Modifier le Profil</h2>
 
       <label>
         Nom d'utilisateur
         <input
-          name="Nom d'utilisateur"
+          name="nom"
           value={formData.nom}
           onChange={changement}
-          type="text"
         />
       </label>
 
       <label>
         Courriel
         <input
-          name="Courriel"
+          name="courriel"
           value={formData.courriel}
           onChange={changement}
           type="courriel"
         />
       </label>
 
-     <label>
-        mot de passe
-        <input
-          name="mot_de_passe"
-          value={formData.courriel}
-          onChange={changement}
-          type="text"
-        />
+      <label>
+        Mot de passe
+        <div className="ligne-mot-de-passe">
+          <input
+            name="mot_de_passe"
+            value={formData.mot_de_passe}
+            onChange={changement}
+            type={afficherMotDePasse ? "text" : "password"}
+          />
+          <button
+            type="button"
+            onClick={() => setAfficherMotDePasse(!afficherMotDePasse)}
+            className="btn-show-password"
+          >
+            {afficherMotDePasse ? "Masquer" : "Afficher"}
+          </button>
+        </div>
       </label>
 
       <label>
@@ -61,7 +76,7 @@ export default function ModifierProfil() {
         />
       </label>
 
-       <label>
+      <label>
         Liens
         <textarea
           name="bio"
@@ -70,15 +85,15 @@ export default function ModifierProfil() {
         />
       </label>
 
-       <label>
+      <label>
         Préférences
-        <button>+</button>
+        <button > + </button>
       </label>
 
-      <button type="submit">Sauvergarder les chamgements</button>
+      <button type="submit">Sauvergarder les changements</button>
     </form>
 
-    
+
   );
 }
 
