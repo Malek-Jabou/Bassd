@@ -14,7 +14,6 @@ router = APIRouter(
 CHEMIN_BD = "../../ressources_bd/bassd.db" 
 
 
-# TODO FAIRE CA
 @router.post("/")
 async def confirmer_adhesion():
     donnees = await request.json()
@@ -39,14 +38,12 @@ async def confirmer_adhesion():
     return {"message": "Une erreur est survenu lors de la création du compte. Veuillez réessayer plus tard"}
 
 
-# TODO FAIRE CA
 def __valider_champs(email, nom_utilisateur, mot_passe):
     if not email or not nom_utilisateur or not mot_passe:
         return False
     pattern = re.compile(r"[-A-Za-z0-9!#$%&'*+/=?^_`{|}~]+(?:\.[-A-Za-z0-9!#$%&'*+/=?^_`{|}~]+)*@(?:[A-Za-z0-9](?:[-A-Za-z0-9]*[A-Za-z0-9])?\.)+[A-Za-z0-9](?:[-A-Za-z0-9]*[A-Za-z0-9])?", re.IGNORECASE)
     return pattern.match(input_text)
 
-# TODO FAIRE CA
 def __envoyer_courriel_confirmation(email_receveur):
     # TODO Changer de place les informations sensibles
 
