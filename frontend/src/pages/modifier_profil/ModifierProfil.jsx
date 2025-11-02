@@ -1,33 +1,51 @@
 import './ModifierProfil.css';
 import { useState } from "react";
 
-
-
 export default function ModifierProfil() {
+
   const [formData, setFormData] = useState({
     nom: "placeholder",
     courriel: "placeholder@example.com",
-    mot_de_passe: "okok",
+    mot_de_passe: "",
     bio: "placeholder..",
   });
 
+  const [erreurs, setErreurs] = useState({
+    courriel: ""
+  });
+
   const [afficherMotDePasse, setAfficherMotDePasse] = useState(false);
-
-
   function changement(e) {
-    setFormData({
-      ...formData,
-      [e.target.name]: e.target.value,
-    });
+    const { name, value } = e.target;
+
+    setFormData(prev => ({ ...prev, [name]: value }));
+
+    if (name === "courriel") {
+      const regexEmail = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+
+      setErreurs(prev => ({
+        ...prev,
+        courriel: regexEmail.test(value) ? "" : "Format de courriel invalide"
+      }));
+    }
   }
 
   function soumission(e) {
+    e.preventDefault();
+    console.log("Données envoyées:", formData);
   }
 
   return (
-
     <form className="formulaire" onSubmit={soumission}>
+
+
+
       <h2>Modifier le Profil</h2>
+
+      <p className="erreur-texte">
+        {erreurs.courriel || ""}
+      </p>
+
 
       <label>
         Nom d'utilisateur
@@ -35,6 +53,7 @@ export default function ModifierProfil() {
           name="nom"
           value={formData.nom}
           onChange={changement}
+          type="text"
         />
       </label>
 
@@ -44,8 +63,10 @@ export default function ModifierProfil() {
           name="courriel"
           value={formData.courriel}
           onChange={changement}
-          type="courriel"
+          type="email"
+          className={erreurs.courriel ? "input-erreur" : ""}
         />
+
       </label>
 
       <label>
@@ -76,24 +97,7 @@ export default function ModifierProfil() {
         />
       </label>
 
-      <label>
-        Liens
-        <textarea
-          name="bio"
-          value={formData.bio}
-          onChange={changement}
-        />
-      </label>
-
-      <label>
-        Préférences
-        <button > + </button>
-      </label>
-
-      <button type="submit">Sauvergarder les changements</button>
+      <button type="submit">Sauvegarder les changements</button>
     </form>
-
-
   );
 }
-
