@@ -31,18 +31,6 @@ def confirmer_adhesion():
 
 
 # TODO FAIRE CA
-@router.post("/verifier-email")
-def verifier_email():
-    return {"message": "", "utilisee": False}
-
-
-# TODO FAIRE CA
-@router.post("/verifier-nom")
-def verfier_nom_utilisateur():
-    return {"message": "", "utilisee": False}
-
-
-# TODO FAIRE CA
 def __valider_champs(email, nom_utilisateur, mot_passe):
     if not email or not nom_utilisateur or not mot_passe:
         return False
