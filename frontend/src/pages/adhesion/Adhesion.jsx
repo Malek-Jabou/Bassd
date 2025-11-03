@@ -1,6 +1,11 @@
 import './Adhesion.css'
+
+import { useNavigate } from "react-router-dom";
+
 export default function Adherer() {
- 
+
+  const navigate = useNavigate();
+
   function estFormulaireRempli() {
     const inputs = document.getElementsByTagName('input');
     for (let i = 0; i < inputs.length; i++) {
@@ -11,37 +16,6 @@ export default function Adherer() {
     return true;
   }
 
-  function estEmailDejaUtilise(email) {
-    fetch("http://localhost:8000/adherer/verifier-email", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({ courriel: email }),
-    })
-    .then(resultat => resultat.json())
-    .then(donnee => {
-      return donnee["utilisee"];
-    })
-    .catch(console.error); 
-  }
-
-  function estNomUtilisateurDejaUtilise(nomUtilisateur) {
-    fetch("http://localhost:8000/adherer/verifier-nom", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({ nom: nomUtilisateur }),
-    })
-    .then(resultat => resultat.json())
-    .then(donnee => {
-      return donnee["utilisee"];
-    })
-    .catch(console.error); 
-  }
-
-  // TODO Realiser cette fonction
   function creerCompte(nomUtilisateur, email, motPasse) {
     fetch("http://localhost:8000/adherer/", {
       method: "POST",
@@ -56,16 +30,29 @@ export default function Adherer() {
     })
     .then(resultat => resultat.json())
     .then(donnee => {
-      return donnee["message"];
+      const message = document.getElementById('conteneur-erreur');
+      message.innerHtml = donnee["message"]; 
+      if (donnee["ok"]) {
+        message.classList.add("succes")
+        setTimeout(() => {
+          navigate("/authentification");
+        }, 3000);
+      }
+
     })
     .catch(console.error); 
   }
 
+  function estEmailValide(email) {
+    const pattern = /^[\w.-]+@([\w-]+\.)+[\w-]{2,}$/;
+    return pattern.test(email);
+  }
+
+
   function validerFormulaire(e) {
     e.preventDefault();
     const MESSAGE_ERREUR_CHAMPS_MANQUANT = "Veuillez remplir tous les champs"
-    const MESSAGE_ERREUR_EMAIL_UTILISE = "L'adresse courriel est déjà utilisé"
-    const MESSAGE_ERREUR_NOM_UTILISATEUR_UTILISE = "Le nom d'utilisateur à déjà été sélectionné"
+    const MESSAGE_ERREUR_EMAIL_INVALIDE = "L'adresse courriel ne respecte pas le format attendu"
     const MESSAGE_ERREUR_MOT_PASSE_DIFFERENT = "Les mots de passe sont différents";
     const conteneurErreur = document.getElementById('conteneur-erreur');
     conteneurErreur.innerHTML = "";
@@ -77,19 +64,16 @@ export default function Adherer() {
       const motPasse = document.getElementById('mot-passe').value.trim();
       const motPasseConfirmation = document.getElementById('mot-passe-confirmation').value.trim();
 
-      if (estEmailDejaUtilise(email)) {
-        conteneurErreur.innerHTML = MESSAGE_ERREUR_EMAIL_UTILISE;
+      if (!estEmailValide(email)) {
+        conteneurErreur.innerHTML = MESSAGE_ERREUR_EMAIL_INVALIDE;
         return;
       }
-      if (estNomUtilisateurDejaUtilise(nomUtilisateur)) {
-        conteneurErreur.innerHTML = MESSAGE_ERREUR_NOM_UTILISATEUR_UTILISE;
-        return;
-      }
+      
       if (motPasse !== motPasseConfirmation) {
         conteneurErreur.innerHTML = MESSAGE_ERREUR_MOT_PASSE_DIFFERENT;
         return;
       }
-      creerCompte(nomUtilisateur, email, 'auditeur', motPasse); // Formulaire est bien rempli, on peut créer le compte
+      creerCompte(nomUtilisateur, email, motPasse); // Formulaire est bien rempli, on peut créer le compte
 
     } else {
         conteneurErreur.innerHTML = MESSAGE_ERREUR_CHAMPS_MANQUANT;
