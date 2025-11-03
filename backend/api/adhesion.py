@@ -4,6 +4,7 @@ from modifications_bd import inserer_utilisateur
 import re
 import smtplib
 import ssl
+import sqlite3
 from email.mime.multipart import MIMEMultipart
 from email.mime.text import MIMEText
 
@@ -21,26 +22,27 @@ async def confirmer_adhesion(request: Request):
     nom_utilisateur = donnees.get("nom")
     mot_passe = donnees.get("motDePasse")
     role = "auditeur"
-
+    
     message_erreur_champs_manquant = "Erreur, un des champs est incorrect ou manquant"
-    message_erreur_deja_utilise = "Erreur, le courriel ou le mon d'utilisateur est déjà utilisé"
+    message_erreur_deja_utilise = "Erreur, le courriel ou le nom d'utilisateur est déjà utilisé"
     message_erreur_base_donnees = "Une erreur est survenu lors de la création du compte. Veuillez réessayer plus tard"
     message_succes_inscription = "Inscription réussie, veuillez vérifier vos courriels pour confirmer votre compte"
 
+
     if not __valider_champs(email, nom_utilisateur, mot_passe):
         return {"ok": False, "message": message_erreur_champs_manquant}
-    
+            
     connexion = None
     
     try:
         connexion = get_connection()
         curseur = connexion.cursor()
-        inserer_utilisateur(curseur, nom_utilisateur, courriel, role, mot_passe);
+        inserer_utilisateur(curseur, nom_utilisateur, email, role, mot_passe);
         connexion.commit()
         #__envoyer_courriel_confirmation(email)
     except sqlite3.IntegrityError as e:
         return {"ok": False, "message" : message_erreur_deja_utilise}
-    except Execption as e:
+    except Exception as e:
         return {"ok": False, "message": message_erreur_base_donnees}
     finally:
         if connexion is not None:
@@ -51,8 +53,8 @@ async def confirmer_adhesion(request: Request):
 def __valider_champs(email, nom_utilisateur, mot_passe):
     if not email or not nom_utilisateur or not mot_passe:
         return False
-    pattern = re.compile(r"/^[\w.-]+@([\w-]+\.)+[\w-]{2,}$/", re.IGNORECASE)
-    return pattern.match(email)
+    pattern = re.compile(r"^[\w.-]+@([\w-]+\.)+[\w-]{2,}$", re.IGNORECASE)
+    return pattern.match(email) is not None
 
 def __envoyer_courriel_confirmation(email_receveur):
     # TODO Changer de place les informations sensibles
