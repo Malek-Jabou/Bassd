@@ -1,9 +1,45 @@
 from fastapi import APIRouter
+import bcrypt
 
 router = APIRouter(
     prefix="/authentifier" 
 )
 
+
+CHEMIN_BD = "../../ressources_bd/bassd.db" 
+
 @router.get("/")
-def verifier_information_authentification():
-    return 1
+async def verifier_information_authentification():
+    donnees = await request.json()
+    courriel = donnees.get("courriel")
+    mot_passe = donnees.get("motPasse")
+
+    message_erreur_authentification = "La combinaison courriel / mot de passe est incorrecte"
+    message_erreur_champs_manquant = "Veuillez remplir l'ensemble des chanps"
+    message_erreur_bd = "Erreur lors de l'authentification"
+
+    if not courriel or not mot_passe:
+        return {"ok": False, "message": message_erreur_champs_manquant}
+
+    mot_passe_hache = bcrypt.hashpw(mot_passe.encode("utf-8"), bcrypt.gensalt(12)).decode("utf-8")
+
+
+    try:
+        connexion = sqlite3.connect(CHEMIN_BD)
+        curseur = connexion.cursor()
+        curseur.execute("SELECT mot_passe FROM utilisateurs WHERE adresse_courriel = ? LIMIT 1", (courriel,))
+        resultat = curseur.fetchone()
+        
+        if resultat is None:
+            return {"ok": False, "message": message_erreur_authentification}
+        
+        mot_passe_hache = resultat[0]
+
+        if bcrypt.checkpw(mot_passe.encode("utf-8"), mot_passe_hache.encode("utf-8")):
+            return {"ok": True, "message": ""}
+        else:
+            return {"ok": False, "message": message_erreur_authentification}
+    except Exception as e:
+            return {"ok": False, "message": message_erreur_bd}
+    finally:
+        connexion.close()
