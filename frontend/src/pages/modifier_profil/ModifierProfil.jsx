@@ -3,7 +3,7 @@ import { useState } from "react";
 
 export default function ModifierProfil() {
 
-  const [formData, setFormData] = useState({
+  const [donneesForm, setdonneesForm] = useState({
     nom: "placeholder",
     courriel: "placeholder@example.com",
     mot_de_passe: "",
@@ -11,14 +11,18 @@ export default function ModifierProfil() {
   });
 
   const [erreurs, setErreurs] = useState({
-    courriel: ""
+    courriel: "",
+    general: ""
+
   });
 
   const [afficherMotDePasse, setAfficherMotDePasse] = useState(false);
+
+  // vérification lors de changements dans le formulaire
   function changement(e) {
     const { name, value } = e.target;
 
-    setFormData(prev => ({ ...prev, [name]: value }));
+    setdonneesForm(prev => ({ ...prev, [name]: value }));
 
     if (name === "courriel") {
       const regexEmail = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
@@ -30,10 +34,64 @@ export default function ModifierProfil() {
     }
   }
 
-  function soumission(e) {
-    e.preventDefault();
-    console.log("Données envoyées:", formData);
+
+  // on revérifie avant d'envoyer les données que tout les champs sont appropriés 
+  function validerForm(data) {
+    const errors = {};
+    let aErreur = false;
+
+    if (!data.nom.trim() || !data.courriel.trim() || !data.mot_de_passe.trim()) {
+      errors.general = "Veuillez remplir tous les champs obligatoires.";
+      aErreur = true;
+    }
+
+    const regexEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (data.courriel && !regexEmail.test(data.courriel)) {
+      errors.courriel = "Format d'email invalide.";
+      aErreur = true;
+    }
+
+    return { aErreur, errors };
   }
+
+  // envoie les données vers le backend
+  async function envoyerDonnee(e) {
+    try {
+      // TODO: À CHANGER QUAND LA CONNEXION FONCITONNE
+      const response = await fetch("http://localhost:8000/profile/1", {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(data),
+      });
+
+      return await response.json();
+    } catch (error) {
+      console.error("Erreur lors de l'envoi:", error);
+      return { status: "error", message: "serveur kaput (doesnt take calls)" };
+    }
+  }
+
+  // methode parent des vérifications et de l'envoie. S'assure de pas reload la 
+  // page si un problème survient
+  async function soumission(e) {
+    e.preventDefault();
+
+    const { aErreur, errors } = validerForm(donneesForm);
+    setErreurs(errors);
+
+    if (aErreur) return;
+
+    const resultat = await envoyerDonnee(donneesForm);
+
+    console.log("Réponse API:", resultat);
+    console.log("Données envoyées:", donneesForm);
+  }
+
+
+
+  /* DÉBUT DE LA PAGE HTML */
+
+
 
   return (
     <form className="formulaire" onSubmit={soumission}>
@@ -45,13 +103,16 @@ export default function ModifierProfil() {
       <p className="erreur-texte">
         {erreurs.courriel || ""}
       </p>
+      <p className="erreur-texte">
+        {erreurs.general || ""}
+      </p>
 
 
       <label>
         Nom d'utilisateur
         <input
           name="nom"
-          value={formData.nom}
+          value={donneesForm.nom}
           onChange={changement}
           type="text"
         />
@@ -61,7 +122,7 @@ export default function ModifierProfil() {
         Courriel
         <input
           name="courriel"
-          value={formData.courriel}
+          value={donneesForm.courriel}
           onChange={changement}
           type="email"
           className={erreurs.courriel ? "input-erreur" : ""}
@@ -74,7 +135,7 @@ export default function ModifierProfil() {
         <div className="ligne-mot-de-passe">
           <input
             name="mot_de_passe"
-            value={formData.mot_de_passe}
+            value={donneesForm.mot_de_passe}
             onChange={changement}
             type={afficherMotDePasse ? "text" : "password"}
           />
@@ -92,7 +153,7 @@ export default function ModifierProfil() {
         Bio
         <textarea
           name="bio"
-          value={formData.bio}
+          value={donneesForm.bio}
           onChange={changement}
         />
       </label>
