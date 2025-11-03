@@ -1,6 +1,8 @@
 from fastapi import APIRouter
 import bcrypt
 
+from connection import get_connection
+
 router = APIRouter(
     prefix="/authentifier" 
 )
@@ -18,14 +20,16 @@ async def verifier_information_authentification():
     message_erreur_champs_manquant = "Veuillez remplir l'ensemble des chanps"
     message_erreur_bd = "Erreur lors de l'authentification"
 
+    # Verifier si les champs sont bien remplis
+
     if not courriel or not mot_passe:
         return {"ok": False, "message": message_erreur_champs_manquant}
 
     mot_passe_hache = bcrypt.hashpw(mot_passe.encode("utf-8"), bcrypt.gensalt(12)).decode("utf-8")
 
-
+    # Fonction pour determiner si le mot de passe est le bon
     try:
-        connexion = sqlite3.connect(CHEMIN_BD)
+        connexion = get_connection()
         curseur = connexion.cursor()
         curseur.execute("SELECT mot_passe FROM utilisateurs WHERE adresse_courriel = ? LIMIT 1", (courriel,))
         resultat = curseur.fetchone()
