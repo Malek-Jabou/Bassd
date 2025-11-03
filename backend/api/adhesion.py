@@ -1,4 +1,4 @@
-from fastapi import APIRouter
+from fastapi import APIRouter, Request
 from modifications_bd import inserer_utilisateur
 
 import re
@@ -7,42 +7,52 @@ import ssl
 from email.mime.multipart import MIMEMultipart
 from email.mime.text import MIMEText
 
+from connection import get_connection
+
 router = APIRouter(
     prefix="/adherer" 
 )
 
-CHEMIN_BD = "../../ressources_bd/bassd.db" 
-
 
 @router.post("/")
-async def confirmer_adhesion():
+async def confirmer_adhesion(request: Request):
     donnees = await request.json()
     email = donnees.get("courriel")
     nom_utilisateur = donnees.get("nom")
     mot_passe = donnees.get("motDePasse")
     role = "auditeur"
+
+    message_erreur_champs_manquant = "Erreur, un des champs est incorrect ou manquant"
+    message_erreur_deja_utilise = "Erreur, le courriel ou le mon d'utilisateur est déjà utilisé"
+    message_erreur_base_donnees = "Une erreur est survenu lors de la création du compte. Veuillez réessayer plus tard"
+    message_succes_inscription = "Inscription réussie, veuillez vérifier vos courriels pour confirmer votre compte"
+
     if not __valider_champs(email, nom_utilisateur, mot_passe):
-        return {"message": "Erreur, un des champs est incorrect"}
-    if (__verifier_email(email) and __verifier_nom_utilisateur(nom_utilisateur)):
-        try:
-            connexion = sqlite3.connect(CHEMIN_BD)
-            curseur = connexion.cursor()
-            inserer_utilisateur(curseur, nom_utilisateur, courriel, role, mot_passe);
-            connexion.commit()
-            __envoyer_courriel_confirmation(email)
-        except sqlite3.IntegrityError as e:
-            return {"message" : "Le courriel ou le nom d'utilisateur est déjà utilisé"}
-        finally:
+        return {"ok": False, "message": message_erreur_champs_manquant}
+    
+    connexion = None
+    
+    try:
+        connexion = get_connection()
+        curseur = connexion.cursor()
+        inserer_utilisateur(curseur, nom_utilisateur, courriel, role, mot_passe);
+        connexion.commit()
+        #__envoyer_courriel_confirmation(email)
+    except sqlite3.IntegrityError as e:
+        return {"ok": False, "message" : message_erreur_deja_utilise}
+    except Execption as e:
+        return {"ok": False, "message": message_erreur_base_donnees}
+    finally:
+        if connexion is not None:
             connexion.close()
-        return {"message": "Inscription réussie, veuillez vérifier vos courriels pour confirmer votre compte"}
-    return {"message": "Une erreur est survenu lors de la création du compte. Veuillez réessayer plus tard"}
+    return {"ok": True, "message": message_succes_inscription}
 
 
 def __valider_champs(email, nom_utilisateur, mot_passe):
     if not email or not nom_utilisateur or not mot_passe:
         return False
-    pattern = re.compile(r"[-A-Za-z0-9!#$%&'*+/=?^_`{|}~]+(?:\.[-A-Za-z0-9!#$%&'*+/=?^_`{|}~]+)*@(?:[A-Za-z0-9](?:[-A-Za-z0-9]*[A-Za-z0-9])?\.)+[A-Za-z0-9](?:[-A-Za-z0-9]*[A-Za-z0-9])?", re.IGNORECASE)
-    return pattern.match(input_text)
+    pattern = re.compile(r"/^[\w.-]+@([\w-]+\.)+[\w-]{2,}$/", re.IGNORECASE)
+    return pattern.match(email)
 
 def __envoyer_courriel_confirmation(email_receveur):
     # TODO Changer de place les informations sensibles
