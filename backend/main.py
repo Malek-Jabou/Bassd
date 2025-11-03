@@ -1,6 +1,6 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
-from api import authentification, adhesion, modification_profil
+from backend.api import authentification, adhesion, modification_profil
 
 app = FastAPI()
 
@@ -14,5 +14,6 @@ app.add_middleware(
 
 app.include_router(authentification.router)
 app.include_router(adhesion.router)
+app.include_router(modification_profil.router)
 
 

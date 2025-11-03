@@ -58,10 +58,10 @@ export default function ModifierProfil() {
   async function envoyerDonnee(e) {
     try {
       // TODO: À CHANGER QUAND LA CONNEXION FONCITONNE
-      const response = await fetch("http://localhost:8000/profile/1", {
+      const response = await fetch("http://localhost:8000/modification_profil/1", {
         method: "PATCH",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(data),
+        body: JSON.stringify(donneesForm),
       });
 
       return await response.json();
