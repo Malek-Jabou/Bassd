@@ -1,6 +1,6 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
-from backend.api import authentification, adhesion, modification_profil
+from api import authentification, adhesion, modification_profil
 
 app = FastAPI()
 
