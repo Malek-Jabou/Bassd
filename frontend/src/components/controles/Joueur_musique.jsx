@@ -29,7 +29,7 @@ export default function Joueur_musique() {
   const handleSeek = (value) => {
     if (audioRef.current) {
       audioRef.current.currentTime = (audioRef.current.duration * value) / 100;
-      setProgress(value); 
+      setProgress(value);
     }
   };
 
@@ -38,6 +38,12 @@ export default function Joueur_musique() {
       <Controles_vitesse speed={speed} setSpeed={setSpeed} />
       <Barre_progression progress={progress} onSeek={handleSeek} />
       <Boutton_play_pause isPlaying={isPlaying} setIsPlaying={setIsPlaying} />
+
+      <button
+        onClick={() => window.location.href = "http://localhost:8000/musiques/telecharger/1"}
+        style={{ margin: "10px" }}>
+        Télécharger
+      </button>
 
       <audio
         ref={audioRef}

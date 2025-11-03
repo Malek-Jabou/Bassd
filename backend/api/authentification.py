@@ -1,7 +1,7 @@
 from fastapi import APIRouter, Request
 import bcrypt
 
-from backend.connection import get_connection
+from connection import get_connection
 
 router = APIRouter(
     prefix="/authentifier" 
