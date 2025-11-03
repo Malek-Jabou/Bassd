@@ -9,8 +9,9 @@ def get_db_path():
     """
     Retourne le chemin complet vers la base de données SQLite.
     """
-    base_dir = os.path.dirname(os.path.abspath(__file__))
+    base_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
     db_path = os.path.join(base_dir, REPERTOIRE_PARENT_RESSOURCES, NOM_BD)
+    print(db_path)
     return db_path
 
 def get_connection():
