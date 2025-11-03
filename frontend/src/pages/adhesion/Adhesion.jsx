@@ -31,9 +31,10 @@ export default function Adherer() {
     .then(resultat => resultat.json())
     .then(donnee => {
       const message = document.getElementById('conteneur-erreur');
-      message.innerHtml = donnee["message"]; 
+      message.innerHTML = donnee["message"]; 
       if (donnee["ok"]) {
-        message.classList.add("succes")
+        message.classList.remove('text-danger');
+        message.classList.add("text-success");
         setTimeout(() => {
           navigate("/authentification");
         }, 3000);
