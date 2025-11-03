@@ -8,6 +8,9 @@ import sqlite3
 from email.mime.multipart import MIMEMultipart
 from email.mime.text import MIMEText
 
+from dotenv import load_dotenv
+import os
+
 from connection import get_connection
 
 router = APIRouter(
@@ -56,28 +59,41 @@ def __valider_champs(email, nom_utilisateur, mot_passe):
     pattern = re.compile(r"^[\w.-]+@([\w-]+\.)+[\w-]{2,}$", re.IGNORECASE)
     return pattern.match(email) is not None
 
-def __envoyer_courriel_confirmation(email_receveur):
-    # TODO Changer de place les informations sensibles
+def __envoyer_courriel_confirmation(email_receveur, nom_utilisateur, lien_confirmation):
+    load_dotenv()
+    email_transmission = os.getenv("ADRESSE_EMAIL")
+    email_motpasse = os.getenv("MOT_PASSE_EMAIL")
+    adresse_smtp = os.getenv("ADRESSE_SMTP")
+    port_smtp = int(os.getenv("PORT_SMTP"))  
+ 
+    if not all([email_transmission, email_motpasse, adresse_smtp, port_smtp]):
+        print("Certaines variables d'environnement ne sont pas définies correctement dans le fichier .env")
+        return
 
     msg = MIMEMultipart()
-    msg['From'] = 'AAA@gmail.com'
+    msg['From'] = email_transmission
     msg['To'] = email_receveur
     msg['Subject'] = "Bass'd: Confirmation de votre compte"
-    message = 'Bonjour !'
 
+    texte = f"""Bonjour {nom_utilisateur},
 
+Merci d'avoir créé un compte sur Bass'd !
+Pour confirmer votre inscription, veuillez cliquer sur le lien suivant :
+{lien_confirmation}
 
-    texte = f"Bonjour {nom_utilisateur},\n\nMerci de créer un compte. Pour confirmer, cliquez sur : {confirmation_link}\n\n"
+Si vous n'avez pas créé ce compte, ignorez ce message.
+"""
+
     html = f"""
-        <html>
-            <body>
-                <h1>Bass'd</h1>
-                <p>Bonjour {nom_utilisateur},</p>
-                <p>Afin de valider votre compte, veuillez appuyer sur le lien ci-dessous pour confirmer la création de votre compte :</p>
-                <p><a href="{confirmation_link}">Confirmer mon compte</a></p>
-                <p>Si vous n'avez pas créé ce compte, ignorez ce message.</p>
-            </body>
-        </html>
+    <html>
+        <body style="font-family: Arial, sans-serif;">
+            <h2 style="color:#2e6c80;">Bass'd</h2>
+            <p>Bonjour <strong>{nom_utilisateur}</strong>,</p>
+            <p>Afin de valider votre compte, veuillez appuyer sur le lien ci-dessous :</p>
+            <p><a href="{lien_confirmation}" style="color:#1a73e8;">Confirmer mon compte</a></p>
+            <p>Si vous n'avez pas créé ce compte, ignorez ce message.</p>
+        </body>
+    </html>
     """
 
     texte_mime = MIMEText(texte, "plain")
@@ -88,9 +104,8 @@ def __envoyer_courriel_confirmation(email_receveur):
     
     # on crée la connexion
     context = ssl.create_default_context()
-    with smtplib.SMTP_SSL(smtp_address, smtp_port, context=context) as server:
+    with smtplib.SMTP_SSL(adresse_smtp, port_smtp, context=context) as server:
         # connexion au compte
-        email_password = 'my_password'
-        server.login(email_adress, email_password)
+        server.login(email_transmission, email_motpasse)
         # envoi du mail
-        server.sendmail(email_address, email_receveur, message.as_string())
+        server.sendmail(email_transmission, email_receveur, msg.as_string())
