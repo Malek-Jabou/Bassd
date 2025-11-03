@@ -1,7 +1,11 @@
 import './ModifierProfil.css';
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
+
 
 export default function ModifierProfil() {
+  const navigate = useNavigate();
+  const [toast, setToast] = useState("");
 
   const [donneesForm, setdonneesForm] = useState({
     nom: "placeholder",
@@ -85,6 +89,16 @@ export default function ModifierProfil() {
 
     console.log("Réponse API:", resultat);
     console.log("Données envoyées:", donneesForm);
+
+    if (resultat[0] === "Succès des modifications.") {
+
+      setToast("Modifications complétées avec succès!");
+
+      setTimeout(() => setToast(""), 2000);
+
+      setTimeout(() => navigate("/Profil"), 1000);
+    }
+
   }
 
 
@@ -94,71 +108,76 @@ export default function ModifierProfil() {
 
 
   return (
-    <form className="formulaire" onSubmit={soumission}>
+    <div>
+      <form className="formulaire" onSubmit={soumission}>
 
 
+        <h2>Modifier le Profil</h2>
 
-      <h2>Modifier le Profil</h2>
-
-      <p className="erreur-texte">
-        {erreurs.courriel || ""}
-      </p>
-      <p className="erreur-texte">
-        {erreurs.general || ""}
-      </p>
+        <p className="erreur-texte">
+          {erreurs.courriel || ""}
+        </p>
+        <p className="erreur-texte">
+          {erreurs.general || ""}
+        </p>
 
 
-      <label>
-        Nom d'utilisateur
-        <input
-          name="nom"
-          value={donneesForm.nom}
-          onChange={changement}
-          type="text"
-        />
-      </label>
-
-      <label>
-        Courriel
-        <input
-          name="courriel"
-          value={donneesForm.courriel}
-          onChange={changement}
-          type="email"
-          className={erreurs.courriel ? "input-erreur" : ""}
-        />
-
-      </label>
-
-      <label>
-        Mot de passe
-        <div className="ligne-mot-de-passe">
+        <label>
+          Nom d'utilisateur
           <input
-            name="mot_de_passe"
-            value={donneesForm.mot_de_passe}
+            name="nom"
+            value={donneesForm.nom}
             onChange={changement}
-            type={afficherMotDePasse ? "text" : "password"}
+            type="text"
           />
-          <button
-            type="button"
-            onClick={() => setAfficherMotDePasse(!afficherMotDePasse)}
-            className="btn-show-password"
-          >
-            {afficherMotDePasse ? "Masquer" : "Afficher"}
-          </button>
-        </div>
-      </label>
+        </label>
 
-      <label>
-        Bio
-        <textarea
-          name="bio"
-          value={donneesForm.bio}
-          onChange={changement}
-        />
-      </label>
+        <label>
+          Courriel
+          <input
+            name="courriel"
+            value={donneesForm.courriel}
+            onChange={changement}
+            type="email"
+            className={erreurs.courriel ? "input-erreur" : ""}
+          />
 
-      <button type="submit">Sauvegarder les changements</button>
-    </form>
+        </label>
+
+        <label>
+          Mot de passe
+          <div className="ligne-mot-de-passe">
+            <input
+              name="mot_de_passe"
+              value={donneesForm.mot_de_passe}
+              onChange={changement}
+              type={afficherMotDePasse ? "text" : "password"}
+            />
+            <button
+              type="button"
+              onClick={() => setAfficherMotDePasse(!afficherMotDePasse)}
+              className="btn-show-password"
+            >
+              {afficherMotDePasse ? "Masquer" : "Afficher"}
+            </button>
+          </div>
+        </label>
+
+        <label>
+          Bio
+          <textarea
+            name="bio"
+            value={donneesForm.bio}
+            onChange={changement}
+          />
+        </label>
+
+        <button type="submit">Sauvegarder les changements</button>
+      </form>
+
+      {toast && <div style={{ fontSize: "0.9rem", color: "white", marginTop: "10px" }}>{toast}</div>}
+
+    </div>
+
   );
 }
