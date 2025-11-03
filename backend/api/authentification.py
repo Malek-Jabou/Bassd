@@ -1,4 +1,4 @@
-from fastapi import APIRouter
+from fastapi import APIRouter, Request
 import bcrypt
 
 from connection import get_connection
@@ -10,11 +10,11 @@ router = APIRouter(
 
 CHEMIN_BD = "../../ressources_bd/bassd.db" 
 
-@router.get("/")
-async def verifier_information_authentification():
+@router.post("/")
+async def verifier_information_authentification(request: Request):
     donnees = await request.json()
-    courriel = donnees.get("courriel")
-    mot_passe = donnees.get("motPasse")
+    courriel = donnees.get("identifiant")
+    mot_passe = donnees.get("motdepasse")
 
     message_erreur_authentification = "La combinaison courriel / mot de passe est incorrecte"
     message_erreur_champs_manquant = "Veuillez remplir l'ensemble des chanps"
@@ -28,6 +28,7 @@ async def verifier_information_authentification():
     mot_passe_hache = bcrypt.hashpw(mot_passe.encode("utf-8"), bcrypt.gensalt(12)).decode("utf-8")
 
     # Fonction pour determiner si le mot de passe est le bon
+    connexion = None 
     try:
         connexion = get_connection()
         curseur = connexion.cursor()
@@ -46,4 +47,5 @@ async def verifier_information_authentification():
     except Exception as e:
             return {"ok": False, "message": message_erreur_bd}
     finally:
-        connexion.close()
+        if connexion is not None:
+            connexion.close()
