@@ -1,7 +1,7 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
-from api import authentification, adhesion
-from api import telechargement_musique
+from backend.api import authentification, adhesion
+from backend.api import telechargement_musique
 
 app = FastAPI()
 
