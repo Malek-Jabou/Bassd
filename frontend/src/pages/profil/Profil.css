@@ -1,0 +1,47 @@
+.container-profil {
+  width: 900px;              
+  background: var(--blanc);
+  padding: 40px;
+  border-radius: 5px;
+  color: #707070;
+  text-align: center;
+}
+
+.avatar {
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  background: #444; 
+  margin-bottom: 10px;
+}
+
+.infos-profil {
+  text-align: left;
+  margin: 20px 0;
+}
+
+.bio {
+  border-radius: 5px;
+  border: 1px solid black;
+
+}
+
+.titre {
+  text-align: left;
+}
+
+.lien {
+  font-weight: bold;
+  text-decoration:none;
+  color: #F1F1F1;
+}
+
+.bouton button{
+  margin: 10px;
+  margin-top: 20px;
+  background: #3E2752;
+  border-radius: 4px;
+  color: #F1F1F1;
+  width: 150px;
+}
+

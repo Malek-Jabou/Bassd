@@ -9,7 +9,7 @@ def inserer_utilisateur(curseur, nom_utilisateur, courriel, role, mot_passe):
         INSERT INTO utilisateurs(nom_utilisateur, adresse_courriel, role, mot_passe, 
                                 est_profil_actif, date_limite_activation)
         VALUES(?, ?, ?, ?, ?, ?) ON CONFLICT(nom_utilisateur) DO NOTHING
-    """, (nom_utilisateur, courriel, role, hachage_mot_passe, True, datetime.date.today()))
+    """, (nom_utilisateur, courriel, role, hachage_mot_passe, False, datetime.date.today()))
 
     id_utilisateur = curseur.lastrowid
 

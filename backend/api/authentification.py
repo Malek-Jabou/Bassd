@@ -1,4 +1,4 @@
-from fastapi import APIRouter, Request
+from fastapi import APIRouter, Request, Response
 import bcrypt
 
 from connection import get_connection
@@ -11,7 +11,10 @@ router = APIRouter(
 CHEMIN_BD = "../../ressources_bd/bassd.db" 
 
 @router.post("/")
-async def verifier_information_authentification(request: Request):
+async def verifier_information_authentification(
+    request: Request,
+    response: Response
+):
     donnees = await request.json()
     courriel = donnees.get("identifiant")
     mot_passe = donnees.get("motdepasse")
@@ -32,15 +35,20 @@ async def verifier_information_authentification(request: Request):
     try:
         connexion = get_connection()
         curseur = connexion.cursor()
-        curseur.execute("SELECT mot_passe FROM utilisateurs WHERE adresse_courriel = ? LIMIT 1", (courriel,))
+        curseur.execute("SELECT id_utilisateur, mot_passe FROM utilisateurs WHERE adresse_courriel = ? LIMIT 1", (courriel,))
         resultat = curseur.fetchone()
         
         if resultat is None:
             return {"ok": False, "message": message_erreur_authentification}
         
-        mot_passe_hache = resultat[0]
+        id_utilisateur, mot_passe_hache = resultat
 
         if bcrypt.checkpw(mot_passe.encode("utf-8"), mot_passe_hache.encode("utf-8")):
+            response.set_cookie(
+                key="user_id",
+                value=str(id_utilisateur),
+                httponly=True
+            )
             return {"ok": True, "message": ""}
         else:
             return {"ok": False, "message": message_erreur_authentification}
