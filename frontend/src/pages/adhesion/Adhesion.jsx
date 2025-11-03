@@ -86,7 +86,7 @@ export default function Adherer() {
     <>
       <form>
         <div className="container-fluid">
-          <div className="container p-5 background-form rounded border border-dark d-flex flex-column gap-2">
+          <div className="formulaire-width container p-5 background-form rounded border border-dark d-flex flex-column gap-2">
             <div className="fs-1 gris">
                 Créer un compte
                 <div className="fs-6 redirection-adhesion">Vous avez déjà un compte? <a href="/Authentification">Connectez-vous</a></div>
