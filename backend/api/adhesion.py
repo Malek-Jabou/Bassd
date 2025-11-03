@@ -11,12 +11,47 @@ from email.mime.text import MIMEText
 from dotenv import load_dotenv
 import os
 
+import hashlib
+
 from connection import get_connection
 
 router = APIRouter(
     prefix="/adherer" 
 )
 
+
+@router.post("/activer")
+async def activerCompte(request: Request):
+    donnees = await request.json()
+    token = donnees.get("id")
+    
+    connexion = None
+    try: 
+        connexion = get_connection()
+        curseur = connexion.cursor()
+        
+        curseur.execute("SELECT id_utilisateur from utilisateurs where est_profil_actif = 0;")
+        id_utilisateurs = curseur.fetchall()
+        identifiant = None
+        for (id_utilisateur,) in id_utilisateurs:
+            if (__generer_token_activation(id_utilisateur) == token):
+                identifiant = id_utilisateur
+                break
+
+        if (identifiant):
+            curseur.execute("UPDATE utilisateurs SET est_profil_actif = 1 WHERE id_utilisateur = ?", (identifiant,))
+            connexion.commit()
+            if curseur.rowcount == 0:
+                return {"ok": False, "message": "Utilisateur introuvable ou déjà activé"}
+            else:
+                return {"ok": True, "message": "Compte activé avec succès"}
+        else:
+            return {"ok": False, "message": "Lien de confirmation invalide"}
+    except Exception as e:
+        return {"ok": False, "message": "Erreur lors de l'activation du compte"}
+    finally:
+        if connexion:
+            connexion.close()
 
 @router.post("/")
 async def confirmer_adhesion(request: Request):
@@ -42,7 +77,8 @@ async def confirmer_adhesion(request: Request):
         curseur = connexion.cursor()
         id = inserer_utilisateur(curseur, nom_utilisateur, email, role, mot_passe);
         connexion.commit()
-        lien_confirmation = f"http://localhost:5173/Adhesion/confirmer?token={id}"
+        token = __generer_token_activation(id)
+        lien_confirmation = f"http://localhost:5173/Adhesion/confirmer?token={token}"
         #__envoyer_courriel_confirmation(email, nom_utilisateur, lien_confirmation)
     except sqlite3.IntegrityError as e:
         return {"ok": False, "message" : message_erreur_deja_utilise}
@@ -110,3 +146,9 @@ Si vous n'avez pas créé ce compte, ignorez ce message.
         server.login(email_transmission, email_motpasse)
         # envoi du mail
         server.sendmail(email_transmission, email_receveur, msg.as_string())
+
+def __generer_token_activation(identifiant):
+    secret = os.getenv("SECRET_ACTIVATION")  
+    valeur_a_hasher = f"{identifiant}-{secret}".encode("utf-8")
+    token = hashlib.sha256(valeur_a_hasher).hexdigest()
+    return token
