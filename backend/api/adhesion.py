@@ -40,9 +40,10 @@ async def confirmer_adhesion(request: Request):
     try:
         connexion = get_connection()
         curseur = connexion.cursor()
-        inserer_utilisateur(curseur, nom_utilisateur, email, role, mot_passe);
+        id = inserer_utilisateur(curseur, nom_utilisateur, email, role, mot_passe);
         connexion.commit()
-        #__envoyer_courriel_confirmation(email)
+        lien_confirmation = f"http://localhost:5173/Adhesion/confirmer?token={id}"
+        #__envoyer_courriel_confirmation(email, nom_utilisateur, lien_confirmation)
     except sqlite3.IntegrityError as e:
         return {"ok": False, "message" : message_erreur_deja_utilise}
     except Exception as e:
