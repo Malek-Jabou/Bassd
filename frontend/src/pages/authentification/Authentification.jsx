@@ -33,7 +33,8 @@ export default function Authentifier() {
     if (sontChampsValides(courriel, motDePasse)) {
       fetch("http://localhost:8000/authentifier/", {
         method: "POST",
-        credentials: 'include',
+
+        credentials: "include",
         headers: {
           "Content-Type": "application/json",
         },
