@@ -1,18 +1,19 @@
+import { useEffect, useState } from "react";
 import './Profil.css';
 
-
 export default function Profil() {
+  const [utilisateur, setUtilisateur] = useState(null);
 
-  const utilisateur = {
-    nom_utilisateur: "Blob",
-    courriel: "blob@example.com",
-    prenom: "Blob",
-    nom: "Bilet",
-    telephone: "514-xxx-xxxx",
-    bio: "De la planete bleh, passionné de musique."
-  };
+  useEffect(() => {
+    fetch("http://localhost:8000/utilisateur_courant/", {
+      credentials: "include", 
+    })
+      .then(res => res.json())
+      .then(data => setUtilisateur(data))
+      .catch(err => console.error("Fetch error:", err));
+  }, []);
 
-  // const utilisateur = await fetch("/api/utilisateur_courant")
+  if (!utilisateur) return <div>Chargement...</div>;
 
   return (
     <div className="page-profil">
@@ -26,18 +27,14 @@ export default function Profil() {
         </div>
 
         <div className="infos-profil">
-          <p><strong>Prénom: </strong> {utilisateur.prenom}</p>
-          <p><strong>Nom: </strong> {utilisateur.nom}</p>
-          <p><strong>Téléphone: </strong> {utilisateur.telephone}</p>
-        </div>
-
-        <p className="titre"><strong>Bio</strong></p>
-        <div className="bio">
-           <p>{utilisateur.bio}</p>
+          <p><strong>Bio:</strong> {utilisateur.bio}</p>
+          <p><strong>Pays:</strong> {utilisateur.pays}</p>
         </div>
 
         <div className="bouton">
-          <button>  <a className="lien" href="/modifier_profil" >Modifier</a></button>
+          <button>
+            <a className="lien" href="/modifier_profil">Modifier</a>
+          </button>
           <button>Déconnexion</button>
         </div>
       </div>
