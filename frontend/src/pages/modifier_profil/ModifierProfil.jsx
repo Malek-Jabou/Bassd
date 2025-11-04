@@ -1,32 +1,55 @@
 import './ModifierProfil.css';
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
-
 
 export default function ModifierProfil() {
   const navigate = useNavigate();
   const [toast, setToast] = useState("");
+  const [userId, setUserId] = useState(null);
 
-  const [donneesForm, setdonneesForm] = useState({
-    nom: "placeholder",
-    courriel: "placeholder@example.com",
+  const [donneesForm, setDonneesForm] = useState({
+    nom: "",
+    courriel: "",
     mot_de_passe: "",
-    bio: "placeholder..",
+    bio: "",
   });
 
   const [erreurs, setErreurs] = useState({
     courriel: "",
     general: ""
-
   });
 
   const [afficherMotDePasse, setAfficherMotDePasse] = useState(false);
+
+
+  // prend les dknnées en fct de user connecté
+  useEffect(() => {
+    fetch("http://localhost:8000/utilisateur_courant/", {
+      credentials: "include" 
+    })
+      .then(res => {
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        return res.json();
+      })
+      .then(data => {
+        setDonneesForm({
+          nom: data.nom_utilisateur || "",
+          courriel: data.courriel || "",
+          mot_de_passe: "",
+          bio: data.bio || "",
+        });
+      })
+      .catch(err => {
+        console.error("Récupération Kaput:", err);
+      });
+  }, []);
+
 
   // vérification lors de changements dans le formulaire
   function changement(e) {
     const { name, value } = e.target;
 
-    setdonneesForm(prev => ({ ...prev, [name]: value }));
+    setDonneesForm(prev => ({ ...prev, [name]: value }));
 
     if (name === "courriel") {
       const regexEmail = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
@@ -61,9 +84,10 @@ export default function ModifierProfil() {
   // envoie les données vers le backend
   async function envoyerDonnee(donneesForm) {
     try {
-      //  TOD OCHANGE 1 PAR CURRENT SESH
-      const resultat = await fetch(`http://localhost:8000/modification_profil/1`, {
+      //  TODO CHANGE 1 PAR CURRENT SESH
+      const resultat = await fetch(`http://localhost:8000/modification_profil/`, {
         method: "PATCH",
+        credentials: "include",
         headers: {
           "Content-Type": "application/json"
         },
