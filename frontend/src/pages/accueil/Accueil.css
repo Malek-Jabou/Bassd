@@ -154,7 +154,7 @@
     position: relative;
     width: 100%;
     padding: 6rem clamp(2.5rem, 5vw, 4rem);
-    padding-top: 40rem; /* because hero blocks are absolute down to ~68rem */
+    padding-top: 40rem;
     padding-bottom: 10rem;
     background:
             linear-gradient(
@@ -449,7 +449,7 @@
     .hero-artists {
         margin-top: 0;
         padding: 4rem 2rem;
-        padding-top: 4rem; /* mobile: don't keep the 50rem */
+        padding-top: 4rem;
     }
 
     .artists-grid {

@@ -186,7 +186,7 @@
 
 /* ===== LOGIN BUTTON ===== */
 .login-item {
-    margin-left: .5rem;  /* smaller because of search */
+    margin-left: .5rem;
     margin-right: 1rem;
 }
 
@@ -210,7 +210,7 @@
     width: 2.75rem;
     height: 2.75rem;
     border-radius: 999px;
-    background: rgba(27, 36, 48, 0.92); /* matches your dark vibe */
+    background: rgba(27, 36, 48, 0.92);
     border: 1px solid rgba(255, 255, 255, 0.35);
     display: flex;
     align-items: center;
@@ -222,7 +222,7 @@
     transition: opacity .25s ease, transform .25s ease;
     opacity: 0;
     pointer-events: none;
-    z-index: 999; /* above everything */
+    z-index: 999;
 }
 
 .scroll-top-btn.is-visible {

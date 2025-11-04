@@ -48,7 +48,6 @@ export default function Accueil() {
                     </section>
                 </div>
 
-                {/* SECTION ARTISTES + NOUVEAUTÉS */}
                 <section>
                     <div className="hero-artists">
                         <h2>Top artistes de la semaine</h2>
@@ -95,7 +94,6 @@ export default function Accueil() {
                             </div>
                         </div>
 
-                        {/* Nouveautés INSIDE artists */}
                         <div className="artists-news">
                             <div className="artists-news-header">
                                 <h3>Nouveautés</h3>
