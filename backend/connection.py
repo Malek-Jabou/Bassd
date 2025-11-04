@@ -9,7 +9,7 @@ def get_db_path():
     """
     Retourne le chemin complet vers la base de données SQLite.
     """
-    base_dir = os.path.dirname(os.path.abspath(__file__))
+    base_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
     db_path = os.path.join(base_dir, REPERTOIRE_PARENT_RESSOURCES, NOM_BD)
     return db_path
 
@@ -19,7 +19,7 @@ def get_connection():
     """
     db_path = get_db_path()
     try:
-        connexion = sqlite3.connect(db_path)
+        connexion = sqlite3.connect(db_path, check_same_thread=False)
         return connexion
     except sqlite3.Error as e:
         print(f"Erreur lors de la connexion à la BD : {e}")

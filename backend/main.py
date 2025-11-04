@@ -1,6 +1,7 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
-from api import authentification, adhesion
+from api import telechargement_musique
+from api import authentification, adhesion, modification_profil
 
 app = FastAPI()
 
@@ -14,5 +15,8 @@ app.add_middleware(
 
 app.include_router(authentification.router)
 app.include_router(adhesion.router)
+app.include_router(modification_profil.router)
+
+app.include_router(telechargement_musique.router)
 
 
