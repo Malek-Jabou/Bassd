@@ -1,0 +1,246 @@
+:root {
+    --bg-dark: #1B2430;
+    --bg-dark-2: #101722;
+    --text-light: #ffffff;
+}
+
+/* ===== BAR ===== */
+.menu-nav {
+    position: fixed;
+    top: 4.4rem;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 20rem;
+    height: 2.4rem;
+    background: transparent;
+    border-radius: 12px;
+    box-shadow: none;
+    transition:
+            width 0.55s cubic-bezier(0.25, 1, 0.5, 1),
+            height 0.55s cubic-bezier(0.25, 1, 0.5, 1),
+            box-shadow 0.4s ease,
+            background 0.4s ease;
+    transform-origin: top center;
+    overflow: visible;
+    z-index: 10;
+}
+
+.menu-nav:hover {
+    width: 70%;
+    height: 4.2rem;
+    background: var(--bg-dark);
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.35);
+}
+
+/* ===== LOGO TAB ===== */
+.logo-tab {
+    position: absolute;
+    top: -2.8rem;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--bg-dark);
+    padding: 0.8rem 2.2rem;
+    border-radius: 12px;
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.35);
+    transition: opacity 0.4s ease 0.1s, transform 0.4s ease 0.1s;
+    z-index: 20;
+}
+
+.menu-nav:hover .logo-tab {
+    opacity: 0;
+    transform: translateX(-50%) translateY(-10px);
+}
+
+/* ===== BRAND TEXT ===== */
+.brand {
+    color: var(--text-light);
+    font-weight: 700;
+    font-style: italic;
+    font-size: 1.25rem;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+.clef {
+    width: 1.5rem;
+    height: auto;
+    position: relative;
+    top: 1px;
+    opacity: 0.95;
+    filter: drop-shadow(0 0 3px rgba(0, 0, 0, 0.4));
+    transition: transform 0.25s ease, filter 0.25s ease;
+}
+
+.brand:hover .clef {
+    transform: rotate(8deg) scale(1.05);
+    margin-right: 1rem;
+    filter: drop-shadow(0 0 6px rgba(214, 213, 168, 0.8));
+}
+
+.menu-clef {
+    position: absolute;
+    left: 1.4rem;
+    top: 50%;
+    transform: translateY(-50%) translateX(-10%);
+    width: 1.1rem;
+    opacity: 0;
+    filter: drop-shadow(0 0 3px rgba(0,0,0,0.4));
+    transition:
+            opacity 0.5s ease 0.2s,
+            transform 0.5s cubic-bezier(0.25, 1, 0.5, 1);
+    pointer-events: none;
+}
+
+.menu-nav:hover .menu-clef {
+    opacity: 1;
+    transform: translateY(-50%) translateX(0);
+}
+
+/* ===== MENU ITEMS ===== */
+.menu-items {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    list-style: none;
+    padding: 0 2rem;
+    margin: 0;
+    gap: 2.2rem;
+    opacity: 0;
+    transform: translateY(-10%);
+    transition:
+            opacity 0.4s ease 0.25s,
+            transform 0.4s ease 0.25s;
+    height: 100%;
+}
+
+.menu-nav:hover .menu-items {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* ===== INDIVIDUAL LINKS ===== */
+.menu-items li {
+    position: relative;
+}
+
+.menu-items li::before {
+    content: "";
+    position: absolute;
+    top: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: transparent;
+    transition: background .3s;
+}
+
+.menu-items li:hover::before {
+    background: var(--text-light);
+}
+
+.menu-items a {
+    text-decoration: none;
+    color: var(--text-light);
+    font-size: .8rem;
+    letter-spacing: .1em;
+    padding: .3rem .6rem;
+    border-radius: 6px;
+    transition: all .3s ease;
+}
+
+.menu-items a:hover {
+    background: var(--text-light);
+    color: var(--bg-dark);
+}
+
+/* ===== SEARCH BOX ===== */
+.search-box {
+    /* keeps it aligned with items */
+}
+
+.search-box input {
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 8px;
+    padding: 0.35rem 0.55rem;
+    color: var(--text-light);
+    font-size: 0.7rem;
+    width: 8.5rem;
+    outline: none;
+    transition: background .25s ease, border .25s ease, width .25s ease;
+}
+
+.search-box input::placeholder {
+    color: rgba(255, 255, 255, 0.5);
+    letter-spacing: .02em;
+}
+
+.search-box input:focus {
+    background: rgba(0,0,0,0.15);
+    border: 1px solid rgba(255, 255, 255, 0.55);
+    width: 10.5rem; /* lil expand on focus */
+}
+
+/* ===== LOGIN BUTTON ===== */
+.login-item {
+    margin-left: .5rem;  /* smaller because of search */
+    margin-right: 1rem;
+}
+
+.login-item a {
+    border: 2px solid var(--text-light);
+    padding: .35rem .9rem;
+    border-radius: 8px;
+    transition: all .3s ease;
+}
+
+.login-item a:hover {
+    background: var(--text-light);
+    color: var(--bg-dark);
+}
+
+/* ===== SCROLL TO TOP BTN ===== */
+.scroll-top-btn {
+    position: fixed;
+    right: 1.6rem;
+    bottom: 5rem;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 999px;
+    background: rgba(27, 36, 48, 0.92); /* matches your dark vibe */
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-size: 1.1rem;
+    cursor: pointer;
+    box-shadow: 0 12px 25px rgba(0, 0, 0, 0.35);
+    transition: opacity .25s ease, transform .25s ease;
+    opacity: 0;
+    pointer-events: none;
+    z-index: 999; /* above everything */
+}
+
+.scroll-top-btn.is-visible {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateY(0);
+}
+
+.scroll-top-btn:not(.is-visible) {
+    transform: translateY(12px);
+}
+
+.scroll-top-btn:hover {
+    background: rgba(255, 255, 255, 0.14);
+    border-color: rgba(255, 255, 255, 0.65);
+}
+
+.arrow-up {
+    line-height: 1;
+    transform: translateY(-1px);
+}
