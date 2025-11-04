@@ -5,6 +5,7 @@
 
 ## Installation
 ```bash
+make all
 cd frontend
 npm install
 npm run dev
