@@ -59,19 +59,28 @@ export default function ModifierProfil() {
   }
 
   // envoie les données vers le backend
-  async function envoyerDonnee(e) {
+  async function envoyerDonnee(donneesForm) {
     try {
-      // TODO: À CHANGER QUAND LA CONNEXION FONCITONNE
-      const response = await fetch("http://localhost:8000/modification_profil/1", {
+      //  TOD OCHANGE 1 PAR CURRENT SESH
+      const resultat = await fetch(`http://localhost:8000/modification_profil/1`, {
         method: "PATCH",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(donneesForm),
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify(donneesForm)
       });
 
-      return await response.json();
-    } catch (error) {
-      console.error("Erreur lors de l'envoi:", error);
-      return { status: "error", message: "serveur kaput (doesnt take calls)" };
+      const data = await resultat.json();
+
+      if (resultat.ok) {
+        return { ok: true, message: data[0] || "Succès des modifications." };
+      } else {
+        return { ok: false, message: data[0] || "Erreur lors de la modification." };
+      }
+
+    } catch (err) {
+      console.error("Serveur kaput:", err);
+      return { ok: false, message: err.message };
     }
   }
 
@@ -90,7 +99,7 @@ export default function ModifierProfil() {
     console.log("Réponse API:", resultat);
     console.log("Données envoyées:", donneesForm);
 
-    if (resultat[0] === "Succès des modifications.") {
+    if (resultat.ok) {
 
       setToast("Modifications complétées avec succès!");
 
