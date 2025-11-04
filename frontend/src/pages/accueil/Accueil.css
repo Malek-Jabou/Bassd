@@ -1,0 +1,502 @@
+:root {
+    --bg-dark: #0e1319;
+    --text-light: #f2f2f2;
+    --accent: #d6d5a8;
+}
+
+/* 1. breakout */
+.accueil-shell {
+    width: 100vw;
+    max-width: 100vw;
+    margin-left: calc(50% - 50vw);
+    margin-right: calc(50% - 50vw);
+    margin-top: -2rem;
+    margin-bottom: -2rem;
+    padding: 0 !important;
+}
+
+.accueil-page {
+    min-height: 100vh;
+    background: #0b0c12;
+    color: var(--text-light);
+    position: relative;
+    overflow-x: hidden;
+}
+
+/* 2. hero wrapper */
+.hero-wrapper {
+    background:
+            linear-gradient(120deg, rgba(2, 3, 4, .75) 10%, rgba(2, 3, 4, .35) 50%, rgba(2, 3, 4, 1) 100%),
+            url("/man.jpg!d") center/cover no-repeat;
+    background-attachment: fixed;
+    min-height: 100vh;
+    width: 100%;
+    position: relative;
+    padding-bottom: 8rem;
+}
+
+.hero-wrapper::after {
+    content: "";
+    position: absolute;
+    top: 1.2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100vw;
+    height: 210px;
+    background: url("/overlay.png") center/cover no-repeat;
+    opacity: 0.22;
+    pointer-events: none;
+    z-index: 1;
+}
+
+/* 3. hero main container */
+.hero-lemma {
+    position: relative;
+    min-height: auto;
+    width: 100%;
+    background: transparent;
+    overflow: visible;
+    padding: 0 clamp(2rem, 5vw, 4rem);
+    padding-bottom: 25rem;
+}
+
+.hero-badge {
+    position: absolute;
+    top: 6.2rem;
+    left: clamp(2.5rem, 6vw, 4rem);
+    font-size: 0.75rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: rgba(242, 242, 242, 0.7);
+    z-index: 2;
+}
+
+.hero-heading {
+    position: absolute;
+    top: 9.2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    text-align: center;
+    width: min(920px, 92vw);
+    z-index: 2;
+}
+
+.hero-heading h1 {
+    font-size: clamp(3.8rem, 5.5vw, 4.8rem);
+    margin: 0 0 1rem 0;
+    font-weight: 700;
+}
+
+.hero-heading p {
+    font-size: 1.3rem;
+    opacity: 0.75;
+}
+
+/* 4. feature blocks - FIXED POSITIONING */
+.hero-block {
+    position: absolute;
+    max-width: 620px;
+    width: calc(50% - 4rem);
+    line-height: 1.6;
+    z-index: 2;
+}
+
+.hero-num {
+    display: block;
+    font-family: "Courier New", monospace;
+    font-size: 1.15rem;
+    letter-spacing: 0.28em;
+    margin-bottom: 1.3rem;
+    color: rgba(214, 213, 168, 0.85);
+}
+
+.hero-title {
+    font-size: 3.2rem;
+    font-weight: 600;
+    line-height: 1.12;
+    margin-bottom: 1.2rem;
+    color: #fff;
+}
+
+.hero-text {
+    font-size: 1.25rem;
+    line-height: 1.7;
+    color: rgba(238, 238, 238, 0.9);
+}
+
+/* left alignment */
+.hero-left {
+    left: clamp(6rem, 12vw, 14rem);
+    text-align: left;
+}
+
+/* right alignment */
+.hero-right {
+    right: clamp(6rem, 12vw, 14rem);
+    text-align: right;
+}
+
+/* vertical positioning */
+.hero-1 {
+    top: 28rem;
+}
+
+.hero-2 {
+    top: 48rem;
+}
+
+.hero-3 {
+    top: 68rem;
+}
+
+/* 4.5. artists section */
+.hero-artists {
+    position: relative;
+    width: 100%;
+    padding: 6rem clamp(2.5rem, 5vw, 4rem);
+    padding-top: 40rem; /* because hero blocks are absolute down to ~68rem */
+    padding-bottom: 10rem;
+    background:
+            linear-gradient(
+                    180deg,
+                    rgba(14, 19, 25, 1) 0%,
+                    rgba(14, 19, 25, 0.8) 30%,
+                    rgba(14, 19, 25, 0.4) 60%,
+                    transparent 100%
+            ),
+            url("/headphones.jpeg") center/cover no-repeat;
+}
+
+.hero-artists h2 {
+    font-size: 2.8rem;
+    font-weight: 600;
+    margin-bottom: 2.5rem;
+    padding-bottom: 5rem;
+    color: #fff;
+    text-align: center;
+    position: relative;
+    z-index: 2;
+}
+
+.artists-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 2;
+}
+
+.artist-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    transition: transform 0.3s ease;
+    cursor: pointer;
+}
+
+.artist-card:hover {
+    transform: translateY(-8px);
+}
+
+.artist-image {
+    width: 100%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    margin-bottom: 1rem;
+    overflow: hidden;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+    transition: box-shadow 0.3s ease;
+}
+
+.artist-card:hover .artist-image {
+    box-shadow: 0 12px 32px rgba(102, 126, 234, 0.4);
+}
+
+.artist-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.artist-name {
+    font-size: 1.1rem;
+    font-weight: 500;
+    color: #fff;
+    margin-bottom: 0.3rem;
+}
+
+.artist-genre {
+    font-size: 0.9rem;
+    color: rgba(242, 242, 242, 0.6);
+}
+
+/* 4.6. NOUVEAUTÉS inside artists */
+.artists-news {
+    margin-top: 12rem;
+    max-width: 1200px;
+    margin-bottom: 2rem;
+    margin-left: auto;
+    margin-right: auto;
+    border-top: 1px solid rgba(242, 242, 242, 0.04);
+    padding-top: 2.2rem;
+    position: relative;
+    z-index: 2;
+}
+
+.artists-news-header {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    align-items: center;
+    margin-bottom: 2rem;
+}
+
+.artists-news-header h3 {
+    font-size: 1.6rem;
+    font-weight: 600;
+    color: #fff;
+}
+
+.artists-news-header p {
+    color: rgba(242, 242, 242, 0.45);
+    font-size: 0.85rem;
+}
+
+.artists-news-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1.1rem;
+}
+
+.artists-news-grid .track-card {
+    background: rgba(5, 6, 8, 0.35);
+    border: 1px solid rgba(255, 255, 255, 0.015);
+    border-radius: 1rem;
+    padding: 0.9rem 0.9rem 0.85rem;
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    transition: transform 0.15s ease-out, background 0.15s ease-out;
+}
+
+.artists-news-grid .track-card:hover {
+    background: rgba(9, 11, 14, 0.8);
+    transform: translateY(-2px);
+}
+
+.artists-news-grid .track-cover {
+    width: 50px;
+    height: 50px;
+    border-radius: 0.9rem;
+    overflow: hidden;
+    background: linear-gradient(140deg, #667eea 0%, #764ba2 100%);
+    flex: 0 0 50px;
+}
+
+.artists-news-grid .track-cover img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.artists-news-grid .track-meta {
+    flex: 1;
+    min-width: 0;
+}
+
+.artists-news-grid .track-meta h4 {
+    font-size: 0.95rem;
+    color: #fff;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.artists-news-grid .track-meta .artist {
+    font-size: 0.78rem;
+    color: rgba(242, 242, 242, 0.55);
+}
+
+.artists-news-grid .track-meta .date {
+    font-size: 0.6rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: rgba(242, 242, 242, 0.25);
+}
+
+.artists-news-grid .track-play {
+    width: 30px;
+    height: 30px;
+    border-radius: 999px;
+    border: none;
+    background: rgba(242, 242, 242, 0.05);
+    color: #fff;
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    font-size: 0.7rem;
+    transition: background 0.12s ease-out;
+}
+
+.artists-news-grid .track-card:hover .track-play {
+    background: rgba(242, 242, 242, 0.2);
+}
+
+/* footer in hero (if used) */
+.hero-foot {
+    position: absolute;
+    bottom: 2.5rem;
+    left: clamp(2.5rem, 6vw, 4rem);
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: rgba(242, 242, 242, 0.3);
+    z-index: 2;
+}
+
+/* keep above overlay */
+.hero-lemma > * {
+    z-index: 2;
+}
+
+/* 6. responsive */
+@media (max-width: 1400px) {
+    .hero-block {
+        max-width: 580px;
+        width: calc(50% - 4rem);
+    }
+
+    .hero-title {
+        font-size: 2.8rem;
+    }
+
+    .hero-text {
+        font-size: 1.15rem;
+    }
+
+    .hero-heading h1 {
+        font-size: clamp(3.2rem, 5vw, 4rem);
+    }
+}
+
+@media (max-width: 1200px) {
+    .hero-block {
+        max-width: 520px;
+        width: calc(50% - 3rem);
+    }
+
+    .hero-left {
+        left: clamp(4rem, 8vw, 8rem);
+    }
+
+    .hero-right {
+        right: clamp(4rem, 8vw, 8rem);
+    }
+
+    .hero-title {
+        font-size: 2.5rem;
+    }
+
+    .hero-text {
+        font-size: 1.1rem;
+    }
+
+    .artists-news-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 900px) {
+    .hero-wrapper::after {
+        opacity: 0.12;
+    }
+
+    .hero-heading {
+        top: 9.4rem;
+        width: 90vw;
+    }
+
+    .hero-heading h1 {
+        font-size: clamp(2.5rem, 8vw, 3.2rem);
+    }
+
+    .hero-block {
+        position: static;
+        max-width: 90%;
+        width: auto;
+        margin: 0 auto 3.5rem;
+        text-align: left;
+    }
+
+    .hero-lemma {
+        padding-top: 15rem;
+        padding-bottom: 3rem;
+    }
+
+    .hero-badge,
+    .hero-foot {
+        left: 1.5rem;
+    }
+
+    .hero-wrapper {
+        min-height: 100vh;
+    }
+
+    .hero-artists {
+        margin-top: 0;
+        padding: 4rem 2rem;
+        padding-top: 4rem; /* mobile: don't keep the 50rem */
+    }
+
+    .artists-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 2rem;
+    }
+
+    .artist-card:nth-child(5) {
+        grid-column: 1 / -1;
+        max-width: 50%;
+        margin: 0 auto;
+    }
+
+    .artists-news-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    .hero-title {
+        font-size: 1.8rem;
+    }
+
+    .hero-text {
+        font-size: 0.95rem;
+    }
+
+    .hero-artists h2 {
+        font-size: 2rem;
+    }
+
+    .artists-grid {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+    }
+
+    .artist-card:nth-child(5) {
+        max-width: 100%;
+    }
+
+    .artists-news-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .artists-news-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
