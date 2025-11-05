@@ -32,7 +32,7 @@ make all
 uvicorn main:app --reload
 ```
 
-*Note: Un environnement virtuel est requis pour que la commande fonctionne*
+*Note: Un environnement virtuel peut être nécessaire pour que la commande fonctionne*
 
 2. Dans un second terminal, depuis la racine du projet, se diriger dans le répertoire `frontend/` et y effectuer
 
