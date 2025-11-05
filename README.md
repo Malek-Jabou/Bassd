@@ -6,8 +6,6 @@ Bass'd est une application web de streaming audio moderne axée sur la lecture d
 Elle est en developpement dans le cadre du cours **INF6150 - Génie logiciel: conduite de projets informatiques**.
 
 
-
-
 ## Installation
 
 Pour installer le projet suivre les étapes suivantes
@@ -46,6 +44,13 @@ npm run dev
 - Backend: FastAPI
 - Base de données: sqlite3
 - Style: Bootstrap
+
+
+## Documentation
+
+Les schémas de conception de la base de données se retrouve dans le répertoire `conception/`
+
+
 ## Authors
 
 - [Eva Balan](https://gitlab.info.uqam.ca/balan.eva)
