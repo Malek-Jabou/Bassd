@@ -6,6 +6,7 @@ import Adhesion from './pages/adhesion/Adhesion';
 import Profil from "./pages/profil/Profil";
 import ModifierProfil from "./pages/modifier_profil/ModifierProfil.jsx";
 import Confirmation from './pages/confirmation/Confirmation';
+import Lecteur from './pages/lecteur/Lecteur';
 import 'bootstrap-icons/font/bootstrap-icons.css';
 
 function App() {
@@ -13,6 +14,7 @@ function App() {
     <Router>
       <Routes>
         <Route path="/" element={<Accueil />} />
+        <Route path="/lecteur" element={<Lecteur />} />
         <Route path="/authentification" element={<Authentification />} />
         <Route path="/adhesion/confirmer" element={< Confirmation/>} />
         <Route path="/adhesion" element={<Adhesion />} />
