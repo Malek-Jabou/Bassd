@@ -1,0 +1,11 @@
+.conteneur-erreur {
+  height: 3rem;
+}
+
+.background-form{
+  background: var(--blanc);
+}
+
+.bouton-connexion {
+  background: rgba(62, 39, 82, 1)
+}

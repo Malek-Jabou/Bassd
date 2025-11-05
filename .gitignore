@@ -1,0 +1,4 @@
+ressources_bd/
+.idea/
+*/__pycache__
+.env

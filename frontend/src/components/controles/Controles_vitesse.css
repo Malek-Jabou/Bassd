@@ -1,0 +1,19 @@
+.speed-btn-dark {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background-color: #111; /* très foncé */
+  color: #eee;            /* texte clair */
+  border: 2px solid #555;
+  font-weight: bold;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.2s, background-color 0.2s;
+}
+
+.speed-btn-dark:hover {
+  transform: scale(1.1);
+  background-color: #222;
+}

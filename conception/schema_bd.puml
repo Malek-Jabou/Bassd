@@ -1,0 +1,122 @@
+@startuml
+title Diagramme de la base de données de Bass'd
+hide circle
+skinparam dpi 200
+
+entity Utilisateurs {
+    * id_utilisateur : INTEGER <<PK>>
+    * nom_utilisateur: TEXT UNIQUE
+    * adresse_courriel: TEXT UNIQUE
+    * role : TEXT
+    * mot_passe: TEXT
+    * est_profil_active : BOOLEAN
+    * date_limite_activation : DATE
+}
+
+entity Profils {
+    * id_profil : INTEGER <<PK>>
+    * id_utilisateur : INTEGER <<FK>>
+    * id_derniere_chanson_jouee : INTEGER <<FK>>
+    * biographie : TEXT
+    * pays : TEXT
+    * date_creation_compte : DATE
+}
+
+entity Preferences {
+    * id_preference : INTEGER <<PK>>
+    * id_utilisateur : INTEGER <<FK>>
+    * volume_principal : INTEGER
+    * theme_application : TEXT
+    * langue_systeme : TEXT
+}
+
+entity ListesLecture {
+    * id_liste_lecture : INTEGER <<PK>>
+    * id_utilisateur : INTEGER <<FK>>
+    * nom_liste : TEXT
+    * description_liste : TEXT
+    * nom_createur : TEXT
+    * date_creation : DATE
+    * est_publique : BOOLEAN
+    * chemin_image : TEXT
+}
+
+entity Albums {
+    * id_album : INTEGER <<PK>>
+    * id_artiste : INTEGER <<FK>>
+    * titre : TEXT
+    * type : TEXT
+    * date_publication : DATE
+    * chemin_image : TEXT
+}
+
+entity Albums_Musiques {
+    * id_album : INTEGER <<PK>> <<FK>>
+    * id_musique : INTEGER <<PK>> <<FK>>
+}
+
+entity Listes_Musiques {
+    * id_liste_lecture : INTEGER <<PK>> <<FK>>
+    * id_musique : INTEGER <<PK>> <<FK>>
+}
+
+entity Musiques {
+    * id_musique : INTEGER <<PK>>
+    * id_artiste : INTEGER <<FK>>
+    * titre : TEXT
+    * duree : INTEGER
+    * date_publication : DATE
+    * paroles : TEXT
+    * chemin_mp3 : TEXT
+}
+
+entity Artistes_Musiques {
+    * id_artiste : INTEGER <<PK>> <<FK>>
+    * id_musique : INTEGER <<PK>> <<FK>>
+}
+
+entity Artistes_Albums {
+    * id_artiste : INTEGER <<PK>> <<FK>>
+    * id_album : INTEGER <<PK>> <<FK>>
+}
+
+entity Musiques_Genres {
+    * id_musique : INTEGER <<PK>> <<FK>>
+    * id_genre : INTEGER <<PK>> <<FK>>
+}
+
+entity GenresMusicaux {
+    * id_genre : INTEGER <<PK>>
+    * nom_genre : TEXT
+}
+
+Utilisateurs "1" -- "1" Profils
+Utilisateurs "1" -- "1" Preferences
+Utilisateurs "1" -- "0..*" ListesLecture
+Utilisateurs "1" -- "0..*" Artistes_Musiques
+Artistes_Musiques "0..*" -- "1" Musiques
+Utilisateurs "1" -- "0..*" Artistes_Albums
+Artistes_Albums "0..*" -- "1" Albums
+
+
+ListesLecture "1" -- "0..*" Listes_Musiques
+Listes_Musiques "0..*" -- "1" Musiques
+
+Albums "1" -- "0..*" Albums_Musiques
+Albums_Musiques "0..*" -- "1" Musiques
+
+Musiques "1" -- "0..*" Musiques_Genres
+Musiques_Genres "0..*" -- "1" GenresMusicaux
+
+note right of Utilisateurs
+Les utilisateurs ont un rôle bien défini
+(auditeur ou artiste). Un utilisateur artiste peut
+faire des manipulations sur les tables de musique, etc.
+end note
+
+note right of Albums
+Un "album" peut être un album régulier,
+un microalbum, un single ou une compilation
+end note
+
+@enduml
