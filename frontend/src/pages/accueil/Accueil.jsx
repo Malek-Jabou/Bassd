@@ -1,6 +1,6 @@
 import './Accueil.css';
-import Menu_navigation from '../../components/controles/Menu_navigation';
-import Footer from '../../components/controles/Footer';
+import Menu_navigation from '../../components/Menu_navigation';
+import Footer from '../../components/Footer';
 
 export default function Accueil() {
     return (
