@@ -7,7 +7,7 @@ app = FastAPI()
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:5173"],  # ton frontend
+    allow_origins=["http://localhost:5173", "http://127.0.0.1:5173"],  # ton frontend
     allow_credentials="include",
     allow_methods=["*"],  # autorise toutes les méthodes (GET, POST, etc.)
     allow_headers=["*"],  # autorise tous les headers

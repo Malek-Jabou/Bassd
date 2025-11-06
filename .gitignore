@@ -2,3 +2,5 @@ ressources_bd/
 .idea/
 */__pycache__
 .env
+.vscode/
+backend/venv/
