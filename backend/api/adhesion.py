@@ -101,15 +101,6 @@ def __envoyer_courriel_confirmation(email_receveur, nom_utilisateur, lien_confir
         msg['To'] = email_receveur
         msg['Subject'] = "Bass'd: Confirmation de votre compte"
 
-        texte = f"""Bonjour {nom_utilisateur},
-
-Merci d'avoir créé un compte sur Bass'd !
-Pour confirmer votre inscription, veuillez cliquer sur le lien suivant :
-{lien_confirmation}
-
-Si vous n'avez pas créé ce compte, ignorez ce message.
-"""
-
         html = f"""
         <html>
             <body style="font-family: Arial, sans-serif;">
@@ -122,11 +113,8 @@ Si vous n'avez pas créé ce compte, ignorez ce message.
         </html>
         """
 
-        texte_mime = MIMEText(texte, "plain")
         html_mime = MIMEText(html, "html")
    
-
-        msg.attach(texte_mime)
         msg.attach(html_mime)
     
         # on crée la connexion
