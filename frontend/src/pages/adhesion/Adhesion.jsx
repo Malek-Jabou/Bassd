@@ -37,7 +37,7 @@ export default function Adherer() {
         message.classList.add("text-success");
         setTimeout(() => {
           navigate("/authentification");
-        }, 3000);
+        }, 2000);
       }
 
     })
