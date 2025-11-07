@@ -1,4 +1,4 @@
-from fastapi import APIRouter, Request
+from fastapi import APIRouter, Request, BackgroundTasks
 from modifications_bd import inserer_utilisateur
 
 import re
@@ -42,7 +42,7 @@ async def activerCompte(request: Request):
             connexion.close()
 
 @router.post("/")
-async def confirmer_adhesion(request: Request):
+async def confirmer_adhesion(request: Request, background_tasks: BackgroundTasks):
     donnees = await request.json()
     email = donnees.get("courriel")
     nom_utilisateur = donnees.get("nom")
@@ -64,9 +64,9 @@ async def confirmer_adhesion(request: Request):
         connexion = get_connection()
         curseur = connexion.cursor()
         id = inserer_utilisateur(curseur, nom_utilisateur, email, role, mot_passe);
-        connexion.commit()
         lien_confirmation = f"http://localhost:5173/Adhesion/confirmer?token={id}"
-        __envoyer_courriel_confirmation(email, nom_utilisateur, lien_confirmation)
+        background_tasks.add_task(__envoyer_courriel_confirmation, email, nom_utilisateur, lien_confirmation)
+        connexion.commit()
     except sqlite3.IntegrityError as e:
         return {"ok": False, "message" : message_erreur_deja_utilise}
     except Exception as e:
