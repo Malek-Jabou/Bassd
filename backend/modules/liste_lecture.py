@@ -9,9 +9,16 @@ class ListeLecture:
     MODE_BOUCLE_DESACTIVER = False
 
     def __init__(self):
-        self.nom = ""
         self.liste_originale = []
         self.liste_en_cours = []
+        self.index_courant = self.DEBUT_LISTE
+        self.mode_aleatoire = self.MODE_ALEATOIRE_DESACTIVER
+        self.en_boucle = self.MODE_BOUCLE_DESACTIVER
+        self.modifie = False
+
+    def __init__(self, liste_original):
+        self.liste_originale = liste_original
+        self.liste_en_cours = self.liste_originale.copy()
         self.index_courant = self.DEBUT_LISTE
         self.mode_aleatoire = self.MODE_ALEATOIRE_DESACTIVER
         self.en_boucle = self.MODE_BOUCLE_DESACTIVER
@@ -21,7 +28,20 @@ class ListeLecture:
         self.liste_originale.append(musique)
         self.liste_en_cours.append(musique)
         self.modifie = True
-    
+        return True
+
+    def retirer_musique(self, musique):
+        try:
+            index = self.liste_originale.index(musique)
+            self.liste_originale.remove(musique)
+            # Si la musique supprimée est avant ou à l'index courant, on ajuste l'index
+            if index <= self.index_courant and self.index_courant > 0:
+                self.index_courant -= 1
+            self.modifie = True
+            return True
+        except ValueError:
+            return False # La musique n'est pas dans la liste de lecture
+
     def activer_aleatoire(self):
         self.mode_aleatoire = self.MODE_ALEATOIRE_ACTIVER
         self.liste_en_cours = random.sample(self.liste_originale, len(self.liste_originale))
