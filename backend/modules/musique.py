@@ -30,4 +30,11 @@ class Musique:
 
     def obtenir_chemin(self):
         return self.__chemin
-
+    
+    def convertir_vers_dictionnaire(self):
+        return {
+            "id_musique": self.id_musique,
+            "titre": self.titre,
+            "artiste": self.artiste,
+            "chemin_fichier": self.chemin_fichier
+        }
