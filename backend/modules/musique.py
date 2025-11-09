@@ -1,6 +1,8 @@
 
 class Musique:
 
+    URL_FICHIER_MP3 = "http://localhost:8000/fichiers_mp3/"
+
     def __init__(self, id, id_artiste, titre, duree, date_publication, paroles, chemin):
         self.__identifiant = id
         self.__identifiant_artiste = id_artiste
@@ -8,7 +10,7 @@ class Musique:
         self.__duree = duree
         self.__date_publication = date_publication
         self.__paroles = paroles
-        self.__chemin = chemin
+        self.__chemin = self.__construire_chemin(chemin)
     
     def obtenir_identifiant(self):
         return self.__identifiant
@@ -33,8 +35,15 @@ class Musique:
     
     def convertir_vers_dictionnaire(self):
         return {
-            "id_musique": self.id_musique,
-            "titre": self.titre,
-            "artiste": self.artiste,
-            "chemin_fichier": self.chemin_fichier
+            "id_musique": self.obtenir_identifiant(),
+            "titre": self.obtenir_titre(),
+            "artiste": self.obtenir_identifiant_artiste(), #TODO Changer pour mettre le nom de l'artiste
+            "chemin_fichier": self.obtenir_chemin()
         }
+
+    def __construire_chemin(self, chemin):
+        pos = chemin.find("fichiers_mp3/")
+        if pos != -1:
+            return self.URL_FICHIER_MP3 + chemin[pos + len("fichiers_mp3/"):] 
+        else:
+            return chemin
