@@ -1,16 +1,23 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
-from api import telechargement_musique
+from fastapi.staticfiles import StaticFiles
+from pathlib import Path
+from api import telechargement_musique, liste_musique 
 from api import authentification, adhesion, modification_profil, utilisateur_courant
 
+# Obtenir chemin du repertoire de musique
+dossier_mp3 = Path(__file__).parent.parent / "ressources_bd/fichiers_mp3"
+
 app = FastAPI()
+app.mount("/fichiers_mp3", StaticFiles(directory=dossier_mp3))
+
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:5173", "http://127.0.0.1:5173"],  # ton frontend
+    allow_origins=["http://localhost:5173", "http://127.0.0.1:5173"],  
     allow_credentials="include",
-    allow_methods=["*"],  # autorise toutes les méthodes (GET, POST, etc.)
-    allow_headers=["*"],  # autorise tous les headers
+    allow_methods=["*"],  
+    allow_headers=["*"],
 )
 
 app.include_router(authentification.router)
@@ -19,5 +26,5 @@ app.include_router(modification_profil.router)
 app.include_router(utilisateur_courant.router)
 
 app.include_router(telechargement_musique.router)
-
+app.include_router(liste_musique.router)
 
