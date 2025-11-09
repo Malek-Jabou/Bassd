@@ -88,3 +88,8 @@ class ListeLecture:
         # Si on est déjà au début, on met la même chanson
         return self.obtenir_musique_actuelle() 
 
+    def mettre_a_jour(self):
+        if self.modifie:
+            # Appel à la base de donnée avec la self.liste_originale
+            return None #TODO
+
