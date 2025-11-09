@@ -87,7 +87,6 @@ class ListeLecture:
 
     def convertir_vers_dictionnaire(self):
         return {
-            "nom": self.nom,
             "liste_originale": [m.convertir_vers_dictionnaire() for m in self.liste_originale],
             "liste_en_cours": [m.convertir_vers_dictionnaire() for m in self.liste_en_cours],
             "index_courant": self.index_courant,
