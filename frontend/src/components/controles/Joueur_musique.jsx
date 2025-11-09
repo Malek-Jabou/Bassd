@@ -5,11 +5,38 @@ import Boutton_play_pause from "./Boutton_play_pause";
 import "./Joueur_musique.css";
 
 export default function Joueur_musique() {
+
+  const [listeLecture, setListeLecture] = useState([]);
+  const [indexCourant, setIndexCourant] = useState(0);
+
   const [isPlaying, setIsPlaying] = useState(false);
   const [speed, setSpeed] = useState(1);
   const [progress, setProgress] = useState(0);
 
   const audioRef = useRef(null);
+
+  useEffect(() => {
+    async function chargerListe() {
+      try {
+        const response = await fetch("http://localhost:8000/liste/exemple/");
+        if (!response.ok) return;
+        const data = await response.json();
+        console.log(data);
+        if (data.ok && data.liste.liste_en_cours.length > 0) {
+          setListeLecture(data.liste.liste_en_cours);
+          setIndexCourant(data.liste.index_courant);
+          if (audioRef.current) {
+            audioRef.current.src =
+              data.liste.liste_en_cours[data.liste.index_courant].chemin_fichier;
+          }
+        }
+      } catch (err) {
+        console.error("Erreur fetch :", err);
+      }
+    }
+
+    chargerListe();
+  }, []);
 
   useEffect(() => {
     if (!audioRef.current) return;
