@@ -11,23 +11,23 @@ class Musique:
         self.__chemin = chemin
     
     def obtenir_identifiant(self):
-        return self.identifiant
+        return self.__identifiant
 
     def obtenir_identifiant_artiste(self):
-        return self.identifiant_artiste
+        return self.__identifiant_artiste
 
     def obtenir_titre(self):
-        return self.titre
+        return self.__titre
 
     def obtenir_duree(self):
-        return self.duree
+        return self.__duree
 
     def obtenir_date_publication(self):
-        return self.date_publication
+        return self.__date_publication
 
     def obtenir_paroles(self):
-        return self.paroles
+        return self.__paroles
 
     def obtenir_chemin(self):
-        return self.chemin
+        return self.__chemin
 
