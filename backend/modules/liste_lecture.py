@@ -8,16 +8,8 @@ class ListeLecture:
     MODE_BOUCLE_ACTIVER = True
     MODE_BOUCLE_DESACTIVER = False
 
-    def __init__(self):
-        self.liste_originale = []
-        self.liste_en_cours = []
-        self.index_courant = self.DEBUT_LISTE
-        self.mode_aleatoire = self.MODE_ALEATOIRE_DESACTIVER
-        self.en_boucle = self.MODE_BOUCLE_DESACTIVER
-        self.modifie = False
-
-    def __init__(self, liste_original):
-        self.liste_originale = liste_original
+    def __init__(self, liste_originale=None):
+        self.liste_originale = liste_originale or []
         self.liste_en_cours = self.liste_originale.copy()
         self.index_courant = self.DEBUT_LISTE
         self.mode_aleatoire = self.MODE_ALEATOIRE_DESACTIVER
@@ -92,4 +84,15 @@ class ListeLecture:
         if self.modifie:
             # Appel à la base de donnée avec la self.liste_originale
             return None #TODO
+
+    def convertir_vers_dictionnaire(self):
+        return {
+            "nom": self.nom,
+            "liste_originale": [m.convertir_vers_dictionnaire() for m in self.liste_originale],
+            "liste_en_cours": [m.convertir_vers_dictionnaire() for m in self.liste_en_cours],
+            "index_courant": self.index_courant,
+            "mode_aleatoire": self.mode_aleatoire,
+            "en_boucle": self.en_boucle,
+            "modifie": self.modifie,
+        }
 
