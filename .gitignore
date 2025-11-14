@@ -3,4 +3,4 @@ ressources_bd/
 */__pycache__
 .env
 .vscode/
-backend/venv/
+.venv/
