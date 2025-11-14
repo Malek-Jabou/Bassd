@@ -21,7 +21,7 @@ function App() {
         <Route path="/adhesion" element={<Adhesion />} />
         <Route path="/profil" element={<Profil />} />
         <Route path="/modifier_profil" element={<ModifierProfil />} />
-        <Route path="/modifier_info_liste" element={<ModifierInfoListe />} />
+        <Route path="/modifier_info_liste/:idListe" element={<ModifierInfoListe />} />
       </Routes>
     </Router>
   );
