@@ -3,7 +3,10 @@ SCRIPT_INSTALLATION=script_installation_bd.py
 CHEMIN_SCRIPT_REMPLISSAGE=configuration.script_remplissage_bd
 VENV=.venv
 VENV_PYTHON=$(VENV)/bin/python3 -m
+VENV_NPM=$(VENV)/bin/npm
 CHEMIN_REQUIREMENTS=backend/requirements.txt
+CHEMIN_BACKEND=backend/
+CHEMIN_FRONTEND=frontend/
 
 .PHONY: configuration remplissage clean all
 
@@ -21,7 +24,12 @@ venv:
 	else \
 		python3 -m venv $(VENV); \
 		$(VENV_PYTHON) pip install -r $(CHEMIN_REQUIREMENTS); \
+		$(VENV_PYTHON) nodeenv -p; \
+		$(VENV_NPM) install --prefix $(CHEMIN_FRONTEND); \
 	fi
+
+run:
+	. $(VENV)/bin/activate && $(VENV_NPM) run dev --prefix $(CHEMIN_FRONTEND)
 
 clean:
 	rm -rf $(REPERTOIRE_RESSOURCES_BD)
