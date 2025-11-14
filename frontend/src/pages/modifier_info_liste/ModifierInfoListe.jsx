@@ -4,6 +4,7 @@ import { useNavigate } from "react-router-dom";
 import { useParams } from "react-router-dom";
 
 export default function ModifierProfil() {
+  const navigate = useNavigate();
 
   const { idListe } = useParams();
   
@@ -15,8 +16,8 @@ export default function ModifierProfil() {
     publique: false
   });
 
-  function obtenir_info_liste(){
-    fetch("http://localhost:8000/obtenir_liste/", {  
+  async function obtenir_info_liste(){
+    const reponse = await fetch("http://localhost:8000/liste/obtenir_liste/", {  
         method: "POST",
         credentials: "include" ,
         headers: {
@@ -25,21 +26,14 @@ export default function ModifierProfil() {
         body: JSON.stringify({
             id: idListe
         })
-    })
-      .then(reponse => {
-        if (!reponse.ok) throw new Error(`HTTP ${res.status}`);
-        return reponse.json();
-      })
-      .then(donnees => {
-        setDonneesForm({
-          nom: donnees.nom || "",
-          description: donnees.description || "",
-          publique: donnees.publique,
-        });
-      })
-      .catch(err => {
-        console.error("Erreur lors de la récupération des données de la liste:", err);
-      });
+    });
+    if (!reponse.ok) throw new Error(`HTTP ${reponse.status}`);
+    const donnees = await reponse.json();
+    setDonneesForm({
+        nom: donnees["nom"] || "",
+        description: donnees["description"] || "",
+        publique: donnees["publique"],
+    });
   }
 
 
@@ -52,14 +46,14 @@ export default function ModifierProfil() {
   }
   
   async function modifierInfoListe() {
-    const reponse = fetch("http://localhost:8000/modifier_liste/",{
+    const reponse = await fetch("http://localhost:8000/liste/modifier_liste/",{
       method: "POST",
       credentials: "include",
       headers: {
         "Content-Type": "application/json",
       },
       body: JSON.stringify({ 
-        id: {idListe},
+        id: idListe,
         nom: donneesListe.nom,
         description: donneesListe.description,
         publique: donneesListe.publique
@@ -76,7 +70,7 @@ export default function ModifierProfil() {
         setMessageErreur(donnees.message);
         // TODO Naviguer à la page de la liste de lecture
         setTimeout(() => {
-          const url = "/liste/" + {idListe}
+          const url = "/liste/" + idListe
           navigate(url);
         }, 2000);
     }
@@ -124,7 +118,7 @@ export default function ModifierProfil() {
                         <label for="prive">Privée</label>
                     </div>
                     <div className="d-flex gap-2">
-                        <input type="radio" id="publique" name="visibilite" value="1" hecked={donneesListe.publique} onChange={() => setDonneesForm({ ...donneesListe, publique: true })} />
+                        <input type="radio" id="publique" name="visibilite" value="1" checked={donneesListe.publique} onChange={() => setDonneesForm({ ...donneesListe, publique: true })} />
                         <label for="publique">Publique</label>
                     </div>
                 </fieldset>
