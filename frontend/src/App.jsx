@@ -9,24 +9,26 @@ import CreerListeLecture from "./pages/creer_liste_lecture/CreerListeLecture.jsx
 import ModifierInfoListe from "./pages/modifier_info_liste/ModifierInfoListe";
 import Confirmation from './pages/confirmation/Confirmation';
 import Lecteur from './pages/lecteur/Lecteur';
+import Playlist from './pages/playlists/Playlists.jsx';
 import 'bootstrap-icons/font/bootstrap-icons.css';
 
 function App() {
-  return (
-    <Router>
-      <Routes>
-        <Route path="/" element={<Accueil />} />
-        <Route path="/lecteur" element={<Lecteur />} />
-        <Route path="/authentification" element={<Authentification />} />
-        <Route path="/adhesion/confirmer" element={< Confirmation/>} />
-        <Route path="/adhesion" element={<Adhesion />} />
-        <Route path="/profil" element={<Profil />} />
-        <Route path="/modifier_profil" element={<ModifierProfil />} />
-        <Route path="/modifier_info_liste/:idListe" element={<ModifierInfoListe />} />
-        <Route path="/creer_liste" element={<CreerListeLecture/>} />
-      </Routes>
-    </Router>
-  );
+    return (
+        <Router>
+            <Routes>
+                <Route path="/" element={<Accueil />} />
+                <Route path="/lecteur" element={<Lecteur />} />
+                <Route path="/authentification" element={<Authentification />} />
+                <Route path="/adhesion/confirmer" element={<Confirmation />} />
+                <Route path="/adhesion" element={<Adhesion />} />
+                <Route path="/profil" element={<Profil />} />
+                <Route path="/modifier_profil" element={<ModifierProfil />} />
+                <Route path="/modifier_info_liste/:idListe" element={<ModifierInfoListe />} />
+                <Route path="/creer_liste" element={<CreerListeLecture />} />
+                <Route path="/playlists" element={<Playlist />} />
+            </Routes>
+        </Router>
+    );
 }
 
 export default App
