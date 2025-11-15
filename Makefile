@@ -8,7 +8,10 @@ CHEMIN_REQUIREMENTS=backend/requirements.txt
 CHEMIN_BACKEND=backend/
 CHEMIN_FRONTEND=frontend/
 
-.PHONY: configuration remplissage clean all
+.PHONY: run all configuration remplissage clean
+
+run:
+	. $(VENV)/bin/activate && $(VENV_NPM) run dev --prefix $(CHEMIN_FRONTEND)
 
 all: clean configuration remplissage venv
 
@@ -27,9 +30,6 @@ venv:
 		$(VENV_PYTHON) nodeenv -p; \
 		$(VENV_NPM) install --prefix $(CHEMIN_FRONTEND); \
 	fi
-
-run:
-	. $(VENV)/bin/activate && $(VENV_NPM) run dev --prefix $(CHEMIN_FRONTEND)
 
 clean:
 	rm -rf $(REPERTOIRE_RESSOURCES_BD)
