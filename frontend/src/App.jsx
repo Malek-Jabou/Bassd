@@ -5,6 +5,7 @@ import Authentification from './pages/authentification/Authentification';
 import Adhesion from './pages/adhesion/Adhesion';
 import Profil from "./pages/profil/Profil";
 import ModifierProfil from "./pages/modifier_profil/ModifierProfil.jsx";
+import CreerListeLecture from "./pages/creer_liste_lecture/CreerListeLecture.jsx"
 import ModifierInfoListe from "./pages/modifier_info_liste/ModifierInfoListe";
 import Confirmation from './pages/confirmation/Confirmation';
 import Lecteur from './pages/lecteur/Lecteur';
@@ -22,6 +23,7 @@ function App() {
         <Route path="/profil" element={<Profil />} />
         <Route path="/modifier_profil" element={<ModifierProfil />} />
         <Route path="/modifier_info_liste/:idListe" element={<ModifierInfoListe />} />
+        <Route path="/creer_liste" element={<CreerListeLecture/>} />
       </Routes>
     </Router>
   );
