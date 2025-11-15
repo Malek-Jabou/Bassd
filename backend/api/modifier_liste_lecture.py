@@ -1,8 +1,9 @@
-from fastapi import APIRouter, Request, HTTPException
+from fastapi import APIRouter, Request, HTTPException, UploadFile, File, Form
 import sqlite3
 import bcrypt
 import os
 import uuid
+import shutil
 from connection import get_connection
 
 router = APIRouter(
@@ -32,6 +33,7 @@ async def obtenir_liste(request: Request):
         if not resultat:
             raise HTTPException(status_code=404, detail="Liste non trouvée ou accès refusé")
         nom_liste, description_liste, est_publique, chemin_image = resultat
+        chemin_image = __securiser_chemin_image(chemin_image)
         donnees_liste = {
             "nom": nom_liste,
             "description": description_liste,
@@ -43,6 +45,13 @@ async def obtenir_liste(request: Request):
         if connexion:
             connexion.close()
 
+
+def __securiser_chemin_image(chemin):
+    pos = chemin.find("fichiers_png/")
+    if pos != -1:
+        return "http://localhost:8000/fichiers_png/" + chemin[pos + len("fichiers_png/"):] 
+    else:
+        return chemin
 
 
 @router.post("/modifier_liste/")
@@ -57,26 +66,20 @@ async def modifier_liste(request: Request):
     nom = donnees.get("nom")
     description = donnees.get("description")
     publique = donnees.get("publique")
-    chemin_image = donnees.get("cheminImage")
 
-    if identifiant is None or not nom or not description or not chemin_image or publique is None:
+    if identifiant is None or not nom or not description or publique is None:
         raise HTTPException(status_code=400, detail="Erreur lors de la modification demandée")
 
     connexion = None
     try:
-        nom_image_liste = f"{uuid.uuid4()}.png"
-        chemin_rep_ressources = os.path.join(os.path.dirname(os.getcwd()), NOM_REP_RESSOURCES)
-        chemin_image = os.path.join(chemin_rep_ressources, NOM_REP_IMAGES, nom_image_liste)
-        print(chemin_image)
         connexion = get_connection()
         curseur = connexion.cursor()
         curseur.execute(""" UPDATE listes_lecture 
                             SET nom_liste = ?,
                             description_liste = ?,
-                            est_publique = ?,
-                            chemin_image = ?
+                            est_publique = ?
                             WHERE id_liste_lecture = ? AND id_utilisateur = ?;
-                            """, (nom, description, publique, chemin_image, identifiant, user_id,))
+                            """, (nom, description, publique, identifiant, user_id,))
         if curseur.rowcount == 0:
             raise HTTPException(status_code=404, detail="Liste non trouvée ou accès refusé")
         connexion.commit()
@@ -85,3 +88,61 @@ async def modifier_liste(request: Request):
         if connexion:
             connexion.close()
 
+@router.post("/modifier_image/")
+async def modifier_liste(
+    request: Request,
+    image: UploadFile = File(...),
+    id_liste: str = Form(...)
+):
+
+    # Validation cookie
+    user_id = request.cookies.get("user_id")
+    if not user_id:
+        raise HTTPException(status_code=401, detail="Utilisateur non authentifié")
+
+    # Validation id_liste
+    if not id_liste:
+        raise HTTPException(status_code=400, detail="Aucune liste demandée")
+
+    # Validation fichier
+    extension_permises = {"jpeg", "jpg", "png", "svg"}
+    extension_fichier = image.filename.rsplit(".", 1)[-1].lower()
+    if extension_fichier not in extension_permises or image.content_type not in ["image/png", "image/jpeg", "image/svg+xml"]:
+        raise HTTPException(status_code=400, detail="Type image non autorisé")
+    
+    # Créer le chemin du fichier
+    nouveau_nom_fichier = f"{uuid.uuid4()}.{extension_fichier}"
+    chemin_rep_ressources = os.path.join(os.path.dirname(os.getcwd()), NOM_REP_RESSOURCES)
+    chemin_image = os.path.join(chemin_rep_ressources, NOM_REP_IMAGES, nouveau_nom_fichier)
+
+    # Copie le fichier dans le chemin donné
+    with open(chemin_image, "wb") as buffer:
+        shutil.copyfileobj(image.file, buffer)
+
+    # Obtenir le chemin de l'ancienne image
+    connexion = None
+    try:
+        connexion = get_connection()
+        curseur = connexion.cursor()
+        curseur.execute("SELECT chemin_image from listes_lecture WHERE id_liste_lecture = ? AND id_utilisateur = ?;", (id_liste, user_id,))
+        resultat = curseur.fetchone()
+
+        # Supprimer l'ancienne image
+        if not resultat:
+            raise HTTPException(status_code=404, detail="Liste non trouvée ou accès refusé")
+
+        ancien_chemin = resultat[0]
+        if ancien_chemin and os.path.exists(ancien_chemin):
+            if ancien_chemin.lower().endswith(('.png', '.jpg', '.jpeg', '.svg')):
+                os.remove(ancien_chemin)
+
+        # Met a jour le chemin de l'image dans la base de données
+        curseur.execute("UPDATE listes_lecture SET chemin_image = ? WHERE id_liste_lecture = ? AND id_utilisateur = ?;", (chemin_image, id_liste, user_id))
+        if curseur.rowcount == 0:
+            raise HTTPException(status_code=404, detail="Liste non trouvée ou accès refusé")
+        connexion.commit()
+        return {"ok": True, "message": "Changements sauvegardés."}
+
+    finally:
+        if connexion:
+            connexion.close()
