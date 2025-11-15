@@ -48,6 +48,35 @@ export default function ModifierProfil() {
     return false;
   }
   
+  async function supprimerListe() {
+    const reponse = await fetch("http://localhost:8000/liste/supprimer_liste/",{
+      method: "POST",
+      credentials: "include",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({ 
+        id: idListe,
+      }),
+    });
+    const donnees = await reponse.json();
+    if (!donnees.ok) {
+        setMessageErreur(donnees.message);
+        return;
+    } else {
+        const conteneurMessage = document.getElementById('conteneur-erreur');
+        conteneurMessage.classList.remove('text-danger');
+        conteneurMessage.classList.add("text-success");
+        setMessageErreur(donnees.message);
+        
+        // TODO Naviguer à la pages des listes ou home
+        setTimeout(() => {
+          const url = "/home/"
+          navigate(url);
+        }, 2000);
+    }
+  }
+
   async function modifierInfoListe() {
     const reponse = await fetch("http://localhost:8000/liste/modifier_liste/",{
       method: "POST",
@@ -143,7 +172,7 @@ export default function ModifierProfil() {
                       </div>
                       <div className="modal-footer">
                         <button type="button" className="btn btn-secondary" data-bs-dismiss="modal">Annuler</button>
-                        <button type="button" className="btn btn-danger">Supprimer la liste</button>
+                        <button onClick={supprimerListe} type="button" className="btn btn-danger" data-bs-dismiss="modal">Supprimer la liste</button>
                       </div>
                     </div>
                   </div>
