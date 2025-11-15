@@ -73,7 +73,7 @@
     display: flex;
     align-items: center;
     gap: 0.8rem;
-    padding-left: 0.5rem;
+    margin-left: -1.5rem;
 }
 
 .playlist-item {
@@ -96,18 +96,26 @@
 }
 
 .playlist-item-icon {
-    width: 26px;
-    height: 26px;
-    border-radius: 999px;
-    border: 2px solid #999;
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    overflow: hidden;
+    background: #11131a;
     display: flex;
     align-items: center;
     justify-content: center;
 }
 
+.playlist-item-thumb {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
 .playlist-disc {
-    width: 12px;
-    height: 12px;
+    width: 18px;
+    height: 18px;
     border-radius: 50%;
     border: 2px solid #999;
     box-shadow: 0 0 0 2px #222;
@@ -163,7 +171,7 @@
     bottom: 0;
     left: 0;
     width: 260px;
-    padding: 0.75rem 2rem 0.75rem 3rem;
+    padding: 0.75rem 1rem 0.75rem 3rem;
     border-top: 1px solid #191d26;
     background: #05060a;
     display: flex;
@@ -180,6 +188,7 @@
     gap: 0.8rem;
     flex: 1;
     min-width: 0;
+
 }
 
 .playlist-user-settings {
@@ -217,16 +226,20 @@
 .playlist-user-info {
     display: flex;
     flex-direction: column;
+    align-items: flex-start;
+    text-align: left;
 }
 
 .playlist-user-name {
     font-size: 0.9rem;
     font-weight: 500;
+    text-align: left;
 }
 
 .playlist-user-role {
     font-size: 0.75rem;
     color: #8b90a0;
+    text-align: left;
 }
 
 /* ===== CONTENU PRINCIPAL ===== */
@@ -278,6 +291,8 @@
     display: flex;
     flex-direction: column;
     gap: 0.4rem;
+    align-items: flex-start;
+    text-align: left;
 }
 
 .playlist-header-label {
@@ -290,6 +305,7 @@
 .playlist-header-title {
     font-size: clamp(2rem, 3vw, 2.8rem);
     margin: 0;
+    text-align: left;
 }
 
 .playlist-header-description {
@@ -297,6 +313,7 @@
     color: #c1c4d3;
     max-width: 40rem;
     font-size: 0.95rem;
+    text-align: left;
 }
 
 .playlist-header-meta {
@@ -646,6 +663,8 @@
     display: flex;
     flex-direction: column;
     min-width: 0;
+    align-items: flex-start;
+    text-align: left;
 }
 
 .player-title {
@@ -654,11 +673,13 @@
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
+    text-align: left;
 }
 
 .player-artist {
     font-size: 0.8rem;
     color: #9ea3b3;
+    text-align: left;
 }
 
 .player-center {
