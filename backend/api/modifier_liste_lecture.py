@@ -173,11 +173,7 @@ async def modifier_liste(
         # Supprimer l'ancienne image
         if not resultat:
             raise HTTPException(status_code=404, detail="Liste non trouvée ou accès refusé")
-
-        ancien_chemin = resultat[0]
-        if ancien_chemin and os.path.exists(ancien_chemin):
-            if ancien_chemin.lower().endswith(('.png', '.jpg', '.jpeg', '.svg')):
-                os.remove(ancien_chemin)
+        __retirer_fichier(resultat[0])
 
         # Met a jour le chemin de l'image dans la base de données
         curseur.execute("UPDATE listes_lecture SET chemin_image = ? WHERE id_liste_lecture = ? AND id_utilisateur = ?;", (chemin_image, id_liste, user_id))
@@ -204,8 +200,15 @@ async def supprimer_liste(request: Request):
 
     connexion = None
     try:
+        # Obtenir le chemin du fichier actuel -> Le retirer avant de retirer le tout de la bd
         connexion = get_connection()
         curseur = connexion.cursor()
+        curseur.execute("SELECT chemin_image from listes_lecture WHERE id_liste_lecture = ? AND id_utilisateur = ?;", (identifiant, user_id,))
+        resultat = curseur.fetchone()
+        if not resultat:
+            raise HTTPException(status_code=404, detail="Liste non trouvée ou accès refusé")
+        __retirer_fichier(resultat[0])
+
         curseur.execute(" DELETE from listes_lecture WHERE id_liste_lecture = ? AND id_utilisateur = ?; ", (identifiant, user_id,))
         curseur.execute(""" DELETE FROM listes_musiques WHERE id_liste_lecture NOT IN (SELECT id_liste_lecture FROM listes_lecture)""")
         connexion.commit()
@@ -215,3 +218,8 @@ async def supprimer_liste(request: Request):
     finally:
         if connexion:
             connexion.close()
+
+def __retirer_fichier(chemin_fichier):
+    if chemin_fichier and os.path.exists(chemin_fichier):
+        if chemin_fichier.lower().endswith(('.png', '.jpg', '.jpeg', '.svg')):
+            os.remove(chemin_fichier)
