@@ -97,7 +97,7 @@ export default function Playlist() {
     }
 
     function handleShuffle() {
-        setIsShuffled(!isShuffled);
+        setIsShuffled((prev) => !prev);
     }
 
     function handleSort(type) {
@@ -105,10 +105,17 @@ export default function Playlist() {
     }
 
     function handlePlayPlaylist() {
-        setIsPlaying(true);
-        if (selectedPlaylist && selectedPlaylist.musiques.length > 0) {
+        if (!selectedPlaylist || selectedPlaylist.musiques.length === 0) return;
+
+        // Si aucune piste n'est encore sélectionnée, démarrer sur la première
+        if (!currentTrack) {
             setSelectedTrackId(selectedPlaylist.musiques[0].id_musique);
+            setIsPlaying(true);
+            return;
         }
+
+        // Sinon : basculer lecture / pause
+        setIsPlaying((prev) => !prev);
     }
 
     function handlePlayTrack(trackId) {
@@ -117,11 +124,14 @@ export default function Playlist() {
     }
 
     function handleTogglePlay() {
-        setIsPlaying(!isPlaying);
+        // Bouton central du lecteur (en bas)
+        setIsPlaying((prev) => !prev);
     }
 
     function handleVolumeChange(e) {
-        setVolume(e.target.value);
+        const newVolume = Number(e.target.value);
+        setVolume(newVolume);
+        // plus tard : appliquer newVolume à ton <audio> ou contexte global
     }
 
     // Trier les pistes selon le critère sélectionné
