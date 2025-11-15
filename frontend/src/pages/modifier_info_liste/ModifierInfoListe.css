@@ -2,3 +2,12 @@
     height: 5rem;
     resize: none;
 }
+
+.bouton-suppression {
+    background-color: rgba(62, 39, 82, 1);
+    transition: 200ms;
+}
+
+.bouton-suppression:hover {
+    background-color: rgb(170, 56, 56);
+}

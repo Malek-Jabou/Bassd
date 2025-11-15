@@ -3,6 +3,9 @@ import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { useParams } from "react-router-dom";
 
+import 'bootstrap/dist/css/bootstrap.min.css';
+import 'bootstrap/dist/js/bootstrap.bundle.min.js';
+
 export default function ModifierProfil() {
   const navigate = useNavigate();
 
@@ -123,8 +126,28 @@ export default function ModifierProfil() {
                     </div>
                 </fieldset>
               </div>
-              <div className="element-formulaire transition-bouton">
-                <button onClick={validerChangement} className="bouton-connexion blanc rounded">  Sauvegarder les changements</button>
+              <div className="d-flex gap-2 element-formulaire transition-bouton">
+                <button onClick={validerChangement} className="bouton-connexion blanc rounded">Sauvegarder les changements</button>
+                <button type="button" data-bs-toggle="modal" data-bs-target="#modalSupprimerListe" className="bouton-suppression blanc rounded">Supprimer la liste de lecture</button>
+                <div className="modal fade" id="modalSupprimerListe" tabindex="-1" aria-labelledby="modalSupprimerListeLabel" aria-hidden="true">
+                  <div className="modal-dialog">
+                    <div className="modal-content">
+                      <div className="modal-header">
+                        <h5 className="modal-title" id="modalSupprimerListeLabel">Confirmer la suppression</h5>
+                        <button type="button" className="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                      </div>
+                      <div className="modal-body">
+                        Voulez-vous vraiment supprimer cette liste de lecture ?<br />
+                        Cette action est irr&eacute;versible.
+
+                      </div>
+                      <div className="modal-footer">
+                        <button type="button" className="btn btn-secondary" data-bs-dismiss="modal">Annuler</button>
+                        <button type="button" className="btn btn-danger">Supprimer la liste</button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
