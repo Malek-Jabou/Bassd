@@ -108,18 +108,18 @@ export default function ModifierProfil() {
               </div>
               <div className="d-flex flex-column">
                 <label className="gris text-start" htmlFor="description">Description</label>
-                <textarea class="form-control" id="description" value={donneesListe.description} onChange={e => setDonneesForm({ ...donneesListe, description: e.target.value})}></textarea>
+                <textarea className="form-control" id="description" value={donneesListe.description} onChange={e => setDonneesForm({ ...donneesListe, description: e.target.value})}></textarea>
               </div>
               <div className="d-flex flex-column">
                 <fieldset className="d-flex gap-3">
                     <div>Visibilité de la liste de lecture:</div>
                     <div className="d-flex gap-2">
                         <input type="radio" id="prive" name="visibilite" value="0" checked={!donneesListe.publique} onChange={() => setDonneesForm({ ...donneesListe, publique: false })} />
-                        <label for="prive">Privée</label>
+                        <label htmlFor="prive">Privée</label>
                     </div>
                     <div className="d-flex gap-2">
                         <input type="radio" id="publique" name="visibilite" value="1" checked={donneesListe.publique} onChange={() => setDonneesForm({ ...donneesListe, publique: true })} />
-                        <label for="publique">Publique</label>
+                        <label htmlFor="publique">Publique</label>
                     </div>
                 </fieldset>
               </div>
