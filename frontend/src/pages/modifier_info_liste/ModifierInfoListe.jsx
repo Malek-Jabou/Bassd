@@ -3,6 +3,7 @@ import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { useParams } from "react-router-dom";
 
+import imageDefaut from '../../assets/ImagePlaylistDefaut.png'
 import 'bootstrap/dist/css/bootstrap.min.css';
 import 'bootstrap/dist/js/bootstrap.bundle.min.js';
 
@@ -10,13 +11,14 @@ export default function ModifierProfil() {
   const navigate = useNavigate();
 
   const { idListe } = useParams();
-  
+  const [fichierImage, setfichierImage] = useState(null);
   const [messageErreur, setMessageErreur] = useState("");
 
-  const [donneesListe, setDonneesForm] = useState({
+  const [donneesListe, setDonneesListe] = useState({
     nom: "",
     description: "",
-    publique: false
+    publique: false,
+    lienImage: imageDefaut
   });
 
   async function obtenir_info_liste(){
@@ -32,10 +34,11 @@ export default function ModifierProfil() {
     });
     if (!reponse.ok) throw new Error(`HTTP ${reponse.status}`);
     const donnees = await reponse.json();
-    setDonneesForm({
+    setDonneesListe({
         nom: donnees["nom"] || "",
         description: donnees["description"] || "",
         publique: donnees["publique"],
+        lienImage: donnees["cheminImage"],
     });
   }
 
@@ -86,12 +89,54 @@ export default function ModifierProfil() {
       },
       body: JSON.stringify({ 
         id: idListe,
-        nom: donneesListe.nom,
-        description: donneesListe.description,
-        publique: donneesListe.publique
       }),
     });
     const donnees = await reponse.json();
+    if (!donnees.ok) {
+        setMessageErreur(donnees.message);
+        return;
+    } else {
+        const conteneurMessage = document.getElementById('conteneur-erreur');
+        conteneurMessage.classList.remove('text-danger');
+        conteneurMessage.classList.add("text-success");
+        setMessageErreur(donnees.message);
+        
+        // TODO Naviguer à la pages des listes ou home
+        setTimeout(() => {
+          const url = "/playlists"
+          navigate(url);
+        }, 2000);
+    }
+  }
+
+  async function modifierInfoListe() {
+    const donneesImage = new FormData();
+    donneesImage.append("image", fichierImage);
+    donneesImage.append("id_liste", idListe)
+    const reponseImage = await fetch("http://localhost:8000/liste/modifier_image", {
+      method: "POST",
+      credentials: "include",
+      body: donneesImage,
+    });
+    const resultatImage = await reponseImage.json();
+    if (!resultatImage.ok) {
+        setMessageErreur(resultatImage.message);
+        return;
+    } 
+    const reponseListe = await fetch("http://localhost:8000/liste/modifier_liste/",{
+      method: "POST",
+      credentials: "include",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({ 
+        id: idListe,
+        nom: donneesListe.nom,
+        description: donneesListe.description,
+        publique: donneesListe.publique,
+      }),
+    });
+    const donnees = await reponseListe.json();
     if (!donnees.ok) {
         setMessageErreur(donnees.message);
         return;
@@ -120,6 +165,18 @@ export default function ModifierProfil() {
     modifierInfoListe();
   }
 
+  function modifierFichierImage() {
+    const fichier = event.target.files[0];
+    if (fichier) {
+      const urlTemp = URL.createObjectURL(fichier);
+      setfichierImage(fichier);
+      setDonneesListe({ 
+        ...donneesListe, 
+        lienImage: urlTemp
+      });
+    }
+  }
+
   useEffect(() => {
     obtenir_info_liste();
   }, []);  
@@ -133,24 +190,40 @@ export default function ModifierProfil() {
                 Modifier les informations de la liste
             </div>
             <div id="conteneur-erreur" className="fs-6 d-flex justify-content-center align-items-center text-danger conteneur-erreur">{messageErreur}</div>
+            <div className="d-flex flex-column gap-3">
+              <div className="conteneur-image-playlist">
+                <img alt="Image de la liste de lecture" src={donneesListe.lienImage} />
+              </div>
+              <div className="conteneur-bouton-modifier-image">
+                <label htmlFor="inputImage" className="bouton-modifier">Modifier l'image</label>
+                <input
+                  type="file"
+                  id="inputImage"
+                  accept="image/*"
+                  style={{ display: "none" }}
+                  onChange={modifierFichierImage}
+                />
+              </div>
+            </div>
+
             <div className="d-flex flex-column justify-content-center gap-3">
               <div className="d-flex flex-column">
                 <label className="gris text-start" htmlFor="nom">Nom</label>
-                <input className="form-control rounded" type="text" id="nom" value={donneesListe.nom} onChange={e => setDonneesForm({ ...donneesListe, nom: e.target.value })}/>
+                <input className="form-control rounded" type="text" id="nom" value={donneesListe.nom} onChange={e => setDonneesListe({ ...donneesListe, nom: e.target.value })}/>
               </div>
               <div className="d-flex flex-column">
                 <label className="gris text-start" htmlFor="description">Description</label>
-                <textarea className="form-control" id="description" value={donneesListe.description} onChange={e => setDonneesForm({ ...donneesListe, description: e.target.value})}></textarea>
+                <textarea className="form-control" id="description" value={donneesListe.description} onChange={e => setDonneesListe({ ...donneesListe, description: e.target.value})}></textarea>
               </div>
               <div className="d-flex flex-column">
                 <fieldset className="d-flex gap-3">
                     <div>Visibilité de la liste de lecture:</div>
                     <div className="d-flex gap-2">
-                        <input type="radio" id="prive" name="visibilite" value="0" checked={!donneesListe.publique} onChange={() => setDonneesForm({ ...donneesListe, publique: false })} />
+                        <input type="radio" id="prive" name="visibilite" value="0" checked={!donneesListe.publique} onChange={() => setDonneesListe({ ...donneesListe, publique: false })} />
                         <label htmlFor="prive">Privée</label>
                     </div>
                     <div className="d-flex gap-2">
-                        <input type="radio" id="publique" name="visibilite" value="1" checked={donneesListe.publique} onChange={() => setDonneesForm({ ...donneesListe, publique: true })} />
+                        <input type="radio" id="publique" name="visibilite" value="1" checked={donneesListe.publique} onChange={() => setDonneesListe({ ...donneesListe, publique: true })} />
                         <label htmlFor="publique">Publique</label>
                     </div>
                 </fieldset>
@@ -158,7 +231,7 @@ export default function ModifierProfil() {
               <div className="d-flex gap-2 element-formulaire transition-bouton">
                 <button onClick={validerChangement} className="bouton-connexion blanc rounded">Sauvegarder les changements</button>
                 <button type="button" data-bs-toggle="modal" data-bs-target="#modalSupprimerListe" className="bouton-suppression blanc rounded">Supprimer la liste de lecture</button>
-                <div className="modal fade" id="modalSupprimerListe" tabindex="-1" aria-labelledby="modalSupprimerListeLabel" aria-hidden="true">
+                <div className="modal fade" id="modalSupprimerListe" tabIndex="-1" aria-labelledby="modalSupprimerListeLabel" aria-hidden="true">
                   <div className="modal-dialog">
                     <div className="modal-content">
                       <div className="modal-header">
