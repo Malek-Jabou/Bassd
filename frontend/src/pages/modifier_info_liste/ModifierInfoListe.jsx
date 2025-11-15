@@ -3,6 +3,9 @@ import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { useParams } from "react-router-dom";
 
+import 'bootstrap/dist/css/bootstrap.min.css';
+import 'bootstrap/dist/js/bootstrap.bundle.min.js';
+
 export default function ModifierProfil() {
   const navigate = useNavigate();
 
@@ -45,6 +48,35 @@ export default function ModifierProfil() {
     return false;
   }
   
+  async function supprimerListe() {
+    const reponse = await fetch("http://localhost:8000/liste/supprimer_liste/",{
+      method: "POST",
+      credentials: "include",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({ 
+        id: idListe,
+      }),
+    });
+    const donnees = await reponse.json();
+    if (!donnees.ok) {
+        setMessageErreur(donnees.message);
+        return;
+    } else {
+        const conteneurMessage = document.getElementById('conteneur-erreur');
+        conteneurMessage.classList.remove('text-danger');
+        conteneurMessage.classList.add("text-success");
+        setMessageErreur(donnees.message);
+        
+        // TODO Naviguer à la pages des listes ou home
+        setTimeout(() => {
+          const url = "/playlists"
+          navigate(url);
+        }, 2000);
+    }
+  }
+
   async function modifierInfoListe() {
     const reponse = await fetch("http://localhost:8000/liste/modifier_liste/",{
       method: "POST",
@@ -123,8 +155,28 @@ export default function ModifierProfil() {
                     </div>
                 </fieldset>
               </div>
-              <div className="element-formulaire transition-bouton">
-                <button onClick={validerChangement} className="bouton-connexion blanc rounded">  Sauvegarder les changements</button>
+              <div className="d-flex gap-2 element-formulaire transition-bouton">
+                <button onClick={validerChangement} className="bouton-connexion blanc rounded">Sauvegarder les changements</button>
+                <button type="button" data-bs-toggle="modal" data-bs-target="#modalSupprimerListe" className="bouton-suppression blanc rounded">Supprimer la liste de lecture</button>
+                <div className="modal fade" id="modalSupprimerListe" tabindex="-1" aria-labelledby="modalSupprimerListeLabel" aria-hidden="true">
+                  <div className="modal-dialog">
+                    <div className="modal-content">
+                      <div className="modal-header">
+                        <h5 className="modal-title" id="modalSupprimerListeLabel">Confirmer la suppression</h5>
+                        <button type="button" className="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                      </div>
+                      <div className="modal-body">
+                        Voulez-vous vraiment supprimer cette liste de lecture ?<br />
+                        Cette action est irr&eacute;versible.
+
+                      </div>
+                      <div className="modal-footer">
+                        <button type="button" className="btn btn-secondary" data-bs-dismiss="modal">Annuler</button>
+                        <button onClick={supprimerListe} type="button" className="btn btn-danger" data-bs-dismiss="modal">Supprimer la liste</button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
