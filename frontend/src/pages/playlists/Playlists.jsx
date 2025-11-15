@@ -1,0 +1,522 @@
+import { useState } from "react";
+import Menu_navigation from "../../components/Menu_navigation";
+import Barre_progression from "../../components/controles/Barre_progression";
+import "./Playlists.css";
+
+// --- MOCK OBJECT ---
+const MOCK_UTILISATEUR = {
+    id_utilisateur: 1,
+    nom_utilisateur: "EvaB",
+};
+
+const MOCK_PLAYLISTS = [
+    {
+        id_liste_lecture: 1,
+        id_utilisateur: 1,
+        nom_liste: "Funky Mornings",
+        description_liste: "Pour se réveiller avec des basslines qui groovent.",
+        nom_createur: "EvaB",
+        est_publique: true,
+        chemin_image: "/images/playlists/funky.png",
+        musiques: [
+            {
+                id_musique: 11,
+                titre: "Bassline Sunrise",
+                artiste: "Groove Unit",
+                album: "Morning Vibes",
+                duree_texte: "3:34",
+            },
+            {
+                id_musique: 12,
+                titre: "Coffee & Slap",
+                artiste: "Slap Nation",
+                album: "Low End Stories",
+                duree_texte: "3:07",
+            },
+            {
+                id_musique: 13,
+                titre: "Metro Groove",
+                artiste: "City Pulse",
+                album: "Urban Bass Tapes",
+                duree_texte: "4:01",
+            },
+        ],
+    },
+    {
+        id_liste_lecture: 2,
+        id_utilisateur: 1,
+        nom_liste: "Playlist 1 – Study / Chill",
+        description_liste: "Ambiance calme pour coder sans trop de paroles.",
+        nom_createur: "EvaB",
+        est_publique: false,
+        chemin_image: "/images/playlists/chill.png",
+        musiques: [
+            {
+                id_musique: 21,
+                titre: "Lo-Fi Bass Pad",
+                artiste: "Soft Circuits",
+                album: "Night Sessions",
+                duree_texte: "3:23",
+            },
+            {
+                id_musique: 22,
+                titre: "Quiet Strings",
+                artiste: "Midnight Trio",
+                album: "Study Rooms",
+                duree_texte: "4:25",
+            },
+        ],
+    },
+];
+
+export default function Playlist() {
+    const [playlists] = useState(MOCK_PLAYLISTS);
+    const [selectedPlaylistId, setSelectedPlaylistId] = useState(
+        MOCK_PLAYLISTS[0]?.id_liste_lecture ?? null
+    );
+    const [selectedTrackId, setSelectedTrackId] = useState(
+        MOCK_PLAYLISTS[0]?.musiques[0]?.id_musique ?? null
+    );
+    const [isShuffled, setIsShuffled] = useState(false);
+    const [sortBy, setSortBy] = useState("custom"); // personnalisé, titre, artiste, album
+    const [isPlaying, setIsPlaying] = useState(false);
+    const [volume, setVolume] = useState(70);
+
+    const selectedPlaylist = playlists.find(
+        (p) => p.id_liste_lecture === selectedPlaylistId
+    );
+
+    function handleSelectPlaylist(id) {
+        setSelectedPlaylistId(id);
+        const playlist = playlists.find((p) => p.id_liste_lecture === id);
+        if (playlist && playlist.musiques.length > 0) {
+            setSelectedTrackId(playlist.musiques[0].id_musique);
+        } else {
+            setSelectedTrackId(null);
+        }
+    }
+
+    function handleShuffle() {
+        setIsShuffled(!isShuffled);
+    }
+
+    function handleSort(type) {
+        setSortBy(type);
+    }
+
+    function handlePlayPlaylist() {
+        setIsPlaying(true);
+        if (selectedPlaylist && selectedPlaylist.musiques.length > 0) {
+            setSelectedTrackId(selectedPlaylist.musiques[0].id_musique);
+        }
+    }
+
+    function handlePlayTrack(trackId) {
+        setSelectedTrackId(trackId);
+        setIsPlaying(true);
+    }
+
+    function handleTogglePlay() {
+        setIsPlaying(!isPlaying);
+    }
+
+    function handleVolumeChange(e) {
+        setVolume(e.target.value);
+    }
+
+    // Trier les pistes selon le critère sélectionné
+    function getSortedTracks(tracks) {
+        if (!tracks) return [];
+
+        let sorted = [...tracks];
+
+        if (isShuffled) {
+            // Mélange simple (en production, il faudrait un meilleur algorithme)
+            sorted = sorted.sort(() => Math.random() - 0.5);
+        } else {
+            switch (sortBy) {
+                case "title":
+                    sorted.sort((a, b) => a.titre.localeCompare(b.titre));
+                    break;
+                case "artist":
+                    sorted.sort((a, b) => a.artiste.localeCompare(b.artiste));
+                    break;
+                case "album":
+                    sorted.sort((a, b) => a.album.localeCompare(b.album));
+                    break;
+                default:
+                    // ordre personnalisé (original)
+                    break;
+            }
+        }
+
+        return sorted;
+    }
+
+    const currentTrack =
+        selectedPlaylist?.musiques.find((m) => m.id_musique === selectedTrackId) ??
+        null;
+
+    const displayedTracks = selectedPlaylist
+        ? getSortedTracks(selectedPlaylist.musiques)
+        : [];
+
+    return (
+        <div className="playlist-shell">
+            <div className="playlist-page">
+                <Menu_navigation />
+
+                <div className="playlist-layout">
+                    {/* --------- BARRE LATÉRALE : VOS PLAYLISTS --------- */}
+                    <aside className="playlist-sidebar">
+                        <h2 className="playlist-sidebar-title">Vos playlists</h2>
+                        <ul className="playlist-list">
+                            {playlists.map((pl) => (
+                                <li
+                                    key={pl.id_liste_lecture}
+                                    className={
+                                        "playlist-item" +
+                                        (pl.id_liste_lecture === selectedPlaylistId
+                                            ? " playlist-item--active"
+                                            : "")
+                                    }
+                                    onClick={() => handleSelectPlaylist(pl.id_liste_lecture)}
+                                >
+                                    <div className="playlist-item-icon">
+                                        <span className="playlist-disc" />
+                                    </div>
+
+                                    <div className="playlist-item-text">
+                                        <span className="playlist-item-name">
+                                            <span className="playlist-item-name-main">
+                                                {pl.nom_liste} • {pl.musiques.length} piste
+                                                {pl.musiques.length > 1 ? "s" : ""}
+                                            </span>
+                                        </span>
+                                    </div>
+                                </li>
+                            ))}
+                        </ul>
+
+                        <div className="playlist-user">
+                            <div className="playlist-user-left">
+                                <div className="playlist-user-avatar">
+                                    {MOCK_UTILISATEUR.nom_utilisateur
+                                        .charAt(0)
+                                        .toUpperCase()}
+                                </div>
+                                <div className="playlist-user-info">
+                                    <span className="playlist-user-name">
+                                        {MOCK_UTILISATEUR.nom_utilisateur}
+                                    </span>
+                                    <span className="playlist-user-role">Profil Bass'd</span>
+                                </div>
+                            </div>
+                            <button
+                                type="button"
+                                className="playlist-user-settings"
+                                aria-label="Paramètres"
+                            >
+                                <i className="bi bi-gear"></i>
+                            </button>
+                        </div>
+                    </aside>
+
+                    {/* --------- CONTENU PRINCIPAL --------- */}
+                    <main className="playlist-main">
+                        {selectedPlaylist ? (
+                            <>
+                                <header className="playlist-header">
+                                    <div className="playlist-cover-wrapper">
+                                        <div className="playlist-cover-fallback">
+                                            <span>♪</span>
+                                        </div>
+                                    </div>
+
+                                    <div className="playlist-header-texts">
+                                        <span className="playlist-header-label">Playlist</span>
+                                        <h1 className="playlist-header-title">
+                                            {selectedPlaylist.nom_liste}
+                                        </h1>
+                                        <p className="playlist-header-description">
+                                            {selectedPlaylist.description_liste}
+                                        </p>
+
+                                        <div className="playlist-header-meta">
+                                            <button
+                                                type="button"
+                                                className="playlist-play-button"
+                                                aria-label="Lire la playlist"
+                                                onClick={handlePlayPlaylist}
+                                            >
+                                                <i className="bi bi-play-fill"></i>
+                                            </button>
+                                            <span className="playlist-header-creator">
+                                                Créée par {selectedPlaylist.nom_createur}
+                                            </span>
+                                            <span className="playlist-header-count">
+                                                • {selectedPlaylist.musiques.length} piste
+                                                {selectedPlaylist.musiques.length > 1 ? "s" : ""}
+                                            </span>
+
+                                            <div className="playlist-header-actions">
+                                                {/* Bouton lecture aléatoire */}
+                                                <button
+                                                    type="button"
+                                                    className={
+                                                        "playlist-action-btn" +
+                                                        (isShuffled
+                                                            ? " playlist-action-btn--active"
+                                                            : "")
+                                                    }
+                                                    onClick={handleShuffle}
+                                                    aria-label="Aléatoire"
+                                                    title="Aléatoire"
+                                                >
+                                                    <i className="bi bi-shuffle"></i>
+                                                </button>
+
+                                                {/* Bouton de tri avec menu déroulant */}
+                                                <button
+                                                    type="button"
+                                                    className={
+                                                        "playlist-action-btn" +
+                                                        (sortBy !== "custom"
+                                                            ? " playlist-action-btn--active"
+                                                            : "")
+                                                    }
+                                                    aria-label="Trier"
+                                                    title="Trier"
+                                                >
+                                                    <i className="bi bi-arrow-down-up"></i>
+
+                                                    <div className="sort-menu">
+                                                        <div
+                                                            className={
+                                                                "sort-menu-item" +
+                                                                (sortBy === "custom"
+                                                                    ? " sort-menu-item--active"
+                                                                    : "")
+                                                            }
+                                                            onClick={() => handleSort("custom")}
+                                                        >
+                                                            <span>Ordre personnalisé</span>
+                                                            {sortBy === "custom" && (
+                                                                <span className="sort-menu-checkmark">
+                                                                    ✓
+                                                                </span>
+                                                            )}
+                                                        </div>
+                                                        <div
+                                                            className={
+                                                                "sort-menu-item" +
+                                                                (sortBy === "title"
+                                                                    ? " sort-menu-item--active"
+                                                                    : "")
+                                                            }
+                                                            onClick={() => handleSort("title")}
+                                                        >
+                                                            <span>Titre</span>
+                                                            {sortBy === "title" && (
+                                                                <span className="sort-menu-checkmark">
+                                                                    ✓
+                                                                </span>
+                                                            )}
+                                                        </div>
+                                                        <div
+                                                            className={
+                                                                "sort-menu-item" +
+                                                                (sortBy === "artist"
+                                                                    ? " sort-menu-item--active"
+                                                                    : "")
+                                                            }
+                                                            onClick={() => handleSort("artist")}
+                                                        >
+                                                            <span>Artiste</span>
+                                                            {sortBy === "artist" && (
+                                                                <span className="sort-menu-checkmark">
+                                                                    ✓
+                                                                </span>
+                                                            )}
+                                                        </div>
+                                                        <div
+                                                            className={
+                                                                "sort-menu-item" +
+                                                                (sortBy === "album"
+                                                                    ? " sort-menu-item--active"
+                                                                    : "")
+                                                            }
+                                                            onClick={() => handleSort("album")}
+                                                        >
+                                                            <span>Album</span>
+                                                            {sortBy === "album" && (
+                                                                <span className="sort-menu-checkmark">
+                                                                    ✓
+                                                                </span>
+                                                            )}
+                                                        </div>
+                                                    </div>
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </header>
+
+                                <section className="playlist-tracks">
+                                    <div className="tracks-header-row">
+                                        <span className="tracks-col-number">#</span>
+                                        <span className="tracks-col-title">Titre</span>
+                                        <span className="tracks-col-artist">Artiste</span>
+                                        <span className="tracks-col-album">Album</span>
+                                        <span className="tracks-col-duration">Durée</span>
+                                        <span className="tracks-col-more-header"></span>
+                                    </div>
+
+                                    <ul className="tracks-list">
+                                        {displayedTracks.map((track, index) => (
+                                            <li
+                                                key={track.id_musique}
+                                                className={
+                                                    "tracks-row" +
+                                                    (track.id_musique === selectedTrackId
+                                                        ? " tracks-row--current"
+                                                        : "")
+                                                }
+                                                onClick={() =>
+                                                    handlePlayTrack(track.id_musique)
+                                                }
+                                            >
+                                                <span className="tracks-col-number">
+                                                    {index + 1}
+                                                </span>
+                                                <span className="tracks-col-title">
+                                                    {track.titre}
+                                                </span>
+                                                <span className="tracks-col-artist">
+                                                    {track.artiste}
+                                                </span>
+                                                <span className="tracks-col-album">
+                                                    <span className="tracks-col-album-text">
+                                                        {track.album}
+                                                    </span>
+                                                </span>
+                                                <span className="tracks-col-duration">
+                                                    {track.duree_texte}
+                                                </span>
+                                                <span className="tracks-col-more">
+                                                    <button
+                                                        type="button"
+                                                        className="tracks-col-more-btn"
+                                                        aria-label="Plus d'options"
+                                                        onClick={(e) => e.stopPropagation()}
+                                                    >
+                                                        <i className="bi bi-three-dots"></i>
+
+                                                        <div className="track-options-menu">
+                                                            <div className="track-options-item">
+                                                                <i className="bi bi-plus-circle track-options-icon"></i>
+                                                                <span>Ajouter à une playlist</span>
+                                                            </div>
+                                                            <div className="track-options-item">
+                                                                <i className="bi bi-heart track-options-icon"></i>
+                                                                <span>Ajouter aux favoris</span>
+                                                            </div>
+                                                            <div className="track-options-divider"></div>
+                                                            <div className="track-options-item track-options-item--danger">
+                                                                <i className="bi bi-trash track-options-icon"></i>
+                                                                <span>
+                                                                    Retirer de cette playlist
+                                                                </span>
+                                                            </div>
+                                                        </div>
+                                                    </button>
+                                                </span>
+                                            </li>
+                                        ))}
+                                    </ul>
+                                </section>
+                            </>
+                        ) : (
+                            <div className="playlist-empty-state">
+                                <p>Sélectionne une playlist dans la colonne de gauche.</p>
+                            </div>
+                        )}
+                    </main>
+                </div>
+
+                {/* --------- LECTEUR VISUEL (affiché seulement en lecture) --------- */}
+                {isPlaying && (
+                    <div className="playlist-player">
+                        <div className="player-track-info">
+                            <div className="player-cover-mini">
+                                {currentTrack ? currentTrack.titre.charAt(0) : "♪"}
+                            </div>
+                            <div className="player-texts">
+                                <span className="player-title">
+                                    {currentTrack
+                                        ? currentTrack.titre
+                                        : "Aucune piste sélectionnée"}
+                                </span>
+                                <span className="player-artist">
+                                    {currentTrack ? currentTrack.artiste : ""}
+                                </span>
+                            </div>
+                        </div>
+
+                        <div className="player-center">
+                            <div className="player-controls">
+                                <button
+                                    type="button"
+                                    className="player-btn"
+                                    aria-label="Précédent"
+                                >
+                                    <i className="bi bi-skip-start-fill"></i>
+                                </button>
+                                <button
+                                    type="button"
+                                    className="player-btn player-btn-main"
+                                    aria-label="Lecture"
+                                    onClick={handleTogglePlay}
+                                >
+                                    <i
+                                        className={
+                                            isPlaying
+                                                ? "bi bi-pause-circle-fill"
+                                                : "bi bi-play-circle-fill"
+                                        }
+                                    ></i>
+                                </button>
+                                <button
+                                    type="button"
+                                    className="player-btn"
+                                    aria-label="Suivant"
+                                >
+                                    <i className="bi bi-skip-end-fill"></i>
+                                </button>
+                            </div>
+
+                            <div className="player-progress-wrapper">
+                                <Barre_progression progress={0} onSeek={() => {}} />
+                            </div>
+                        </div>
+
+                        <div className="player-right">
+                            <div className="player-volume-wrapper">
+                                <i className="bi bi-volume-up-fill player-volume-icon"></i>
+                                <input
+                                    type="range"
+                                    className="player-volume-slider"
+                                    min="0"
+                                    max="100"
+                                    value={volume}
+                                    onChange={handleVolumeChange}
+                                    aria-label="Volume"
+                                />
+                            </div>
+                        </div>
+                    </div>
+                )}
+            </div>
+        </div>
+    );
+}
