@@ -114,3 +114,29 @@ async def modifier_liste(request: Request):
         if connexion:
             connexion.close()
 
+
+@router.post("/supprimer_liste/")
+async def supprimer_liste(request: Request):
+    user_id = request.cookies.get("user_id")
+    
+    if not user_id:
+        raise HTTPException(status_code=401, detail="Utilisateur non authentifié")
+
+    donnees = await request.json()
+    identifiant = donnees.get("id")
+    if not id:
+        raise HTTPException(status_code=400, detail="Aucune liste demandée")
+
+    connexion = None
+    try:
+        connexion = get_connection()
+        curseur = connexion.cursor()
+        curseur.execute(" DELETE from listes_lecture WHERE id_liste_lecture = ? AND id_utilisateur = ?; ", (identifiant, user_id,))
+        curseur.execute(""" DELETE FROM listes_musiques WHERE id_liste_lecture NOT IN (SELECT id_liste_lecture FROM listes_lecture)""")
+        connexion.commit()
+        if curseur.rowcount == 0:
+            raise HTTPException(status_code=404, detail="Liste non trouvée ou accès refusé")
+        return {"ok": True, "message": "La liste a bien été supprimé."}
+    finally:
+        if connexion:
+            connexion.close()
