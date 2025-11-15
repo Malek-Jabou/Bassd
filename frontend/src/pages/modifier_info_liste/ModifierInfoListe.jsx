@@ -71,7 +71,7 @@ export default function ModifierProfil() {
         
         // TODO Naviguer à la pages des listes ou home
         setTimeout(() => {
-          const url = "/home/"
+          const url = "/playlists"
           navigate(url);
         }, 2000);
     }
