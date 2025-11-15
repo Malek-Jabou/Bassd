@@ -2,3 +2,38 @@
     height: 5rem;
     resize: none;
 }
+
+.conteneur-image-playlist {
+    width: 100%;
+    height: 12rem;
+    display: flex;
+    justify-content: center;
+}
+
+.conteneur-image-playlist img {
+    max-height: 200px;
+    max-width: 200px;
+    object-fit: cover;
+}
+
+.conteneur-bouton-modifier-image label {
+    padding: 0.6rem 2rem;
+    border: 1px solid black;
+    color: white;
+    border-radius: 200px;
+    background-color: rgba(62, 39, 82, 1);
+
+}
+
+.bouton-modifier:hover {
+    cursor: pointer; 
+}
+
+.bouton-suppression {
+    background-color: rgba(62, 39, 82, 1);
+    transition: 200ms;
+}
+
+.bouton-suppression:hover {
+    background-color: rgb(170, 56, 56);
+}

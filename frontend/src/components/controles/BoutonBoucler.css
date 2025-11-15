@@ -1,0 +1,24 @@
+#wrapper-boucler-liste {
+    background: none;
+    border: none;
+}
+
+.boucle {
+    color: rgb(98, 98, 98);
+    width: 30px;
+    height: 30px;
+}
+
+.boucle:hover {
+    transform: scale(1.1);
+}
+
+.boucle-liste {
+    color: rgb(190, 114, 231);
+}
+
+.boucle-musique {
+    color: rgb(190, 114, 231);
+    width: 35px;
+    height: 35px;
+}

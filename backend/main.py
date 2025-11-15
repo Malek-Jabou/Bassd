@@ -7,9 +7,11 @@ from api import authentification, adhesion, modification_profil, utilisateur_cou
 
 # Obtenir chemin du repertoire de musique
 dossier_mp3 = Path(__file__).parent.parent / "ressources_bd/fichiers_mp3"
+dossier_png = Path(__file__).parent.parent / "ressources_bd/fichiers_png"
 
 app = FastAPI()
 app.mount("/fichiers_mp3", StaticFiles(directory=dossier_mp3))
+app.mount("/fichiers_png", StaticFiles(directory=dossier_png))
 
 
 app.add_middleware(
