@@ -11,5 +11,20 @@
 }
 
 .conteneur-image-playlist img {
-    max-height: 100%;
+    max-height: 200px;
+    max-width: 200px;
+    object-fit: cover;
+}
+
+.conteneur-bouton-modifier-image label {
+    padding: 0.6rem 2rem;
+    border: 1px solid black;
+    color: white;
+    border-radius: 200px;
+    background-color: rgba(62, 39, 82, 1);
+
+}
+
+.bouton-modifier:hover {
+    cursor: pointer; 
 }
