@@ -1,11 +1,52 @@
 from fastapi import APIRouter, Request, HTTPException
-import sqlite3
-import bcrypt
+import datetime
 from connection import get_connection
 
 router = APIRouter(
     prefix="/liste"
 )
+
+@router.post("/creer_liste/")
+async def creer_liste(request: Request):
+    user_id = request.cookies.get("user_id")
+
+    if not user_id:
+        raise HTTPException(status_code=401, detail="Utilisateur non authentifié")
+    
+    donnees = await request.json()       
+    nom = donnees.get("nom")
+    description = donnees.get("description")
+    publique = donnees.get("publique")
+
+    if not nom or nom.strip() == "" or not description or description.strip() == "" or publique is None:
+        raise HTTPException(status_code=400, detail="Des données invalides ont été envoyées lors de la création")
+
+    connexion = None
+    try:
+        connexion = get_connection()
+        curseur = connexion.cursor()
+        curseur.execute(""" SELECT nom_utilisateur FROM utilisateurs WHERE id_utilisateur = ?""", user_id)
+
+        colonne_nom_utilisateur = curseur.fetchone()
+
+        if colonne_nom_utilisateur is None:
+            raise HTTPException(status_code=404, detail="Utilisateur non trouvé")
+        
+        nom_utilisateur = colonne_nom_utilisateur[0]
+        date = datetime.datetime.today()
+
+        curseur.execute(""" INSERT INTO listes_lecture(id_utilisateur, nom_liste, description_liste, 
+                                nom_createur, date_creation, est_publique, chemin_image)
+                            VALUES(?, ?, ?, ?, ?, ?, ?)
+                            
+                            """, (user_id, nom, description, nom_utilisateur, date, publique, None))
+        if curseur.rowcount == 0:
+            raise HTTPException(status_code=404, detail="Liste non trouvée ou accès refusé")
+        connexion.commit()
+        return {"ok": True, "message": "Changements sauvegardés."}
+    finally:
+        if connexion:
+            connexion.close()
 
 @router.post("/obtenir_liste/")
 async def obtenir_liste(request: Request):
