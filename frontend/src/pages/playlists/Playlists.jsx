@@ -141,7 +141,6 @@ export default function Playlist() {
         let sorted = [...tracks];
 
         if (isShuffled) {
-            // Mélange simple (en production, il faudrait un meilleur algorithme)
             sorted = sorted.sort(() => Math.random() - 0.5);
         } else {
             switch (sortBy) {
@@ -193,7 +192,15 @@ export default function Playlist() {
                                     onClick={() => handleSelectPlaylist(pl.id_liste_lecture)}
                                 >
                                     <div className="playlist-item-icon">
-                                        <span className="playlist-disc" />
+                                        {pl.chemin_image ? (
+                                            <img
+                                                src={pl.chemin_image}
+                                                alt={`Playlist ${pl.nom_liste}`}
+                                                className="playlist-item-thumb"
+                                            />
+                                        ) : (
+                                            <span className="playlist-disc" />
+                                        )}
                                     </div>
 
                                     <div className="playlist-item-text">
@@ -256,10 +263,20 @@ export default function Playlist() {
                                             <button
                                                 type="button"
                                                 className="playlist-play-button"
-                                                aria-label="Lire la playlist"
+                                                aria-label={
+                                                    isPlaying
+                                                        ? "Mettre en pause"
+                                                        : "Lire la playlist"
+                                                }
                                                 onClick={handlePlayPlaylist}
                                             >
-                                                <i className="bi bi-play-fill"></i>
+                                                <i
+                                                    className={
+                                                        isPlaying
+                                                            ? "bi bi-pause-fill"
+                                                            : "bi bi-play-fill"
+                                                    }
+                                                ></i>
                                             </button>
                                             <span className="playlist-header-creator">
                                                 Créée par {selectedPlaylist.nom_createur}
@@ -454,78 +471,79 @@ export default function Playlist() {
                     </main>
                 </div>
 
-                {/* --------- LECTEUR VISUEL (affiché seulement en lecture) --------- */}
-                {isPlaying && (
-                    <div className="playlist-player">
-                        <div className="player-track-info">
-                            <div className="player-cover-mini">
-                                {currentTrack ? currentTrack.titre.charAt(0) : "♪"}
-                            </div>
-                            <div className="player-texts">
-                                <span className="player-title">
-                                    {currentTrack
-                                        ? currentTrack.titre
-                                        : "Aucune piste sélectionnée"}
-                                </span>
-                                <span className="player-artist">
-                                    {currentTrack ? currentTrack.artiste : ""}
-                                </span>
-                            </div>
+                {/* --------- LECTEUR VISUEL (toujours visible) --------- */}
+                <div className="playlist-player">
+                    <div className="player-track-info">
+                        <div className="player-cover-mini">
+                            {currentTrack ? currentTrack.titre.charAt(0) : "♪"}
                         </div>
-
-                        <div className="player-center">
-                            <div className="player-controls">
-                                <button
-                                    type="button"
-                                    className="player-btn"
-                                    aria-label="Précédent"
-                                >
-                                    <i className="bi bi-skip-start-fill"></i>
-                                </button>
-                                <button
-                                    type="button"
-                                    className="player-btn player-btn-main"
-                                    aria-label="Lecture"
-                                    onClick={handleTogglePlay}
-                                >
-                                    <i
-                                        className={
-                                            isPlaying
-                                                ? "bi bi-pause-circle-fill"
-                                                : "bi bi-play-circle-fill"
-                                        }
-                                    ></i>
-                                </button>
-                                <button
-                                    type="button"
-                                    className="player-btn"
-                                    aria-label="Suivant"
-                                >
-                                    <i className="bi bi-skip-end-fill"></i>
-                                </button>
-                            </div>
-
-                            <div className="player-progress-wrapper">
-                                <Barre_progression progress={0} onSeek={() => {}} />
-                            </div>
-                        </div>
-
-                        <div className="player-right">
-                            <div className="player-volume-wrapper">
-                                <i className="bi bi-volume-up-fill player-volume-icon"></i>
-                                <input
-                                    type="range"
-                                    className="player-volume-slider"
-                                    min="0"
-                                    max="100"
-                                    value={volume}
-                                    onChange={handleVolumeChange}
-                                    aria-label="Volume"
-                                />
-                            </div>
+                        <div className="player-texts">
+                            <span className="player-title">
+                                {currentTrack
+                                    ? currentTrack.titre
+                                    : "Aucune piste sélectionnée"}
+                            </span>
+                            <span className="player-artist">
+                                {currentTrack ? currentTrack.artiste : ""}
+                            </span>
                         </div>
                     </div>
-                )}
+
+                    <div className="player-center">
+                        <div className="player-controls">
+                            <button
+                                type="button"
+                                className="player-btn"
+                                aria-label="Précédent"
+                            >
+                                <i className="bi bi-skip-start-fill"></i>
+                            </button>
+                            <button
+                                type="button"
+                                className="player-btn player-btn-main"
+                                aria-label={isPlaying ? "Mettre en pause" : "Lecture"}
+                                onClick={handleTogglePlay}
+                            >
+                                <i
+                                    className={
+                                        isPlaying
+                                            ? "bi bi-pause-circle-fill"
+                                            : "bi bi-play-circle-fill"
+                                    }
+                                ></i>
+                            </button>
+                            <button
+                                type="button"
+                                className="player-btn"
+                                aria-label="Suivant"
+                            >
+                                <i className="bi bi-skip-end-fill"></i>
+                            </button>
+                        </div>
+
+                        <div className="player-progress-wrapper">
+                            <Barre_progression progress={0} onSeek={() => {}} />
+                        </div>
+                    </div>
+
+                    <div className="player-right">
+                        <div className="player-volume-wrapper">
+                            <i className="bi bi-volume-up-fill player-volume-icon"></i>
+                            <input
+                                type="range"
+                                className="player-volume-slider"
+                                min="0"
+                                max="100"
+                                value={volume}
+                                onChange={handleVolumeChange}
+                                aria-label="Volume"
+                                onClick={(e) => e.stopPropagation()}
+                                onMouseDown={(e) => e.stopPropagation()}
+                                onTouchStart={(e) => e.stopPropagation()}
+                            />
+                        </div>
+                    </div>
+                </div>
             </div>
         </div>
     );
