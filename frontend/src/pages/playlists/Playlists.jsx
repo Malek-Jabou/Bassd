@@ -86,6 +86,12 @@ export default function Playlist() {
         (p) => p.id_liste_lecture === selectedPlaylistId
     );
 
+    const [idListe, setIdListe] = useState([]);
+    const [modalOuvert, setModalOuvert] = useState(false);
+    const [musiqueAjout, setMusiqueAjout] = useState(null);
+
+
+
     function handleSelectPlaylist(id) {
         setSelectedPlaylistId(id);
         const playlist = playlists.find((p) => p.id_liste_lecture === id);
@@ -169,8 +175,8 @@ export default function Playlist() {
         try {
             const res = await fetch(
                 `http://127.0.0.1:8000/supprimer_musique_liste/${selectedPlaylist.id_liste_lecture}/musique/${trackId}`,
-                { 
-                    method: "DELETE" 
+                {
+                    method: "DELETE"
                 }
             );
 
@@ -182,6 +188,33 @@ export default function Playlist() {
             console.error("Oopsy:", e);
         }
     };
+    const ajourMusiqueListe = async () => {
+        if (!musiqueAjout) return;
+
+        try {
+            for (const playlistId of idListe) {
+                await fetch(
+                    `http://127.0.0.1:8000/ajouter_musique_liste/${playlistId}/musique/${musiqueAjout}`,
+                    {
+                        method: "POST"
+                    }
+                );
+            }
+            setModalOuvert(false);
+            setIdListe([]);
+            setMusiqueAjout(null);
+
+        } catch (error) {
+            console.error("Oopsy:", error);
+        }
+    };
+
+    const deroulerPlaylists = (id) => {
+        setIdListe((prev) =>
+            prev.includes(id) ? prev.filter(pid => pid !== id) : [...prev, id]
+        );
+    };
+
 
     const currentTrack =
         selectedPlaylist?.musiques.find((m) => m.id_musique === selectedTrackId) ??
@@ -468,7 +501,10 @@ export default function Playlist() {
                                                         <i className="bi bi-three-dots"></i>
 
                                                         <div className="track-options-menu">
-                                                            <div className="track-options-item">
+                                                            <div className="track-options-item" onClick={() => {
+                                                                setMusiqueAjout(track.id_musique);
+                                                                setModalOuvert(true);
+                                                            }}>
                                                                 <i className="bi bi-plus-circle track-options-icon"></i>
                                                                 <span>Ajouter à une playlist</span>
                                                             </div>
@@ -499,6 +535,32 @@ export default function Playlist() {
                         )}
                     </main>
                 </div>
+
+
+                {/* --------- MODAL POUR AJOUTER UNE MUSIQUE À UNE PLAYLIST --------- */}
+                {modalOuvert && (
+                    <div className="modal-overlay" onClick={() => setModalOuvert(false)}>
+                        <div className="modal-content" onClick={(e) => e.stopPropagation()}>
+                            <h3>Ajouter à une playlist</h3>
+                            <ul>
+                                {playlists.map((pl) => (
+                                    <li key={pl.id_liste_lecture}>
+                                        <label>
+                                            <input
+                                                type="checkbox"
+                                                checked={idListe.includes(pl.id_liste_lecture)}
+                                                onChange={() => deroulerPlaylists(pl.id_liste_lecture)}
+                                            />
+                                            {pl.nom_liste}
+                                        </label>
+                                    </li>
+                                ))}
+                            </ul>
+                            <button onClick={ajourMusiqueListe}>Ajouter</button>
+                        </div>
+                    </div>
+                )}
+
 
                 {/* --------- LECTEUR VISUEL (toujours visible) --------- */}
                 <div className="playlist-player">
