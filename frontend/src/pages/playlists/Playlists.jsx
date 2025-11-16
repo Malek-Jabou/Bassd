@@ -162,6 +162,27 @@ export default function Playlist() {
         return sorted;
     }
 
+
+    const retraitMusique = async (trackId) => {
+        if (!selectedPlaylist) return;
+        // on essaie de supprimer la musique
+        try {
+            const res = await fetch(
+                `http://127.0.0.1:8000/supprimer_musique_liste/${selectedPlaylist.id_liste_lecture}/musique/${trackId}`,
+                { 
+                    method: "DELETE" 
+                }
+            );
+
+            // update l'affichage si succes
+            if (res.ok) {
+                setDisplayedTracks(prev => prev.filter(t => t.id_musique !== trackId));
+            }
+        } catch (e) {
+            console.error("Oopsy:", e);
+        }
+    };
+
     const currentTrack =
         selectedPlaylist?.musiques.find((m) => m.id_musique === selectedTrackId) ??
         null;
@@ -456,7 +477,8 @@ export default function Playlist() {
                                                                 <span>Ajouter aux favoris</span>
                                                             </div>
                                                             <div className="track-options-divider"></div>
-                                                            <div className="track-options-item track-options-item--danger">
+                                                            <div className="track-options-item track-options-item--danger"
+                                                                onClick={() => retraitMusique(track.id_musique)}>
                                                                 <i className="bi bi-trash track-options-icon"></i>
                                                                 <span>
                                                                     Retirer de cette playlist
@@ -529,7 +551,7 @@ export default function Playlist() {
                         </div>
 
                         <div className="player-progress-wrapper">
-                            <Barre_progression progress={0} onSeek={() => {}} />
+                            <Barre_progression progress={0} onSeek={() => { }} />
                         </div>
                     </div>
 
