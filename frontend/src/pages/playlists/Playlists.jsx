@@ -1,6 +1,7 @@
 import { useState } from "react";
 import Menu_navigation from "../../components/Menu_navigation";
 import Barre_progression from "../../components/controles/Barre_progression";
+import Joueur_musique from "../../components/controles/Joueur_musique";
 import "./Playlists.css";
 import { UNSAFE_shouldHydrateRouteLoader } from "react-router-dom";
 
@@ -597,78 +598,7 @@ export default function Playlist() {
 
 
                 {/* --------- LECTEUR VISUEL (toujours visible) --------- */}
-                <div className="playlist-player">
-                    <div className="player-track-info">
-                        <div className="player-cover-mini">
-                            {currentTrack ? currentTrack.titre.charAt(0) : "♪"}
-                        </div>
-                        <div className="player-texts">
-                            <span className="player-title">
-                                {currentTrack
-                                    ? currentTrack.titre
-                                    : "Aucune piste sélectionnée"}
-                            </span>
-                            <span className="player-artist">
-                                {currentTrack ? currentTrack.artiste : ""}
-                            </span>
-                        </div>
-                    </div>
-
-                    <div className="player-center">
-                        <div className="player-controls">
-                            <button
-                                type="button"
-                                className="player-btn"
-                                aria-label="Précédent"
-                            >
-                                <i className="bi bi-skip-start-fill"></i>
-                            </button>
-                            <button
-                                type="button"
-                                className="player-btn player-btn-main"
-                                aria-label={isPlaying ? "Mettre en pause" : "Lecture"}
-                                onClick={handleTogglePlay}
-                            >
-                                <i
-                                    className={
-                                        isPlaying
-                                            ? "bi bi-pause-circle-fill"
-                                            : "bi bi-play-circle-fill"
-                                    }
-                                ></i>
-                            </button>
-                            <button
-                                type="button"
-                                className="player-btn"
-                                aria-label="Suivant"
-                            >
-                                <i className="bi bi-skip-end-fill"></i>
-                            </button>
-                        </div>
-
-                        <div className="player-progress-wrapper">
-                            <Barre_progression progress={0} onSeek={() => { }} />
-                        </div>
-                    </div>
-
-                    <div className="player-right">
-                        <div className="player-volume-wrapper">
-                            <i className="bi bi-volume-up-fill player-volume-icon"></i>
-                            <input
-                                type="range"
-                                className="player-volume-slider"
-                                min="0"
-                                max="100"
-                                value={volume}
-                                onChange={handleVolumeChange}
-                                aria-label="Volume"
-                                onClick={(e) => e.stopPropagation()}
-                                onMouseDown={(e) => e.stopPropagation()}
-                                onTouchStart={(e) => e.stopPropagation()}
-                            />
-                        </div>
-                    </div>
-                </div>
+                <Joueur_musique />
             </div>
         </div>
     );

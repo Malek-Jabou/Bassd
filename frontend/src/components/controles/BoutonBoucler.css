@@ -5,8 +5,8 @@
 
 .boucle {
     color: rgb(98, 98, 98);
-    width: 30px;
-    height: 30px;
+    width: 24px;
+    height: 24px;
 }
 
 .boucle:hover {
@@ -19,6 +19,6 @@
 
 .boucle-musique {
     color: rgb(190, 114, 231);
-    width: 35px;
-    height: 35px;
+    width: 28px;
+    height: 28px;
 }
