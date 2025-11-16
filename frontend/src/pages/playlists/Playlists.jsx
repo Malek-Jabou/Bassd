@@ -2,6 +2,7 @@ import { useState } from "react";
 import Menu_navigation from "../../components/Menu_navigation";
 import Barre_progression from "../../components/controles/Barre_progression";
 import "./Playlists.css";
+import { UNSAFE_shouldHydrateRouteLoader } from "react-router-dom";
 
 // --- MOCK OBJECT ---
 const MOCK_UTILISATEUR = {
@@ -89,6 +90,7 @@ export default function Playlist() {
     const [idListe, setIdListe] = useState([]);
     const [modalOuvert, setModalOuvert] = useState(false);
     const [musiqueAjout, setMusiqueAjout] = useState(null);
+    const [ sortOrder, setSortOrder ] = useState("asc"); // asc | desc
 
 
 
@@ -107,6 +109,12 @@ export default function Playlist() {
     }
 
     function handleSort(type) {
+        if (sortBy === type) {
+            setSortOrder(prev => (prev === "asc" ? "desc" : "asc"));
+        } else {
+            setSortBy(type);
+            setSortOrder("asc");
+        }
         setSortBy(type);
     }
 
@@ -147,22 +155,24 @@ export default function Playlist() {
         let sorted = [...tracks];
 
         if (isShuffled) {
-            sorted = sorted.sort(() => Math.random() - 0.5);
-        } else {
-            switch (sortBy) {
-                case "title":
-                    sorted.sort((a, b) => a.titre.localeCompare(b.titre));
-                    break;
-                case "artist":
-                    sorted.sort((a, b) => a.artiste.localeCompare(b.artiste));
-                    break;
-                case "album":
-                    sorted.sort((a, b) => a.album.localeCompare(b.album));
-                    break;
-                default:
-                    // ordre personnalisé (original)
-                    break;
-            }
+            return sorted.sort(() => Math.random() - 0.5);
+        }
+
+        const factor = sortOrder === "asc" ? 1 : -1;
+
+        switch (sortBy) {
+            case "title":
+                sorted.sort((a, b) => factor * a.titre.localeCompare(b.titre));
+                break;
+            case "artist":
+                sorted.sort((a, b) => factor * a.artiste.localeCompare(b.artiste));
+                break;
+            case "album":
+                sorted.sort((a, b) => factor * a.album.localeCompare(b.album));
+                break;
+            case "custom":
+            default:
+                break;
         }
 
         return sorted;
@@ -390,9 +400,15 @@ export default function Playlist() {
                                                         >
                                                             <span>Ordre personnalisé</span>
                                                             {sortBy === "custom" && (
-                                                                <span className="sort-menu-checkmark">
-                                                                    ✓
-                                                                </span>
+                                                                <i
+                                                                    className={
+                                                                        "bi " +
+                                                                        (sortOrder === "asc"
+                                                                            ? "bi-arrow-up-short"
+                                                                            : "bi-arrow-down-short")
+                                                                    }
+                                                                    style={{ marginLeft: "8px" }}
+                                                                ></i>
                                                             )}
                                                         </div>
                                                         <div
@@ -406,9 +422,15 @@ export default function Playlist() {
                                                         >
                                                             <span>Titre</span>
                                                             {sortBy === "title" && (
-                                                                <span className="sort-menu-checkmark">
-                                                                    ✓
-                                                                </span>
+                                                                <i
+                                                                    className={
+                                                                        "bi " +
+                                                                        (sortOrder === "asc"
+                                                                            ? "bi-arrow-up-short"
+                                                                            : "bi-arrow-down-short")
+                                                                    }
+                                                                    style={{ marginLeft: "8px" }}
+                                                                ></i>
                                                             )}
                                                         </div>
                                                         <div
@@ -422,9 +444,15 @@ export default function Playlist() {
                                                         >
                                                             <span>Artiste</span>
                                                             {sortBy === "artist" && (
-                                                                <span className="sort-menu-checkmark">
-                                                                    ✓
-                                                                </span>
+                                                                <i
+                                                                    className={
+                                                                        "bi " +
+                                                                        (sortOrder === "asc"
+                                                                            ? "bi-arrow-up-short"
+                                                                            : "bi-arrow-down-short")
+                                                                    }
+                                                                    style={{ marginLeft: "8px" }}
+                                                                ></i>
                                                             )}
                                                         </div>
                                                         <div
@@ -438,9 +466,15 @@ export default function Playlist() {
                                                         >
                                                             <span>Album</span>
                                                             {sortBy === "album" && (
-                                                                <span className="sort-menu-checkmark">
-                                                                    ✓
-                                                                </span>
+                                                                <i
+                                                                    className={
+                                                                        "bi " +
+                                                                        (sortOrder === "asc"
+                                                                            ? "bi-arrow-up-short"
+                                                                            : "bi-arrow-down-short")
+                                                                    }
+                                                                    style={{ marginLeft: "8px" }}
+                                                                ></i>
                                                             )}
                                                         </div>
                                                     </div>
