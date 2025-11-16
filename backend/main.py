@@ -2,7 +2,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
 from pathlib import Path
-from api import telechargement_musique, liste_musique, modifier_liste_lecture, ajouter_musique_liste
+from api import telechargement_musique, liste_musique, modifier_liste_lecture, ajouter_musique_liste, retirer_musique_liste
 from api import authentification, adhesion, modification_profil, utilisateur_courant
 
 
@@ -32,3 +32,4 @@ app.include_router(telechargement_musique.router)
 app.include_router(liste_musique.router)
 app.include_router(modifier_liste_lecture.router)
 app.include_router(ajouter_musique_liste.router)
+app.include_router(retirer_musique_liste.router)

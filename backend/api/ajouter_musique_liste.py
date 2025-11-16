@@ -1,7 +1,6 @@
 from fastapi import HTTPException
 from fastapi import APIRouter
 from connection import get_connection  
-import sqlite3
 
 router = APIRouter()
 
