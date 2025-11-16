@@ -1,6 +1,6 @@
 .play-pause-btn-dark {
-  width: 45px;
-  height: 45px;
+  width: 38px;
+  height: 38px;
   border-radius: 50%;
   background-color: #c5c5c5;
   border: none;
@@ -13,7 +13,7 @@
 
 .play-pause-btn-dark i {
   color: #000000;
-  font-size: 16px;
+  font-size: 14px;
 }
 
 .play-pause-btn-dark:hover {

@@ -1,7 +1,9 @@
 import { useState } from "react";
 import Menu_navigation from "../../components/Menu_navigation";
 import Barre_progression from "../../components/controles/Barre_progression";
+import Joueur_musique from "../../components/controles/Joueur_musique";
 import "./Playlists.css";
+import { UNSAFE_shouldHydrateRouteLoader } from "react-router-dom";
 
 // --- MOCK OBJECT ---
 const MOCK_UTILISATEUR = {
@@ -89,6 +91,7 @@ export default function Playlist() {
     const [idListe, setIdListe] = useState([]);
     const [modalOuvert, setModalOuvert] = useState(false);
     const [musiqueAjout, setMusiqueAjout] = useState(null);
+    const [ sortOrder, setSortOrder ] = useState("asc"); // asc | desc
 
 
 
@@ -107,6 +110,12 @@ export default function Playlist() {
     }
 
     function handleSort(type) {
+        if (sortBy === type) {
+            setSortOrder(prev => (prev === "asc" ? "desc" : "asc"));
+        } else {
+            setSortBy(type);
+            setSortOrder("asc");
+        }
         setSortBy(type);
     }
 
@@ -147,22 +156,24 @@ export default function Playlist() {
         let sorted = [...tracks];
 
         if (isShuffled) {
-            sorted = sorted.sort(() => Math.random() - 0.5);
-        } else {
-            switch (sortBy) {
-                case "title":
-                    sorted.sort((a, b) => a.titre.localeCompare(b.titre));
-                    break;
-                case "artist":
-                    sorted.sort((a, b) => a.artiste.localeCompare(b.artiste));
-                    break;
-                case "album":
-                    sorted.sort((a, b) => a.album.localeCompare(b.album));
-                    break;
-                default:
-                    // ordre personnalisé (original)
-                    break;
-            }
+            return sorted.sort(() => Math.random() - 0.5);
+        }
+
+        const factor = sortOrder === "asc" ? 1 : -1;
+
+        switch (sortBy) {
+            case "title":
+                sorted.sort((a, b) => factor * a.titre.localeCompare(b.titre));
+                break;
+            case "artist":
+                sorted.sort((a, b) => factor * a.artiste.localeCompare(b.artiste));
+                break;
+            case "album":
+                sorted.sort((a, b) => factor * a.album.localeCompare(b.album));
+                break;
+            case "custom":
+            default:
+                break;
         }
 
         return sorted;
@@ -390,9 +401,15 @@ export default function Playlist() {
                                                         >
                                                             <span>Ordre personnalisé</span>
                                                             {sortBy === "custom" && (
-                                                                <span className="sort-menu-checkmark">
-                                                                    ✓
-                                                                </span>
+                                                                <i
+                                                                    className={
+                                                                        "bi " +
+                                                                        (sortOrder === "asc"
+                                                                            ? "bi-arrow-up-short"
+                                                                            : "bi-arrow-down-short")
+                                                                    }
+                                                                    style={{ marginLeft: "8px" }}
+                                                                ></i>
                                                             )}
                                                         </div>
                                                         <div
@@ -406,9 +423,15 @@ export default function Playlist() {
                                                         >
                                                             <span>Titre</span>
                                                             {sortBy === "title" && (
-                                                                <span className="sort-menu-checkmark">
-                                                                    ✓
-                                                                </span>
+                                                                <i
+                                                                    className={
+                                                                        "bi " +
+                                                                        (sortOrder === "asc"
+                                                                            ? "bi-arrow-up-short"
+                                                                            : "bi-arrow-down-short")
+                                                                    }
+                                                                    style={{ marginLeft: "8px" }}
+                                                                ></i>
                                                             )}
                                                         </div>
                                                         <div
@@ -422,9 +445,15 @@ export default function Playlist() {
                                                         >
                                                             <span>Artiste</span>
                                                             {sortBy === "artist" && (
-                                                                <span className="sort-menu-checkmark">
-                                                                    ✓
-                                                                </span>
+                                                                <i
+                                                                    className={
+                                                                        "bi " +
+                                                                        (sortOrder === "asc"
+                                                                            ? "bi-arrow-up-short"
+                                                                            : "bi-arrow-down-short")
+                                                                    }
+                                                                    style={{ marginLeft: "8px" }}
+                                                                ></i>
                                                             )}
                                                         </div>
                                                         <div
@@ -438,9 +467,15 @@ export default function Playlist() {
                                                         >
                                                             <span>Album</span>
                                                             {sortBy === "album" && (
-                                                                <span className="sort-menu-checkmark">
-                                                                    ✓
-                                                                </span>
+                                                                <i
+                                                                    className={
+                                                                        "bi " +
+                                                                        (sortOrder === "asc"
+                                                                            ? "bi-arrow-up-short"
+                                                                            : "bi-arrow-down-short")
+                                                                    }
+                                                                    style={{ marginLeft: "8px" }}
+                                                                ></i>
                                                             )}
                                                         </div>
                                                     </div>
@@ -563,78 +598,7 @@ export default function Playlist() {
 
 
                 {/* --------- LECTEUR VISUEL (toujours visible) --------- */}
-                <div className="playlist-player">
-                    <div className="player-track-info">
-                        <div className="player-cover-mini">
-                            {currentTrack ? currentTrack.titre.charAt(0) : "♪"}
-                        </div>
-                        <div className="player-texts">
-                            <span className="player-title">
-                                {currentTrack
-                                    ? currentTrack.titre
-                                    : "Aucune piste sélectionnée"}
-                            </span>
-                            <span className="player-artist">
-                                {currentTrack ? currentTrack.artiste : ""}
-                            </span>
-                        </div>
-                    </div>
-
-                    <div className="player-center">
-                        <div className="player-controls">
-                            <button
-                                type="button"
-                                className="player-btn"
-                                aria-label="Précédent"
-                            >
-                                <i className="bi bi-skip-start-fill"></i>
-                            </button>
-                            <button
-                                type="button"
-                                className="player-btn player-btn-main"
-                                aria-label={isPlaying ? "Mettre en pause" : "Lecture"}
-                                onClick={handleTogglePlay}
-                            >
-                                <i
-                                    className={
-                                        isPlaying
-                                            ? "bi bi-pause-circle-fill"
-                                            : "bi bi-play-circle-fill"
-                                    }
-                                ></i>
-                            </button>
-                            <button
-                                type="button"
-                                className="player-btn"
-                                aria-label="Suivant"
-                            >
-                                <i className="bi bi-skip-end-fill"></i>
-                            </button>
-                        </div>
-
-                        <div className="player-progress-wrapper">
-                            <Barre_progression progress={0} onSeek={() => { }} />
-                        </div>
-                    </div>
-
-                    <div className="player-right">
-                        <div className="player-volume-wrapper">
-                            <i className="bi bi-volume-up-fill player-volume-icon"></i>
-                            <input
-                                type="range"
-                                className="player-volume-slider"
-                                min="0"
-                                max="100"
-                                value={volume}
-                                onChange={handleVolumeChange}
-                                aria-label="Volume"
-                                onClick={(e) => e.stopPropagation()}
-                                onMouseDown={(e) => e.stopPropagation()}
-                                onTouchStart={(e) => e.stopPropagation()}
-                            />
-                        </div>
-                    </div>
-                </div>
+                <Joueur_musique />
             </div>
         </div>
     );
