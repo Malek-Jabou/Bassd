@@ -4,19 +4,20 @@ import "./MenuNavigation.css";
 import Spinner from "./Spinner";
 import MiniMenuProfil from "./MiniMenuProfil";
 import BassClef from "../assets/bass_clef.svg?react";
-import { useProfilStore } from "../store/profilStore";
+import { useQuery } from "@tanstack/react-query";
+import { recupererProfilUtilisateur } from "../api/utilisateur";
+
 
 export default function MenuNavigation() {
 
-    const {estConnecte, profil, obtenirProfil} = useProfilStore();
+    const { data, isPending, error } = useQuery({
+        queryKey: ["profil_utilisateur"],
+        queryFn: recupererProfilUtilisateur,
+        staleTime: Infinity,
+        cacheTime: Infinity,
+    });
+    
     const [showTop, setShowTop] = useState(false);
-
-    useEffect(() => {
-        if(estConnecte === null || (estConnecte && !profil.nom_utilisateur)) {
-            obtenirProfil();
-        }
-
-    }, [estConnecte, profil]);
 
     useEffect(() => {
         const onScroll = () => {
@@ -52,10 +53,10 @@ export default function MenuNavigation() {
                 </ul>
 
 
-                {estConnecte === null ? 
+                {isPending ? 
                     <Spinner /> 
-                : estConnecte ? 
-                    <MiniMenuProfil />
+                : !error ? 
+                    <MiniMenuProfil profil={data}/>
                 : 
                     <div className="login-item">
                         <Link to="/authentification">Se connecter</Link>

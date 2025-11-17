@@ -1,10 +1,6 @@
-import { Link } from "react-router-dom";
 import "./MiniMenuProfil.css";
-import { useProfilStore } from "../store/profilStore";
 
-export default function MiniMenuProfil() {
-
-    const { profil } = useProfilStore();
+export default function MiniMenuProfil({profil}) {
 
     return (
 

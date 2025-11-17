@@ -1,4 +1,10 @@
+.page-profil {
+  display: flex;
+  justify-content: center;
+}
+
 .container-profil {
+  margin-top: 7%;
   width: 900px;              
   background: var(--blanc);
   padding: 40px;
