@@ -1,5 +1,4 @@
 from fastapi import APIRouter, Request, HTTPException
-import sqlite3
 
 router = APIRouter(prefix="/utilisateur_courant")
 
@@ -31,6 +30,6 @@ async def utilisateur_courant(request: Request):
             "pays": utilisateur[3] or ""
         }
     
-    except sqlite3.Error:
+    except Exception:
         raise HTTPException(status_code=500, detail="Erreur interne du serveur")
         

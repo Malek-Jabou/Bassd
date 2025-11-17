@@ -5,7 +5,6 @@ import bcrypt
 import os
 import uuid
 import shutil
-from connection import get_connection
 
 router = APIRouter(
     prefix="/liste"
@@ -31,7 +30,7 @@ async def creer_liste(request: Request):
 
     connexion = None
     try:
-        connexion = get_connection()
+        connexion = request.app.state.bd
         curseur = connexion.cursor()
         curseur.execute(""" SELECT nom_utilisateur FROM utilisateurs WHERE id_utilisateur = ?""", user_id)
 
@@ -52,9 +51,9 @@ async def creer_liste(request: Request):
             raise HTTPException(status_code=404, detail="Liste non trouvée ou accès refusé")
         connexion.commit()
         return {"ok": True, "message": "Changements sauvegardés."}
-    finally:
-        if connexion:
-            connexion.close()
+    
+    except Exception:
+        raise HTTPException(status_code=500, detail="Erreur interne du serveur")
 
 @router.post("/obtenir_liste/")
 async def obtenir_liste(request: Request):
@@ -69,7 +68,7 @@ async def obtenir_liste(request: Request):
         raise HTTPException(status_code=400, detail="Aucune liste demandée")
     connexion = None
     try:
-        connexion = get_connection()
+        connexion = request.app.state.bd
         curseur = connexion.cursor()
         curseur.execute(" SELECT nom_liste, description_liste, est_publique, chemin_image from listes_lecture WHERE id_liste_lecture = ? AND id_utilisateur = ?; ", (identifiant, user_id,))
         resultat = curseur.fetchone()
@@ -84,9 +83,9 @@ async def obtenir_liste(request: Request):
             "cheminImage": chemin_image
         }
         return donnees_liste
-    finally:
-        if connexion:
-            connexion.close()
+    
+    except Exception:
+        raise HTTPException(status_code=500, detail="Erreur interne du serveur")
 
 
 def __securiser_chemin_image(chemin):
@@ -115,7 +114,7 @@ async def modifier_liste(request: Request):
 
     connexion = None
     try:
-        connexion = get_connection()
+        connexion = request.state.app.bd
         curseur = connexion.cursor()
         curseur.execute(""" UPDATE listes_lecture 
                             SET nom_liste = ?,
@@ -127,9 +126,9 @@ async def modifier_liste(request: Request):
             raise HTTPException(status_code=404, detail="Liste non trouvée ou accès refusé")
         connexion.commit()
         return {"ok": True, "message": "Changements sauvegardés."}
-    finally:
-        if connexion:
-            connexion.close()
+    
+    except Exception:
+        raise HTTPException(status_code=500, detail="Erreur interne du serveur")
 
 @router.post("/modifier_image/")
 async def modifier_liste(
@@ -165,7 +164,7 @@ async def modifier_liste(
     # Obtenir le chemin de l'ancienne image
     connexion = None
     try:
-        connexion = get_connection()
+        connexion = request.app.state.bd
         curseur = connexion.cursor()
         curseur.execute("SELECT chemin_image from listes_lecture WHERE id_liste_lecture = ? AND id_utilisateur = ?;", (id_liste, user_id,))
         resultat = curseur.fetchone()
@@ -182,9 +181,8 @@ async def modifier_liste(
         connexion.commit()
         return {"ok": True, "message": "Changements sauvegardés."}
 
-    finally:
-        if connexion:
-            connexion.close()
+    except Exception:
+        raise HTTPException(status_code=500, detail="Erreur interne du serveur")
 
 @router.post("/supprimer_liste/")
 async def supprimer_liste(request: Request):
@@ -201,7 +199,7 @@ async def supprimer_liste(request: Request):
     connexion = None
     try:
         # Obtenir le chemin du fichier actuel -> Le retirer avant de retirer le tout de la bd
-        connexion = get_connection()
+        connexion = request.app.state.bd
         curseur = connexion.cursor()
         curseur.execute("SELECT chemin_image from listes_lecture WHERE id_liste_lecture = ? AND id_utilisateur = ?;", (identifiant, user_id,))
         resultat = curseur.fetchone()
@@ -215,9 +213,10 @@ async def supprimer_liste(request: Request):
         if curseur.rowcount == 0:
             raise HTTPException(status_code=404, detail="Liste non trouvée ou accès refusé")
         return {"ok": True, "message": "La liste a bien été supprimé."}
-    finally:
-        if connexion:
-            connexion.close()
+    
+    except Exception:
+        raise HTTPException(status_code=500, detail="Erreur interne du serveur")
+
 
 def __retirer_fichier(chemin_fichier):
     if chemin_fichier and os.path.exists(chemin_fichier):

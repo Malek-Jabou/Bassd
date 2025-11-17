@@ -1,7 +1,6 @@
-from fastapi import APIRouter, Request
+from fastapi import APIRouter, Request, HTTPException
 import sqlite3
 import bcrypt
-from connection import get_connection
 
 router = APIRouter(
     prefix="/modification_profil"
@@ -26,7 +25,7 @@ async def modification_profil(request: Request):
 
     connexion = None
     try:
-        connexion = get_connection()
+        connexion = request.app.state.db
         cursor = connexion.cursor()
 
         # si user n'existe pas no no
@@ -52,9 +51,5 @@ async def modification_profil(request: Request):
         connexion.commit()
         return {"ok": True, "message": "Succès."}
 
-    except Exception as e:
-        return {"ok": False, "message": f"modification... aie aie aie: {e}"}
-
-    finally:
-        if connexion:
-            connexion.close()
+    except Exception:
+        raise HTTPException(status_code=500, detail="Erreur interne du serveur")

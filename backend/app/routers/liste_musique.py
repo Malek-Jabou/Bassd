@@ -1,17 +1,15 @@
-from fastapi import APIRouter, HTTPException
+from fastapi import APIRouter, HTTPException, Request
 
-from connection import get_connection
-
-from modules import musique as m
-from modules import liste_lecture as ll
+from app.services import musique as m
+from app.services import liste_lecture as ll
 
 router = APIRouter(prefix="/liste")
 
 @router.get("/exemple/")
-def obtenir_liste_exemple():
+def obtenir_liste_exemple(request: Request):
     connexion = None
     try:
-        connexion = get_connection()
+        connexion = request.app.state.db
         curseur = connexion.cursor()
         curseur.execute("SELECT * from musiques LIMIT 3;")
         resultats = curseur.fetchall()
@@ -29,9 +27,6 @@ def obtenir_liste_exemple():
         ]
         liste = ll.ListeLecture(musiques)
         return {"ok": True, "liste": liste.convertir_vers_dictionnaire()}
-    except Exception as e:
-        print(e)
-        raise HTTPException(status_code=500, detail=str(e))
-    finally:
-        if connexion:
-            connexion.close()
+    
+    except Exception:
+        raise HTTPException(status_code=500, detail="Erreur interne du serveur")
