@@ -1,5 +1,5 @@
 import { useState } from "react";
-import Menu_navigation from "../../components/Menu_navigation";
+import MenuNavigation from "../../components/MenuNavigation";
 import Barre_progression from "../../components/controles/Barre_progression";
 import Joueur_musique from "../../components/controles/Joueur_musique";
 import "./Playlists.css";
@@ -236,370 +236,368 @@ export default function Playlist() {
         : [];
 
     return (
-        <div className="playlist-shell">
-            <div className="playlist-page">
-                <Menu_navigation />
+        <div className="playlist-page">
+            <MenuNavigation />
 
-                <div className="playlist-layout">
-                    {/* --------- BARRE LATÉRALE : VOS PLAYLISTS --------- */}
-                    <aside className="playlist-sidebar">
-                        <h2 className="playlist-sidebar-title">Vos playlists</h2>
-                        <ul className="playlist-list">
-                            {playlists.map((pl) => (
-                                <li
-                                    key={pl.id_liste_lecture}
-                                    className={
-                                        "playlist-item" +
-                                        (pl.id_liste_lecture === selectedPlaylistId
-                                            ? " playlist-item--active"
-                                            : "")
-                                    }
-                                    onClick={() => handleSelectPlaylist(pl.id_liste_lecture)}
-                                >
-                                    <div className="playlist-item-icon">
-                                        {pl.chemin_image ? (
-                                            <img
-                                                src={pl.chemin_image}
-                                                alt={`Playlist ${pl.nom_liste}`}
-                                                className="playlist-item-thumb"
-                                            />
-                                        ) : (
-                                            <span className="playlist-disc" />
-                                        )}
-                                    </div>
-
-                                    <div className="playlist-item-text">
-                                        <span className="playlist-item-name">
-                                            <span className="playlist-item-name-main">
-                                                {pl.nom_liste} • {pl.musiques.length} piste
-                                                {pl.musiques.length > 1 ? "s" : ""}
-                                            </span>
-                                        </span>
-                                    </div>
-                                </li>
-                            ))}
-                        </ul>
-
-                        <div className="playlist-user">
-                            <div className="playlist-user-left">
-                                <div className="playlist-user-avatar">
-                                    {MOCK_UTILISATEUR.nom_utilisateur
-                                        .charAt(0)
-                                        .toUpperCase()}
-                                </div>
-                                <div className="playlist-user-info">
-                                    <span className="playlist-user-name">
-                                        {MOCK_UTILISATEUR.nom_utilisateur}
-                                    </span>
-                                    <span className="playlist-user-role">Profil Bass'd</span>
-                                </div>
-                            </div>
-                            <button
-                                type="button"
-                                className="playlist-user-settings"
-                                aria-label="Paramètres"
+            <div className="playlist-layout">
+                {/* --------- BARRE LATÉRALE : VOS PLAYLISTS --------- */}
+                <aside className="playlist-sidebar">
+                    <h2 className="playlist-sidebar-title">Vos playlists</h2>
+                    <ul className="playlist-list">
+                        {playlists.map((pl) => (
+                            <li
+                                key={pl.id_liste_lecture}
+                                className={
+                                    "playlist-item" +
+                                    (pl.id_liste_lecture === selectedPlaylistId
+                                        ? " playlist-item--active"
+                                        : "")
+                                }
+                                onClick={() => handleSelectPlaylist(pl.id_liste_lecture)}
                             >
-                                <i className="bi bi-gear"></i>
-                            </button>
+                                <div className="playlist-item-icon">
+                                    {pl.chemin_image ? (
+                                        <img
+                                            src={pl.chemin_image}
+                                            alt={`Playlist ${pl.nom_liste}`}
+                                            className="playlist-item-thumb"
+                                        />
+                                    ) : (
+                                        <span className="playlist-disc" />
+                                    )}
+                                </div>
+
+                                <div className="playlist-item-text">
+                                    <span className="playlist-item-name">
+                                        <span className="playlist-item-name-main">
+                                            {pl.nom_liste} • {pl.musiques.length} piste
+                                            {pl.musiques.length > 1 ? "s" : ""}
+                                        </span>
+                                    </span>
+                                </div>
+                            </li>
+                        ))}
+                    </ul>
+
+                    <div className="playlist-user">
+                        <div className="playlist-user-left">
+                            <div className="playlist-user-avatar">
+                                {MOCK_UTILISATEUR.nom_utilisateur
+                                    .charAt(0)
+                                    .toUpperCase()}
+                            </div>
+                            <div className="playlist-user-info">
+                                <span className="playlist-user-name">
+                                    {MOCK_UTILISATEUR.nom_utilisateur}
+                                </span>
+                                <span className="playlist-user-role">Profil Bass'd</span>
+                            </div>
                         </div>
-                    </aside>
+                        <button
+                            type="button"
+                            className="playlist-user-settings"
+                            aria-label="Paramètres"
+                        >
+                            <i className="bi bi-gear"></i>
+                        </button>
+                    </div>
+                </aside>
 
-                    {/* --------- CONTENU PRINCIPAL --------- */}
-                    <main className="playlist-main">
-                        {selectedPlaylist ? (
-                            <>
-                                <header className="playlist-header">
-                                    <div className="playlist-cover-wrapper">
-                                        {selectedPlaylist.chemin_image ? (
-                                            <img
-                                                src={selectedPlaylist.chemin_image}
-                                                alt={`Illustration de la playlist ${selectedPlaylist.nom_liste}`}
-                                            />
-                                        ) : (
-                                            <div className="playlist-cover-fallback">
-                                                <span>♪</span>
-                                            </div>
-                                        )}
-                                    </div>
+                {/* --------- CONTENU PRINCIPAL --------- */}
+                <main className="playlist-main">
+                    {selectedPlaylist ? (
+                        <>
+                            <header className="playlist-header">
+                                <div className="playlist-cover-wrapper">
+                                    {selectedPlaylist.chemin_image ? (
+                                        <img
+                                            src={selectedPlaylist.chemin_image}
+                                            alt={`Illustration de la playlist ${selectedPlaylist.nom_liste}`}
+                                        />
+                                    ) : (
+                                        <div className="playlist-cover-fallback">
+                                            <span>♪</span>
+                                        </div>
+                                    )}
+                                </div>
 
-                                    <div className="playlist-header-texts">
-                                        <span className="playlist-header-label">Playlist</span>
-                                        <h1 className="playlist-header-title">
-                                            {selectedPlaylist.nom_liste}
-                                        </h1>
-                                        <p className="playlist-header-description">
-                                            {selectedPlaylist.description_liste}
-                                        </p>
+                                <div className="playlist-header-texts">
+                                    <span className="playlist-header-label">Playlist</span>
+                                    <h1 className="playlist-header-title">
+                                        {selectedPlaylist.nom_liste}
+                                    </h1>
+                                    <p className="playlist-header-description">
+                                        {selectedPlaylist.description_liste}
+                                    </p>
 
-                                        <div className="playlist-header-meta">
+                                    <div className="playlist-header-meta">
+                                        <button
+                                            type="button"
+                                            className="playlist-play-button"
+                                            aria-label={
+                                                isPlaying
+                                                    ? "Mettre en pause"
+                                                    : "Lire la playlist"
+                                            }
+                                            onClick={handlePlayPlaylist}
+                                        >
+                                            <i
+                                                className={
+                                                    isPlaying
+                                                        ? "bi bi-pause-fill"
+                                                        : "bi bi-play-fill"
+                                                }
+                                            ></i>
+                                        </button>
+                                        <span className="playlist-header-creator">
+                                            Créée par {selectedPlaylist.nom_createur}
+                                        </span>
+                                        <span className="playlist-header-count">
+                                            • {selectedPlaylist.musiques.length} piste
+                                            {selectedPlaylist.musiques.length > 1 ? "s" : ""}
+                                        </span>
+
+                                        <div className="playlist-header-actions">
+                                            {/* Bouton lecture aléatoire */}
                                             <button
                                                 type="button"
-                                                className="playlist-play-button"
-                                                aria-label={
-                                                    isPlaying
-                                                        ? "Mettre en pause"
-                                                        : "Lire la playlist"
+                                                className={
+                                                    "playlist-action-btn" +
+                                                    (isShuffled
+                                                        ? " playlist-action-btn--active"
+                                                        : "")
                                                 }
-                                                onClick={handlePlayPlaylist}
+                                                onClick={handleShuffle}
+                                                aria-label="Aléatoire"
+                                                title="Aléatoire"
                                             >
-                                                <i
-                                                    className={
-                                                        isPlaying
-                                                            ? "bi bi-pause-fill"
-                                                            : "bi bi-play-fill"
-                                                    }
-                                                ></i>
+                                                <i className="bi bi-shuffle"></i>
                                             </button>
-                                            <span className="playlist-header-creator">
-                                                Créée par {selectedPlaylist.nom_createur}
-                                            </span>
-                                            <span className="playlist-header-count">
-                                                • {selectedPlaylist.musiques.length} piste
-                                                {selectedPlaylist.musiques.length > 1 ? "s" : ""}
-                                            </span>
 
-                                            <div className="playlist-header-actions">
-                                                {/* Bouton lecture aléatoire */}
+                                            {/* Bouton de tri avec menu déroulant */}
+                                            <button
+                                                type="button"
+                                                className={
+                                                    "playlist-action-btn" +
+                                                    (sortBy !== "custom"
+                                                        ? " playlist-action-btn--active"
+                                                        : "")
+                                                }
+                                                aria-label="Trier"
+                                                title="Trier"
+                                            >
+                                                <i className="bi bi-arrow-down-up"></i>
+
+                                                <div className="sort-menu">
+                                                    <div
+                                                        className={
+                                                            "sort-menu-item" +
+                                                            (sortBy === "custom"
+                                                                ? " sort-menu-item--active"
+                                                                : "")
+                                                        }
+                                                        onClick={() => handleSort("custom")}
+                                                    >
+                                                        <span>Ordre personnalisé</span>
+                                                        {sortBy === "custom" && (
+                                                            <i
+                                                                className={
+                                                                    "bi " +
+                                                                    (sortOrder === "asc"
+                                                                        ? "bi-arrow-up-short"
+                                                                        : "bi-arrow-down-short")
+                                                                }
+                                                                style={{ marginLeft: "8px" }}
+                                                            ></i>
+                                                        )}
+                                                    </div>
+                                                    <div
+                                                        className={
+                                                            "sort-menu-item" +
+                                                            (sortBy === "title"
+                                                                ? " sort-menu-item--active"
+                                                                : "")
+                                                        }
+                                                        onClick={() => handleSort("title")}
+                                                    >
+                                                        <span>Titre</span>
+                                                        {sortBy === "title" && (
+                                                            <i
+                                                                className={
+                                                                    "bi " +
+                                                                    (sortOrder === "asc"
+                                                                        ? "bi-arrow-up-short"
+                                                                        : "bi-arrow-down-short")
+                                                                }
+                                                                style={{ marginLeft: "8px" }}
+                                                            ></i>
+                                                        )}
+                                                    </div>
+                                                    <div
+                                                        className={
+                                                            "sort-menu-item" +
+                                                            (sortBy === "artist"
+                                                                ? " sort-menu-item--active"
+                                                                : "")
+                                                        }
+                                                        onClick={() => handleSort("artist")}
+                                                    >
+                                                        <span>Artiste</span>
+                                                        {sortBy === "artist" && (
+                                                            <i
+                                                                className={
+                                                                    "bi " +
+                                                                    (sortOrder === "asc"
+                                                                        ? "bi-arrow-up-short"
+                                                                        : "bi-arrow-down-short")
+                                                                }
+                                                                style={{ marginLeft: "8px" }}
+                                                            ></i>
+                                                        )}
+                                                    </div>
+                                                    <div
+                                                        className={
+                                                            "sort-menu-item" +
+                                                            (sortBy === "album"
+                                                                ? " sort-menu-item--active"
+                                                                : "")
+                                                        }
+                                                        onClick={() => handleSort("album")}
+                                                    >
+                                                        <span>Album</span>
+                                                        {sortBy === "album" && (
+                                                            <i
+                                                                className={
+                                                                    "bi " +
+                                                                    (sortOrder === "asc"
+                                                                        ? "bi-arrow-up-short"
+                                                                        : "bi-arrow-down-short")
+                                                                }
+                                                                style={{ marginLeft: "8px" }}
+                                                            ></i>
+                                                        )}
+                                                    </div>
+                                                </div>
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </header>
+
+                            <section className="playlist-tracks">
+                                <div className="tracks-header-row">
+                                    <span className="tracks-col-number">#</span>
+                                    <span className="tracks-col-title">Titre</span>
+                                    <span className="tracks-col-artist">Artiste</span>
+                                    <span className="tracks-col-album">Album</span>
+                                    <span className="tracks-col-duration">Durée</span>
+                                    <span className="tracks-col-more-header"></span>
+                                </div>
+
+                                <ul className="tracks-list">
+                                    {displayedTracks.map((track, index) => (
+                                        <li
+                                            key={track.id_musique}
+                                            className={
+                                                "tracks-row" +
+                                                (track.id_musique === selectedTrackId
+                                                    ? " tracks-row--current"
+                                                    : "")
+                                            }
+                                            onClick={() =>
+                                                handlePlayTrack(track.id_musique)
+                                            }
+                                        >
+                                            <span className="tracks-col-number">
+                                                {index + 1}
+                                            </span>
+                                            <span className="tracks-col-title">
+                                                {track.titre}
+                                            </span>
+                                            <span className="tracks-col-artist">
+                                                {track.artiste}
+                                            </span>
+                                            <span className="tracks-col-album">
+                                                <span className="tracks-col-album-text">
+                                                    {track.album}
+                                                </span>
+                                            </span>
+                                            <span className="tracks-col-duration">
+                                                {track.duree_texte}
+                                            </span>
+                                            <span className="tracks-col-more">
                                                 <button
                                                     type="button"
-                                                    className={
-                                                        "playlist-action-btn" +
-                                                        (isShuffled
-                                                            ? " playlist-action-btn--active"
-                                                            : "")
-                                                    }
-                                                    onClick={handleShuffle}
-                                                    aria-label="Aléatoire"
-                                                    title="Aléatoire"
+                                                    className="tracks-col-more-btn"
+                                                    aria-label="Plus d'options"
+                                                    onClick={(e) => e.stopPropagation()}
                                                 >
-                                                    <i className="bi bi-shuffle"></i>
-                                                </button>
+                                                    <i className="bi bi-three-dots"></i>
 
-                                                {/* Bouton de tri avec menu déroulant */}
-                                                <button
-                                                    type="button"
-                                                    className={
-                                                        "playlist-action-btn" +
-                                                        (sortBy !== "custom"
-                                                            ? " playlist-action-btn--active"
-                                                            : "")
-                                                    }
-                                                    aria-label="Trier"
-                                                    title="Trier"
-                                                >
-                                                    <i className="bi bi-arrow-down-up"></i>
-
-                                                    <div className="sort-menu">
-                                                        <div
-                                                            className={
-                                                                "sort-menu-item" +
-                                                                (sortBy === "custom"
-                                                                    ? " sort-menu-item--active"
-                                                                    : "")
-                                                            }
-                                                            onClick={() => handleSort("custom")}
-                                                        >
-                                                            <span>Ordre personnalisé</span>
-                                                            {sortBy === "custom" && (
-                                                                <i
-                                                                    className={
-                                                                        "bi " +
-                                                                        (sortOrder === "asc"
-                                                                            ? "bi-arrow-up-short"
-                                                                            : "bi-arrow-down-short")
-                                                                    }
-                                                                    style={{ marginLeft: "8px" }}
-                                                                ></i>
-                                                            )}
+                                                    <div className="track-options-menu">
+                                                        <div className="track-options-item" onClick={() => {
+                                                            setMusiqueAjout(track.id_musique);
+                                                            setModalOuvert(true);
+                                                        }}>
+                                                            <i className="bi bi-plus-circle track-options-icon"></i>
+                                                            <span>Ajouter à une playlist</span>
                                                         </div>
-                                                        <div
-                                                            className={
-                                                                "sort-menu-item" +
-                                                                (sortBy === "title"
-                                                                    ? " sort-menu-item--active"
-                                                                    : "")
-                                                            }
-                                                            onClick={() => handleSort("title")}
-                                                        >
-                                                            <span>Titre</span>
-                                                            {sortBy === "title" && (
-                                                                <i
-                                                                    className={
-                                                                        "bi " +
-                                                                        (sortOrder === "asc"
-                                                                            ? "bi-arrow-up-short"
-                                                                            : "bi-arrow-down-short")
-                                                                    }
-                                                                    style={{ marginLeft: "8px" }}
-                                                                ></i>
-                                                            )}
+                                                        <div className="track-options-item">
+                                                            <i className="bi bi-heart track-options-icon"></i>
+                                                            <span>Ajouter aux favoris</span>
                                                         </div>
-                                                        <div
-                                                            className={
-                                                                "sort-menu-item" +
-                                                                (sortBy === "artist"
-                                                                    ? " sort-menu-item--active"
-                                                                    : "")
-                                                            }
-                                                            onClick={() => handleSort("artist")}
-                                                        >
-                                                            <span>Artiste</span>
-                                                            {sortBy === "artist" && (
-                                                                <i
-                                                                    className={
-                                                                        "bi " +
-                                                                        (sortOrder === "asc"
-                                                                            ? "bi-arrow-up-short"
-                                                                            : "bi-arrow-down-short")
-                                                                    }
-                                                                    style={{ marginLeft: "8px" }}
-                                                                ></i>
-                                                            )}
-                                                        </div>
-                                                        <div
-                                                            className={
-                                                                "sort-menu-item" +
-                                                                (sortBy === "album"
-                                                                    ? " sort-menu-item--active"
-                                                                    : "")
-                                                            }
-                                                            onClick={() => handleSort("album")}
-                                                        >
-                                                            <span>Album</span>
-                                                            {sortBy === "album" && (
-                                                                <i
-                                                                    className={
-                                                                        "bi " +
-                                                                        (sortOrder === "asc"
-                                                                            ? "bi-arrow-up-short"
-                                                                            : "bi-arrow-down-short")
-                                                                    }
-                                                                    style={{ marginLeft: "8px" }}
-                                                                ></i>
-                                                            )}
+                                                        <div className="track-options-divider"></div>
+                                                        <div className="track-options-item track-options-item--danger"
+                                                            onClick={() => retraitMusique(track.id_musique)}>
+                                                            <i className="bi bi-trash track-options-icon"></i>
+                                                            <span>
+                                                                Retirer de cette playlist
+                                                            </span>
                                                         </div>
                                                     </div>
                                                 </button>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </header>
-
-                                <section className="playlist-tracks">
-                                    <div className="tracks-header-row">
-                                        <span className="tracks-col-number">#</span>
-                                        <span className="tracks-col-title">Titre</span>
-                                        <span className="tracks-col-artist">Artiste</span>
-                                        <span className="tracks-col-album">Album</span>
-                                        <span className="tracks-col-duration">Durée</span>
-                                        <span className="tracks-col-more-header"></span>
-                                    </div>
-
-                                    <ul className="tracks-list">
-                                        {displayedTracks.map((track, index) => (
-                                            <li
-                                                key={track.id_musique}
-                                                className={
-                                                    "tracks-row" +
-                                                    (track.id_musique === selectedTrackId
-                                                        ? " tracks-row--current"
-                                                        : "")
-                                                }
-                                                onClick={() =>
-                                                    handlePlayTrack(track.id_musique)
-                                                }
-                                            >
-                                                <span className="tracks-col-number">
-                                                    {index + 1}
-                                                </span>
-                                                <span className="tracks-col-title">
-                                                    {track.titre}
-                                                </span>
-                                                <span className="tracks-col-artist">
-                                                    {track.artiste}
-                                                </span>
-                                                <span className="tracks-col-album">
-                                                    <span className="tracks-col-album-text">
-                                                        {track.album}
-                                                    </span>
-                                                </span>
-                                                <span className="tracks-col-duration">
-                                                    {track.duree_texte}
-                                                </span>
-                                                <span className="tracks-col-more">
-                                                    <button
-                                                        type="button"
-                                                        className="tracks-col-more-btn"
-                                                        aria-label="Plus d'options"
-                                                        onClick={(e) => e.stopPropagation()}
-                                                    >
-                                                        <i className="bi bi-three-dots"></i>
-
-                                                        <div className="track-options-menu">
-                                                            <div className="track-options-item" onClick={() => {
-                                                                setMusiqueAjout(track.id_musique);
-                                                                setModalOuvert(true);
-                                                            }}>
-                                                                <i className="bi bi-plus-circle track-options-icon"></i>
-                                                                <span>Ajouter à une playlist</span>
-                                                            </div>
-                                                            <div className="track-options-item">
-                                                                <i className="bi bi-heart track-options-icon"></i>
-                                                                <span>Ajouter aux favoris</span>
-                                                            </div>
-                                                            <div className="track-options-divider"></div>
-                                                            <div className="track-options-item track-options-item--danger"
-                                                                onClick={() => retraitMusique(track.id_musique)}>
-                                                                <i className="bi bi-trash track-options-icon"></i>
-                                                                <span>
-                                                                    Retirer de cette playlist
-                                                                </span>
-                                                            </div>
-                                                        </div>
-                                                    </button>
-                                                </span>
-                                            </li>
-                                        ))}
-                                    </ul>
-                                </section>
-                            </>
-                        ) : (
-                            <div className="playlist-empty-state">
-                                <p>Sélectionne une playlist dans la colonne de gauche.</p>
-                            </div>
-                        )}
-                    </main>
-                </div>
-
-
-                {/* --------- MODAL POUR AJOUTER UNE MUSIQUE À UNE PLAYLIST --------- */}
-                {modalOuvert && (
-                    <div className="modal-overlay" onClick={() => setModalOuvert(false)}>
-                        <div className="modal-content" onClick={(e) => e.stopPropagation()}>
-                            <h3>Ajouter à une playlist</h3>
-                            <ul>
-                                {playlists.map((pl) => (
-                                    <li key={pl.id_liste_lecture}>
-                                        <label>
-                                            <input
-                                                type="checkbox"
-                                                checked={idListe.includes(pl.id_liste_lecture)}
-                                                onChange={() => deroulerPlaylists(pl.id_liste_lecture)}
-                                            />
-                                            {pl.nom_liste}
-                                        </label>
-                                    </li>
-                                ))}
-                            </ul>
-                            <button onClick={ajourMusiqueListe}>Ajouter</button>
+                                            </span>
+                                        </li>
+                                    ))}
+                                </ul>
+                            </section>
+                        </>
+                    ) : (
+                        <div className="playlist-empty-state">
+                            <p>Sélectionne une playlist dans la colonne de gauche.</p>
                         </div>
-                    </div>
-                )}
-
-
-                {/* --------- LECTEUR VISUEL (toujours visible) --------- */}
-                <Joueur_musique />
+                    )}
+                </main>
             </div>
+
+
+            {/* --------- MODAL POUR AJOUTER UNE MUSIQUE À UNE PLAYLIST --------- */}
+            {modalOuvert && (
+                <div className="modal-overlay" onClick={() => setModalOuvert(false)}>
+                    <div className="modal-content" onClick={(e) => e.stopPropagation()}>
+                        <h3>Ajouter à une playlist</h3>
+                        <ul>
+                            {playlists.map((pl) => (
+                                <li key={pl.id_liste_lecture}>
+                                    <label>
+                                        <input
+                                            type="checkbox"
+                                            checked={idListe.includes(pl.id_liste_lecture)}
+                                            onChange={() => deroulerPlaylists(pl.id_liste_lecture)}
+                                        />
+                                        {pl.nom_liste}
+                                    </label>
+                                </li>
+                            ))}
+                        </ul>
+                        <button onClick={ajourMusiqueListe}>Ajouter</button>
+                    </div>
+                </div>
+            )}
+
+
+            {/* --------- LECTEUR VISUEL (toujours visible) --------- */}
+            <Joueur_musique />
         </div>
     );
 }
