@@ -1,10 +1,8 @@
 import './Authentification.css';
 import { useNavigate } from "react-router-dom";
 import MenuNavigation from '../../components/MenuNavigation';
-import Footer from '../../components/Footer';
 
 export default function Authentifier() {
-
 
   const navigate = useNavigate();
 
