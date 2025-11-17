@@ -47,7 +47,7 @@ export default function Authentifier() {
       .then(resultat => resultat.json())
       .then(donnees => {
         const message = document.getElementById('conteneur-erreur');
-        message.innerHTML = donnees["message"];
+        message.innerHTML = donnees["detail"];
         if (donnees["ok"]) {
         setTimeout(() => {
           navigate("/playlists");
