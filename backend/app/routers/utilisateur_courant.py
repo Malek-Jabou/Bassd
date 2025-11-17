@@ -7,7 +7,7 @@ async def utilisateur_courant(request: Request):
     user_id = request.cookies.get("user_id")
 
     if not user_id:
-        raise HTTPException(status_code=401, detail="Utilisateur non authentifié")
+        return None
 
     conn = request.app.state.bd
     cursor = conn.cursor()
