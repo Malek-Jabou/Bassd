@@ -18,7 +18,6 @@ def obtenir_connexion_bd():
     Ouvre une connexion à la base de données SQLite et la retourne.
     """
     db_path = obtenir_chemin_bd()
-    print(db_path)
     try:
         connexion = sqlite3.connect(db_path, check_same_thread=False)
         return connexion

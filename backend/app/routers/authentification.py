@@ -24,7 +24,7 @@ async def verifier_information_authentification(request: Request,response: Respo
     # Fonction pour determiner si le mot de passe est le bon
     connexion = None 
     try:
-        connexion = request.app.state.db
+        connexion = request.app.state.bd
         curseur = connexion.cursor()
         curseur.execute("SELECT id_utilisateur, mot_passe FROM utilisateurs WHERE adresse_courriel = ? LIMIT 1", (courriel,))
         resultat = curseur.fetchone()
@@ -44,5 +44,6 @@ async def verifier_information_authentification(request: Request,response: Respo
         else:
             return {"ok": False, "detail": message_erreur_authentification}
     
-    except Exception:
-        raise HTTPException(status_code=500, detail="Erreur interne du serveur")
+    except Exception as e:
+        print(e)
+        raise HTTPException(status_code=500, detail=f"Erreur interne du serveur")

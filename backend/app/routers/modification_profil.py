@@ -25,7 +25,7 @@ async def modification_profil(request: Request):
 
     connexion = None
     try:
-        connexion = request.app.state.db
+        connexion = request.app.state.bd
         cursor = connexion.cursor()
 
         # si user n'existe pas no no

@@ -21,7 +21,7 @@ async def activerCompte(request: Request):
    
     connexion = None
     try: 
-        connexion = request.app.state.db
+        connexion = request.app.state.bd
         curseur = connexion.cursor()
         curseur.execute("UPDATE utilisateurs SET est_profil_actif = 1 WHERE id_utilisateur = ?", (identifiant,))
         connexion.commit()

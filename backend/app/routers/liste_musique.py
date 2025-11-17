@@ -9,7 +9,7 @@ router = APIRouter(prefix="/liste")
 def obtenir_liste_exemple(request: Request):
     connexion = None
     try:
-        connexion = request.app.state.db
+        connexion = request.app.state.bd
         curseur = connexion.cursor()
         curseur.execute("SELECT * from musiques LIMIT 3;")
         resultats = curseur.fetchall()
