@@ -1,10 +1,22 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import "./MenuNavigation.css";
+import Spinner from "./Spinner";
+import MiniMenuProfil from "./MiniMenuProfil";
 import BassClef from "../assets/bass_clef.svg?react";
+import { useProfilStore } from "../store/profilStore";
 
 export default function MenuNavigation() {
+
+    const {estConnecte, profil, obtenirProfil} = useProfilStore();
     const [showTop, setShowTop] = useState(false);
+
+    useEffect(() => {
+        if(estConnecte === null || (estConnecte && !profil.nom_utilisateur)) {
+            obtenirProfil();
+        }
+
+    }, [estConnecte, profil]);
 
     useEffect(() => {
         const onScroll = () => {
@@ -37,10 +49,19 @@ export default function MenuNavigation() {
                     <li><Link to="/installations">Installations</Link></li>
                     <li><Link to="/communaute">Communauté</Link></li>
 
-                    <li className="login-item">
-                        <Link to="/authentification">Se connecter</Link>
-                    </li>
                 </ul>
+
+
+                {estConnecte === null ? 
+                    <Spinner /> 
+                : estConnecte ? 
+                    <MiniMenuProfil />
+                : 
+                    <div className="login-item">
+                        <Link to="/authentification">Se connecter</Link>
+                    </div>
+                }
+                
             </nav>
 
             <button
