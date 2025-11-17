@@ -1,6 +1,7 @@
 import './Authentification.css';
-
 import { useNavigate } from "react-router-dom";
+import MenuNavigation from '../../components/MenuNavigation';
+import Footer from '../../components/Footer';
 
 export default function Authentifier() {
 
@@ -49,7 +50,7 @@ export default function Authentifier() {
         message.innerHTML = donnees["message"];
         if (donnees["ok"]) {
         setTimeout(() => {
-          navigate("/dashboard");
+          navigate("/playlists");
         }, 1000);
       }
       })
@@ -60,13 +61,14 @@ export default function Authentifier() {
 
   return (
     <>
-      <form>
+      <MenuNavigation />
+
+      <form className="formulaire-authentification">
         <div className="container-fluid">
-        <div className="container p-5 background-form rounded border border-dark">
+        <div className="formulaire-auth-width container p-5 background-form rounded border border-dark">
           <div className="d-flex flex-column gap-2">
-            <div className="fs-1 gris">Bass'd</div>
-            <div className="d-flex justify-content-center flex-column fs-3 gris">
-                Se connecter &agrave; son compte 
+            <div className="fs-1 gris">Se connecter</div>
+            <div className="d-flex justify-content-center flex-column fs-3 gris"> 
                 <div className="fs-6">Pas de compte? <a className="gris" href="/Adhesion">Inscrivez vous</a></div>
             </div>
             <div id="conteneur-erreur" className="fs-6 d-flex justify-content-center align-items-center text-danger conteneur-erreur"></div>
@@ -87,6 +89,7 @@ export default function Authentifier() {
         </div>
         </div>
       </form>
+
     </>
   );
 }
