@@ -105,6 +105,8 @@
 }
 
 .login-item a {
+    text-decoration: none;
+    color: var(--text-light);
     border: 2px solid var(--text-light);
     padding: .35rem .9rem;
     border-radius: 8px;

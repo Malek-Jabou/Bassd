@@ -1,6 +1,18 @@
 import "./MiniMenuProfil.css";
+import { deconnecterUtilisateur } from "../api/utilisateur";
+import { useNavigate } from "react-router-dom";
 
 export default function MiniMenuProfil({profil}) {
+    const navigate = useNavigate();
+
+    async function gererDeconnexion() {
+        try {
+            await deconnecterUtilisateur();
+            navigate("/");       
+        } catch (err) {
+            console.error(err);
+        }
+    }
 
     return (
 
@@ -15,7 +27,7 @@ export default function MiniMenuProfil({profil}) {
                 <li><a className="dropdown-item" href="/profil">Profil</a></li>
                 <li><a className="dropdown-item" href="/">Paramètres</a></li>
                 <li><hr className="dropdown-divider" /></li>
-                <li><a className="dropdown-item" href="/deconnecter">Se déconnecter</a></li>
+                <li><button type="button" className="dropdown-item" onClick={gererDeconnexion}>Se déconnecter</button></li>
             </ul>
         </div>
     );

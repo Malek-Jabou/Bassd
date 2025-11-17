@@ -55,7 +55,7 @@ export default function MenuNavigation() {
 
                 {isPending ? 
                     <Spinner /> 
-                : !error ? 
+                : data ? 
                     <MiniMenuProfil profil={data}/>
                 : 
                     <div className="login-item">

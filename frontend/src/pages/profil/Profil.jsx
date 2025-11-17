@@ -1,16 +1,37 @@
 import './Profil.css';
 import { useQuery } from "@tanstack/react-query";
 import { recupererProfilUtilisateur } from '../../api/utilisateur';
+import { useNavigate } from 'react-router-dom';
 import MenuNavigation from '../../components/MenuNavigation';
+import { useEffect } from 'react';
+import { deconnecterUtilisateur } from '../../api/utilisateur';
 
 export default function Profil() {
 
-  const { data, isPending } = useQuery({
+  const navigate = useNavigate();
+
+  const { data, isPending, isSuccess } = useQuery({
     queryKey: ["profil_utilisateur"],
     queryFn: recupererProfilUtilisateur,
     staleTime: Infinity,
     cacheTime: Infinity,
   });
+
+  useEffect(() => {
+    if(isSuccess && !data) {
+      navigate("/authentification");
+    }
+
+  }, [data, isSuccess, navigate]);
+
+  async function gererDeconnexion() {
+    try {
+        await deconnecterUtilisateur();
+        navigate("/");       
+    } catch (err) {
+        console.error(err);
+    }
+  }
 
   return (
     <>
@@ -22,7 +43,7 @@ export default function Profil() {
 
         <div>LOADING...</div>
 
-      :
+      : data &&
       
         <div className="container-profil">
           <h1>Profil</h1>
@@ -42,7 +63,7 @@ export default function Profil() {
             <button>
               <a className="lien" href="/modifier_profil">Modifier</a>
             </button>
-            <button>Déconnexion</button>
+            <button onClick={gererDeconnexion}>Déconnexion</button>
           </div>
         </div>
       }   
