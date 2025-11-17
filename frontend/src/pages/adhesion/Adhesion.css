@@ -1,4 +1,8 @@
-.formulaire-width {
+.formulaire-adhesion {
+  margin: 4% 0% 4% 0%;
+}
+
+.formulaire-adhesion-width {
   width: 70vh !important;
   min-height: 30vh !important;
 }
