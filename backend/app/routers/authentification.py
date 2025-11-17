@@ -1,11 +1,10 @@
 from fastapi import APIRouter, Request, Response, HTTPException
 import bcrypt
 
-router = APIRouter(
-    prefix="/authentifier" 
+router = APIRouter( 
 )
 
-@router.post("/")
+@router.post("/authentifier")
 async def verifier_information_authentification(request: Request,response: Response):
     donnees = await request.json()
     courriel = donnees.get("identifiant")
@@ -47,3 +46,8 @@ async def verifier_information_authentification(request: Request,response: Respo
     except Exception as e:
         print(e)
         raise HTTPException(status_code=500, detail=f"Erreur interne du serveur")
+
+@router.post("/deconnecter")
+async def deconnecter_utilisateur(response: Response):
+    response.delete_cookie("user_id")
+    return {"detail": "Déconnexion réussie"}
