@@ -1,7 +1,13 @@
+from contextlib import asynccontextmanager
+
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
+
+from connection import obtenir_connexion_bd
+from redis import Redis
 from pathlib import Path
+
 from api import telechargement_musique, liste_musique, modifier_liste_lecture, ajouter_musique_liste, retirer_musique_liste
 from api import authentification, adhesion, modification_profil, utilisateur_courant
 
@@ -14,7 +20,6 @@ app = FastAPI()
 app.mount("/fichiers_mp3", StaticFiles(directory=dossier_mp3))
 app.mount("/fichiers_png", StaticFiles(directory=dossier_png))
 
-
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["http://localhost:5173", "http://127.0.0.1:5173"],  
@@ -22,6 +27,18 @@ app.add_middleware(
     allow_methods=["*"],  
     allow_headers=["*"],
 )
+
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    app.state.bd = obtenir_connexion_bd()
+    app.state.redis = Redis(host='localhost', port=6379)
+    
+    yield
+
+    app.state.redis.close()
+    app.state.bd.close()
+
+app = FastAPI(lifespan=lifespan)
 
 app.include_router(authentification.router)
 app.include_router(adhesion.router)
