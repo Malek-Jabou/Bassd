@@ -36,8 +36,11 @@ class Musique:
     def convertir_vers_dictionnaire(self):
         return {
             "id_musique": self.obtenir_identifiant(),
-            "titre": self.obtenir_titre(),
             "artiste": self.obtenir_identifiant_artiste(), #TODO Changer pour mettre le nom de l'artiste
+            "titre": self.obtenir_titre(),
+            "duree": self.obtenir_duree(),
+            "date_publication": self.obtenir_date_publication(),
+            "paroles": self.obtenir_paroles(),
             "chemin_fichier": self.obtenir_chemin()
         }
 
