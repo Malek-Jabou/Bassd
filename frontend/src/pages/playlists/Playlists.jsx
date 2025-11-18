@@ -1,9 +1,9 @@
-import { useState } from "react";
+import { use, useEffect, useState } from "react";
 import MenuNavigation from "../../components/MenuNavigation";
-import Barre_progression from "../../components/controles/Barre_progression";
 import Joueur_musique from "../../components/controles/Joueur_musique";
 import "./Playlists.css";
-import { UNSAFE_shouldHydrateRouteLoader } from "react-router-dom";
+import { useQuery } from "@tanstack/react-query";
+import { recupererListeComplete, recupererMetadonneesListe} from "../../api/liste_lecture";
 
 // --- MOCK OBJECT ---
 const MOCK_UTILISATEUR = {
@@ -11,95 +11,50 @@ const MOCK_UTILISATEUR = {
     nom_utilisateur: "EvaB",
 };
 
-const MOCK_PLAYLISTS = [
-    {
-        id_liste_lecture: 1,
-        id_utilisateur: 1,
-        nom_liste: "Funky Mornings",
-        description_liste: "Pour se réveiller avec des basslines qui groovent.",
-        nom_createur: "EvaB",
-        est_publique: true,
-        chemin_image: "/images/playlists/funky.png",
-        musiques: [
-            {
-                id_musique: 11,
-                titre: "Bassline Sunrise",
-                artiste: "Groove Unit",
-                album: "Morning Vibes",
-                duree_texte: "3:34",
-            },
-            {
-                id_musique: 12,
-                titre: "Coffee & Slap",
-                artiste: "Slap Nation",
-                album: "Low End Stories",
-                duree_texte: "3:07",
-            },
-            {
-                id_musique: 13,
-                titre: "Metro Groove",
-                artiste: "City Pulse",
-                album: "Urban Bass Tapes",
-                duree_texte: "4:01",
-            },
-        ],
-    },
-    {
-        id_liste_lecture: 2,
-        id_utilisateur: 1,
-        nom_liste: "Playlist 1 – Study / Chill",
-        description_liste: "Ambiance calme pour coder sans trop de paroles.",
-        nom_createur: "EvaB",
-        est_publique: false,
-        chemin_image: "/images/playlists/chill.png",
-        musiques: [
-            {
-                id_musique: 21,
-                titre: "Lo-Fi Bass Pad",
-                artiste: "Soft Circuits",
-                album: "Night Sessions",
-                duree_texte: "3:23",
-            },
-            {
-                id_musique: 22,
-                titre: "Quiet Strings",
-                artiste: "Midnight Trio",
-                album: "Study Rooms",
-                duree_texte: "4:25",
-            },
-        ],
-    },
-];
-
 export default function Playlist() {
-    const [playlists] = useState(MOCK_PLAYLISTS);
-    const [selectedPlaylistId, setSelectedPlaylistId] = useState(
-        MOCK_PLAYLISTS[0]?.id_liste_lecture ?? null
-    );
+
+    const { data } = useQuery({
+        queryKey: ["metadonnees_liste"],
+        queryFn: recupererMetadonneesListe,
+        staleTime: Infinity,
+        cacheTime: Infinity,
+      });
+
+    const playlists = data ?? [];
+    const [selectedPlaylistId, setSelectedPlaylistId] = useState(null);
+
+    useEffect(() => {
+        if (data && data.length > 0) {
+            setSelectedPlaylistId(data[0].id_liste);
+        }
+    }, [data]);
+
+    const { data: selectedPlaylist, isLoading: isLoadingPlaylist } = useQuery({
+        queryKey: ["liste_complete", selectedPlaylistId],
+        queryFn: () => recupererListeComplete(selectedPlaylistId),
+        enabled: !!selectedPlaylistId,
+    });
+
     const [selectedTrackId, setSelectedTrackId] = useState(
-        MOCK_PLAYLISTS[0]?.musiques[0]?.id_musique ?? null
+        selectedPlaylist?.musiques[0]?.id_musique ?? null
     );
+
     const [isShuffled, setIsShuffled] = useState(false);
     const [sortBy, setSortBy] = useState("custom"); // personnalisé, titre, artiste, album
     const [isPlaying, setIsPlaying] = useState(false);
     const [volume, setVolume] = useState(70);
 
-    const selectedPlaylist = playlists.find(
-        (p) => p.id_liste_lecture === selectedPlaylistId
-    );
-
     const [idListe, setIdListe] = useState([]);
     const [modalOuvert, setModalOuvert] = useState(false);
     const [musiqueAjout, setMusiqueAjout] = useState(null);
-    const [ sortOrder, setSortOrder ] = useState("asc"); // asc | desc
+    const [sortOrder, setSortOrder] = useState("asc"); // asc | desc
 
-
+    const [musicListIndex, setMusicListIndex] = useState(0);
 
     function handleSelectPlaylist(id) {
         setSelectedPlaylistId(id);
-        const playlist = playlists.find((p) => p.id_liste_lecture === id);
-        if (playlist && playlist.musiques.length > 0) {
-            setSelectedTrackId(playlist.musiques[0].id_musique);
+        if (selectedPlaylist && selectedPlaylist.musiques.length > 0) {
+            setSelectedTrackId(selectedPlaylist.musiques[0].id_musique);
         } else {
             setSelectedTrackId(null);
         }
@@ -228,7 +183,7 @@ export default function Playlist() {
 
 
     const currentTrack =
-        selectedPlaylist?.musiques.find((m) => m.id_musique === selectedTrackId) ??
+        selectedPlaylist?.musiques?.find((m) => m.id_musique === selectedTrackId) ??
         null;
 
     const displayedTracks = selectedPlaylist
@@ -246,14 +201,14 @@ export default function Playlist() {
                     <ul className="playlist-list">
                         {playlists.map((pl) => (
                             <li
-                                key={pl.id_liste_lecture}
+                                key={pl.id_liste}
                                 className={
                                     "playlist-item" +
-                                    (pl.id_liste_lecture === selectedPlaylistId
+                                    (pl.id_liste === selectedPlaylistId
                                         ? " playlist-item--active"
                                         : "")
                                 }
-                                onClick={() => handleSelectPlaylist(pl.id_liste_lecture)}
+                                onClick={() => handleSelectPlaylist(pl.id_liste)}
                             >
                                 <div className="playlist-item-icon">
                                     {pl.chemin_image ? (
@@ -270,8 +225,7 @@ export default function Playlist() {
                                 <div className="playlist-item-text">
                                     <span className="playlist-item-name">
                                         <span className="playlist-item-name-main">
-                                            {pl.nom_liste} • {pl.musiques.length} piste
-                                            {pl.musiques.length > 1 ? "s" : ""}
+                                            {pl.nom_liste}
                                         </span>
                                     </span>
                                 </div>
@@ -504,9 +458,10 @@ export default function Playlist() {
                                                     ? " tracks-row--current"
                                                     : "")
                                             }
-                                            onClick={() =>
-                                                handlePlayTrack(track.id_musique)
-                                            }
+                                            onClick={() => {
+                                                handlePlayTrack(track.id_musique);
+                                                setMusicListIndex(index);
+                                            }}
                                         >
                                             <span className="tracks-col-number">
                                                 {index + 1}
@@ -519,11 +474,11 @@ export default function Playlist() {
                                             </span>
                                             <span className="tracks-col-album">
                                                 <span className="tracks-col-album-text">
-                                                    {track.album}
+                                                    Album {index + 20}
                                                 </span>
                                             </span>
                                             <span className="tracks-col-duration">
-                                                {track.duree_texte}
+                                                {Math.floor(track.duree / 60) }:{track.duree % 60}
                                             </span>
                                             <span className="tracks-col-more">
                                                 <button
@@ -597,7 +552,12 @@ export default function Playlist() {
 
 
             {/* --------- LECTEUR VISUEL (toujours visible) --------- */}
-            <Joueur_musique />
+
+
+            { selectedPlaylist && musicListIndex != null && 
+                <Joueur_musique listeEcoutee={selectedPlaylist.musiques} indiceChansonJouee={musicListIndex}/>
+            }
+            
         </div>
     );
 }
