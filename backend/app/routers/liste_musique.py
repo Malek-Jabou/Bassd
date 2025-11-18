@@ -30,7 +30,8 @@ def obtenir_metadonnees(request: Request):
         dictionnaire_metadonnees = [liste.convertir_vers_dictionnaire() for liste in metadonnees]
 
         return dictionnaire_metadonnees
-    except Exception:
+    except Exception as e:
+        print(e)
         raise HTTPException(status_code=500, detail="Erreur interne du serveur")
 
 
