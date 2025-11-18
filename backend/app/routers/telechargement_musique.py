@@ -1,15 +1,14 @@
-from fastapi import APIRouter, HTTPException
+from fastapi import APIRouter, HTTPException, Request
 from fastapi.responses import FileResponse
-from connection import get_connection  
 import os
 
 router = APIRouter(prefix="/musiques")
 
 @router.get("/telecharger/{id_musique}")
-async def telecharger_musique(id_musique: int):
+async def telecharger_musique(id_musique: int, request: Request):
     connexion = None
     try:
-        connexion = get_connection()
+        connexion = request.app.state.bd
         curseur = connexion.cursor()
         curseur.execute("SELECT chemin_mp3, titre FROM musiques WHERE id_musique = ?", (id_musique,))
         resultat = curseur.fetchone()
@@ -29,8 +28,4 @@ async def telecharger_musique(id_musique: int):
             )
         
     except Exception as e:
-        raise HTTPException(status_code=500, detail=f"Serveur kaput: {e}")
-    
-    finally:
-        if connexion:
-            connexion.close()
+        raise HTTPException(status_code=500, detail="Erreur interne du serveur")

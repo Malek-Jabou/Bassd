@@ -4,17 +4,6 @@
     --accent: #d6d5a8;
 }
 
-/* Sortir des contraintes de #root */
-.playlist-shell {
-    width: 100vw;
-    max-width: 100vw;
-    margin-left: calc(50% - 50vw);
-    margin-right: calc(50% - 50vw);
-    margin-top: -2rem;
-    margin-bottom: -2rem;
-    padding: 0 !important;
-}
-
 .playlist-page {
     min-height: 100vh;
     background: #0b0c12;

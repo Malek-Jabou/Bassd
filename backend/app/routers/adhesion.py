@@ -1,24 +1,18 @@
-from fastapi import APIRouter, Request, BackgroundTasks
-from modifications_bd import inserer_utilisateur
+from fastapi import APIRouter, Request, BackgroundTasks, HTTPException
+from app.bd.modifications_bd import inserer_utilisateur
 
 import re
 import smtplib
 import ssl
-import sqlite3
 from email.mime.multipart import MIMEMultipart
 from email.mime.text import MIMEText
 
 from dotenv import load_dotenv
 import os
 
-import hashlib
-
-from connection import get_connection
-
 router = APIRouter(
     prefix="/adherer" 
 )
-
 
 @router.post("/activer/")
 async def activerCompte(request: Request):
@@ -27,7 +21,7 @@ async def activerCompte(request: Request):
    
     connexion = None
     try: 
-        connexion = get_connection()
+        connexion = request.app.state.bd
         curseur = connexion.cursor()
         curseur.execute("UPDATE utilisateurs SET est_profil_actif = 1 WHERE id_utilisateur = ?", (identifiant,))
         connexion.commit()
@@ -35,11 +29,9 @@ async def activerCompte(request: Request):
             return {"ok": False, "message": "Utilisateur introuvable ou déjà activé"}
         else:
             return {"ok": True, "message": "Compte activé avec succès"}
-    except Exception as e:
-        return {"ok": False, "message": "Erreur lors de l'activation du compte"}
-    finally:
-        if connexion:
-            connexion.close()
+    
+    except Exception:
+        raise HTTPException(status_code=500, detail="Erreur interne du serveur")
 
 @router.post("/")
 async def confirmer_adhesion(request: Request, background_tasks: BackgroundTasks):
@@ -50,8 +42,6 @@ async def confirmer_adhesion(request: Request, background_tasks: BackgroundTasks
     role = "auditeur"
     
     message_erreur_champs_manquant = "Erreur, un des champs est incorrect ou manquant"
-    message_erreur_deja_utilise = "Erreur, le courriel ou le nom d'utilisateur est déjà utilisé"
-    message_erreur_base_donnees = "Une erreur est survenu lors de la création du compte. Veuillez réessayer plus tard"
     message_succes_inscription = "Inscription réussie, veuillez vérifier vos courriels pour confirmer votre compte"
 
 
@@ -61,23 +51,17 @@ async def confirmer_adhesion(request: Request, background_tasks: BackgroundTasks
     connexion = None
     
     try:
-        connexion = get_connection()
+        connexion = request.app.state.bd
         curseur = connexion.cursor()
         id = inserer_utilisateur(curseur, nom_utilisateur, email, role, mot_passe);
         lien_confirmation = f"http://localhost:5173/Adhesion/confirmer?token={id}"
         background_tasks.add_task(__envoyer_courriel_confirmation, email, nom_utilisateur, lien_confirmation)
         connexion.commit()
-    except sqlite3.IntegrityError as e:
-        return {"ok": False, "message" : message_erreur_deja_utilise}
-    except Exception as e:
-        print(e)
-        return {"ok": False, "message": message_erreur_base_donnees}
-    finally:
-        if connexion is not None:
-            connexion.close()
-    return {"ok": True, "message": message_succes_inscription}
+        return {"ok": True, "message": message_succes_inscription}
 
-
+    except Exception:
+        raise HTTPException(status_code=500, detail="Erreur interne du serveur")
+    
 def __valider_champs(email, nom_utilisateur, mot_passe):
     if not email or not nom_utilisateur or not mot_passe:
         return False

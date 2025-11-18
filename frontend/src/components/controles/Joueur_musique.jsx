@@ -1,15 +1,14 @@
-import { useState, useRef, useEffect } from "react";
+import { useState, useRef, useEffect, use } from "react";
 import Controles_vitesse from "./Controles_vitesse";
 import Barre_progression from "./Barre_progression";
 import Boutton_play_pause from "./Boutton_play_pause";
 import BoutonBoucler from "./BoutonBoucler";
 import "./Joueur_musique.css";
 
-export default function Joueur_musique() {
+export default function Joueur_musique({listeEcoutee, indiceChansonJouee}) {
 
   const ModesBouclage = ["desactive", "liste", "musique"];
 
-  const [listeLecture, setListeLecture] = useState([]);
   const [indexCourant, setIndexCourant] = useState(0);
 
   const [typeBouclage, setTypeBouclage] = useState(ModesBouclage[0]);
@@ -19,51 +18,48 @@ export default function Joueur_musique() {
 
   const audioRef = useRef(null);
 
-  useEffect(() => {
-    async function chargerListe() {
-      try {
-        const response = await fetch("http://localhost:8000/liste/exemple/");
-        if (!response.ok) return;
-        const data = await response.json();
-        console.log(data);
-        if (data.ok && data.liste.liste_en_cours.length > 0) {
-          setListeLecture(data.liste.liste_en_cours);
-          setIndexCourant(data.liste.index_courant);
-        }
-      } catch (err) {
-        console.error("Erreur fetch :", err);
-      }
-    }
-
-    chargerListe();
-  }, []);
 
   useEffect(() => {
-    if (audioRef.current && listeLecture.length > 0) {
-      audioRef.current.src = listeLecture[indexCourant].chemin_fichier;
-      audioRef.current.play();
+    if (listeEcoutee && listeEcoutee.length > 0 && indiceChansonJouee != null) {
+    const safeIndex = Math.min(indiceChansonJouee, listeEcoutee.length - 1);
+    setIndexCourant(safeIndex);
+
+    if (audioRef.current) {
+      audioRef.current.src = listeEcoutee[safeIndex].chemin_fichier;
     }
-  }, [listeLecture, indexCourant]);
+  }
+}, [listeEcoutee, indiceChansonJouee]);
 
   useEffect(() => {
     if (!audioRef.current) return;
     audioRef.current.playbackRate = speed;
-    if (isPlaying) audioRef.current.play();
+    if (isPlaying) {
+      audioRef.current.play();
+    } 
     else audioRef.current.pause();
   }, [isPlaying, speed]);
 
 
   const gererFinChanson = () => {
     if (typeBouclage === "liste") {
-      setIndexCourant(precedent => (precedent + 1) % listeLecture.length);
+      const prochain = (indexCourant + 1) % listeEcoutee.length;
+      setIndexCourant(prochain);
+      audioRef.current.currentTime = 0;
+      audioRef.current.src = listeEcoutee[prochain].chemin_fichier;
+      audioRef.current.play();
 
-    } else if (typeBouclage === "desactive" && indexCourant < listeLecture.length - 1) {
-      setIndexCourant(precedent => precedent + 1);
+    } else if (typeBouclage === "desactive" && indexCourant < listeEcoutee.length - 1) {
+      const prochain = indexCourant + 1;
+      setIndexCourant(prochain);
+      audioRef.current.currentTime = 0;
+      audioRef.current.src = listeEcoutee[prochain].chemin_fichier;
+      audioRef.current.play();
 
     } else if (typeBouclage === "desactive") {
       setIsPlaying(false);
       audioRef.current.currentTime = 0;
       setIndexCourant(0);
+      audioRef.current.src = listeEcoutee[0].chemin_fichier;
       
     } else {
       audioRef.current.currentTime = 0;

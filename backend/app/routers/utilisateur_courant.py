@@ -1,5 +1,4 @@
 from fastapi import APIRouter, Request, HTTPException
-from connection import get_connection
 
 router = APIRouter(prefix="/utilisateur_courant")
 
@@ -8,9 +7,9 @@ async def utilisateur_courant(request: Request):
     user_id = request.cookies.get("user_id")
 
     if not user_id:
-        raise HTTPException(status_code=401, detail="Utilisateur non authentifié")
+        return None
 
-    conn = get_connection()
+    conn = request.app.state.bd
     cursor = conn.cursor()
 
     try:
@@ -30,6 +29,7 @@ async def utilisateur_courant(request: Request):
             "bio": utilisateur[2] or "",
             "pays": utilisateur[3] or ""
         }
-
-    finally:
-        conn.close()
+    
+    except Exception:
+        raise HTTPException(status_code=500, detail="Erreur interne du serveur")
+        

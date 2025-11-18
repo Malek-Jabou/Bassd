@@ -3,7 +3,7 @@ import sqlite3
 import os
 import uuid
 from datetime import datetime
-from backend import modifications_bd as mod_bd
+from backend.app.bd import modifications_bd as mod_bd
 
 NOM_REP_RESSOURCES = "ressources_bd"
 NOM_BD = "bassd.db"

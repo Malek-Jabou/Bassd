@@ -5,10 +5,10 @@
   justify-content: center;
 
   gap: 8px; 
-  padding: 0px 12px;  
+  padding: 0 20% 0 20%;  
   margin: 0px auto; 
 
-  width: fit-content;
+  width: 100%;
 
   background-color: #111;
   border-radius: 8px;
