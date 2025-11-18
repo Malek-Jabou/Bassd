@@ -1,43 +1,75 @@
-import { useEffect, useState } from "react";
 import './Profil.css';
+import { useQuery } from "@tanstack/react-query";
+import { recupererProfilUtilisateur } from '../../api/utilisateur';
+import { useNavigate } from 'react-router-dom';
+import MenuNavigation from '../../components/MenuNavigation';
+import { useEffect } from 'react';
+import { deconnecterUtilisateur } from '../../api/utilisateur';
 
 export default function Profil() {
-  const [utilisateur, setUtilisateur] = useState(null);
+
+  const navigate = useNavigate();
+
+  const { data, isPending, isSuccess } = useQuery({
+    queryKey: ["profil_utilisateur"],
+    queryFn: recupererProfilUtilisateur,
+    staleTime: Infinity,
+    cacheTime: Infinity,
+  });
 
   useEffect(() => {
-    fetch("http://localhost:8000/utilisateur_courant/", {
-      credentials: "include", 
-    })
-      .then(res => res.json())
-      .then(data => setUtilisateur(data))
-      .catch(err => console.error("Fetch error:", err));
-  }, []);
+    if(isSuccess && !data) {
+      navigate("/authentification");
+    }
 
-  if (!utilisateur) return <div>Chargement...</div>;
+  }, [data, isSuccess, navigate]);
+
+  async function gererDeconnexion() {
+    try {
+        await deconnecterUtilisateur();
+        navigate("/");       
+    } catch (err) {
+        console.error(err);
+    }
+  }
 
   return (
+    <>
+    <MenuNavigation />
+
     <div className="page-profil">
-      <div className="container-profil">
-        <h1>Profil</h1>
 
-        <div className="section-profil">
-          <div className="avatar" />
-          <p className="titre">{utilisateur.nom_utilisateur}</p>
-          <p className="titre">{utilisateur.courriel}</p>
-        </div>
+      {isPending ?
 
-        <div className="infos-profil">
-          <p><strong>Bio:</strong> {utilisateur.bio}</p>
-          <p><strong>Pays:</strong> {utilisateur.pays}</p>
-        </div>
+        <div>LOADING...</div>
 
-        <div className="bouton">
-          <button>
-            <a className="lien" href="/modifier_profil">Modifier</a>
-          </button>
-          <button>Déconnexion</button>
+      : data &&
+      
+        <div className="container-profil">
+          <h1>Profil</h1>
+
+          <div className="section-profil">
+            <div className="avatar" />
+            <p className="titre">{data.nom_utilisateur}</p>
+            <p className="titre">{data.courriel}</p>
+          </div>
+
+          <div className="infos-profil">
+            <p><strong>Bio:</strong> {data.bio}</p>
+            <p><strong>Pays:</strong> {data.pays}</p>
+          </div>
+
+          <div className="bouton">
+            <button>
+              <a className="lien" href="/modifier_profil">Modifier</a>
+            </button>
+            <button onClick={gererDeconnexion}>Déconnexion</button>
+          </div>
         </div>
-      </div>
+      }   
     </div>
+    </>
+
+    
   );
 }

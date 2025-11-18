@@ -1,3 +1,7 @@
+.formulaire-authentification {
+  margin: 6% 0% 6% 0%;
+}
+
 .conteneur-erreur {
   height: 3rem;
 }
@@ -8,4 +12,9 @@
 
 .bouton-connexion {
   background: rgba(62, 39, 82, 1)
+}
+
+.formulaire-auth-width {
+  width: 70vh !important;
+  min-height: 30vh !important;
 }

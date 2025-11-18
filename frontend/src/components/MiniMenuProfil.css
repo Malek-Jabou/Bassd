@@ -1,0 +1,29 @@
+.icone-profil {
+    width: 2rem;
+    border-radius: 50%;
+}
+
+.dropdown-menu {
+    background: rgb(21, 21, 27) !important; /* force override */
+    color: white; /* optional: text color */
+}
+
+.dropdown-menu .dropdown-item {
+    color: white;
+}
+
+.dropdown-menu .dropdown-item-text {
+    color: white;
+    font-weight: bold;
+    font-style: italic;
+}
+
+
+.dropdown .dropdown-menu .dropdown-item:hover {
+    background-color: #666666;
+    color: white;
+}
+
+.dropdown-menu hr {
+    background-color: #808080;
+}

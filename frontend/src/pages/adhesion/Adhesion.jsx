@@ -1,6 +1,7 @@
 import './Adhesion.css'
-
 import { useNavigate } from "react-router-dom";
+import MenuNavigation from "../../components/MenuNavigation";
+import Footer from '../../components/Footer';
 
 export default function Adherer() {
 
@@ -37,7 +38,7 @@ export default function Adherer() {
         message.classList.add("text-success");
         setTimeout(() => {
           navigate("/authentification");
-        }, 3000);
+        }, 2000);
       }
 
     })
@@ -84,9 +85,11 @@ export default function Adherer() {
 
   return (
     <>
-      <form>
+      <MenuNavigation />
+
+      <form className="formulaire-adhesion">
         <div className="container-fluid">
-          <div className="formulaire-width container p-5 background-form rounded border border-dark d-flex flex-column gap-2">
+          <div className="formulaire-adhesion-width container p-5 background-form rounded border border-dark d-flex flex-column gap-2">
             <div className="fs-1 gris">
                 Créer un compte
                 <div className="fs-6 redirection-adhesion">Vous avez déjà un compte? <a href="/Authentification">Connectez-vous</a></div>
@@ -116,6 +119,7 @@ export default function Adherer() {
           </div>
         </div>
       </form>
+
     </>
   );
 }
