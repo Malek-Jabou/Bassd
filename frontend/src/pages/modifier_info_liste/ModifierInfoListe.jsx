@@ -101,7 +101,6 @@ export default function ModifierProfil() {
         conteneurMessage.classList.add("text-success");
         setMessageErreur(donnees.message);
         
-        // TODO Naviguer à la pages des listes ou home
         setTimeout(() => {
           const url = "/playlists"
           navigate(url);
@@ -145,9 +144,8 @@ export default function ModifierProfil() {
         conteneurMessage.classList.remove('text-danger');
         conteneurMessage.classList.add("text-success");
         setMessageErreur(donnees.message);
-        // TODO Naviguer à la page de la liste de lecture
         setTimeout(() => {
-          const url = "/liste/" + idListe
+          const url = "/playlists"
           navigate(url);
         }, 2000);
     }
