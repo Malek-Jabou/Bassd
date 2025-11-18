@@ -114,7 +114,7 @@ async def modifier_liste(request: Request):
 
     connexion = None
     try:
-        connexion = request.state.app.bd
+        connexion = request.app.state.bd
         curseur = connexion.cursor()
         curseur.execute(""" UPDATE listes_lecture 
                             SET nom_liste = ?,
@@ -127,7 +127,8 @@ async def modifier_liste(request: Request):
         connexion.commit()
         return {"ok": True, "message": "Changements sauvegardés."}
     
-    except Exception:
+    except Exception as e:
+        print(e)
         raise HTTPException(status_code=500, detail="Erreur interne du serveur")
 
 @router.post("/modifier_image/")
