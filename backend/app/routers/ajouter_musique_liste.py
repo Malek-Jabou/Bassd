@@ -4,7 +4,7 @@ router = APIRouter(
     prefix="/liste"
 )
 
-@router.post("/{id_liste}/ajouter/musique/{id_musique}")
+@router.post("/{id_liste}/ajouter_musique/{id_musique}")
 async def ajout_musique_liste(id_liste: int, id_musique: int, request: Request):
     connexion = None
     

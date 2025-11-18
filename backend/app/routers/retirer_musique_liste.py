@@ -2,12 +2,12 @@ from fastapi import APIRouter, HTTPException, Request
 
 router = APIRouter()
 
-@router.delete("/supprimer_musique_liste/{id_liste}/musique/{id_musique}")
+@router.delete("/liste/{id_liste}/supprimer_musique/{id_musique}/")
 async def supprimer_musique_liste(id_liste: int, id_musique: int, request: Request):
     connexion = None
     
     try:
-        connexion = request.app.bd
+        connexion = request.app.state.bd
         cursor = connexion.cursor()
 
         # musique dans la liste ??

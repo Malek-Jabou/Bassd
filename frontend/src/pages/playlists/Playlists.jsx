@@ -51,6 +51,14 @@ export default function Playlist() {
 
     const [musicListIndex, setMusicListIndex] = useState(0);
 
+    const currentTrack =
+        selectedPlaylist?.musiques?.find((m) => m.id_musique === selectedTrackId) ??
+        null;
+
+    const displayedTracks = selectedPlaylist
+        ? getSortedTracks(selectedPlaylist.musiques)
+        : [];
+
     function handleSelectPlaylist(id) {
         setSelectedPlaylistId(id);
         if (selectedPlaylist && selectedPlaylist.musiques.length > 0) {
@@ -140,7 +148,7 @@ export default function Playlist() {
         // on essaie de supprimer la musique
         try {
             const res = await fetch(
-                `http://127.0.0.1:8000/supprimer_musique_liste/${selectedPlaylist.id_liste_lecture}/musique/${trackId}`,
+                `http://127.0.0.1:8000/liste/${selectedPlaylist.id_liste}/supprimer_musique/${trackId}`,
                 {
                     method: "DELETE"
                 }
@@ -148,7 +156,7 @@ export default function Playlist() {
 
             // update l'affichage si succes
             if (res.ok) {
-                setDisplayedTracks(prev => prev.filter(t => t.id_musique !== trackId));
+                displayedTracks = displayedTracks.filter(t => t.id_musique !== trackId);
             }
         } catch (e) {
             console.error("Oopsy:", e);
@@ -160,7 +168,7 @@ export default function Playlist() {
         try {
             for (const playlistId of idListe) {
                 await fetch(
-                    `http://127.0.0.1:8000/ajouter_musique_liste/${playlistId}/musique/${musiqueAjout}`,
+                    `http://127.0.0.1:8000/liste/${playlistId}/ajouter_musique/${musiqueAjout}`,
                     {
                         method: "POST"
                     }
@@ -182,13 +190,6 @@ export default function Playlist() {
     };
 
 
-    const currentTrack =
-        selectedPlaylist?.musiques?.find((m) => m.id_musique === selectedTrackId) ??
-        null;
-
-    const displayedTracks = selectedPlaylist
-        ? getSortedTracks(selectedPlaylist.musiques)
-        : [];
 
     return (
         <div className="playlist-page">
@@ -510,12 +511,12 @@ export default function Playlist() {
                         <h3>Ajouter à une playlist</h3>
                         <ul>
                             {playlists.map((pl) => (
-                                <li key={pl.id_liste_lecture}>
+                                <li key={pl.id_liste}>
                                     <label>
                                         <input
                                             type="checkbox"
-                                            checked={idListe.includes(pl.id_liste_lecture)}
-                                            onChange={() => deroulerPlaylists(pl.id_liste_lecture)}
+                                            checked={idListe.includes(pl.id_liste)}
+                                            onChange={() => deroulerPlaylists(pl.id_liste)}
                                         />
                                         {pl.nom_liste}
                                     </label>
