@@ -232,29 +232,6 @@ export default function Playlist() {
                             </li>
                         ))}
                     </ul>
-
-                    <div className="playlist-user">
-                        <div className="playlist-user-left">
-                            <div className="playlist-user-avatar">
-                                {MOCK_UTILISATEUR.nom_utilisateur
-                                    .charAt(0)
-                                    .toUpperCase()}
-                            </div>
-                            <div className="playlist-user-info">
-                                <span className="playlist-user-name">
-                                    {MOCK_UTILISATEUR.nom_utilisateur}
-                                </span>
-                                <span className="playlist-user-role">Profil Bass'd</span>
-                            </div>
-                        </div>
-                        <button
-                            type="button"
-                            className="playlist-user-settings"
-                            aria-label="Paramètres"
-                        >
-                            <i className="bi bi-gear"></i>
-                        </button>
-                    </div>
                 </aside>
 
                 {/* --------- CONTENU PRINCIPAL --------- */}

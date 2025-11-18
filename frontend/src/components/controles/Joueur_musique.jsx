@@ -42,15 +42,24 @@ export default function Joueur_musique({listeEcoutee, indiceChansonJouee}) {
 
   const gererFinChanson = () => {
     if (typeBouclage === "liste") {
-      setIndexCourant(precedent => (precedent + 1) % listeEcoutee.length);
+      const prochain = (indexCourant + 1) % listeEcoutee.length;
+      setIndexCourant(prochain);
+      audioRef.current.currentTime = 0;
+      audioRef.current.src = listeEcoutee[prochain].chemin_fichier;
+      audioRef.current.play();
 
     } else if (typeBouclage === "desactive" && indexCourant < listeEcoutee.length - 1) {
-      setIndexCourant(precedent => precedent + 1);
+      const prochain = indexCourant + 1;
+      setIndexCourant(prochain);
+      audioRef.current.currentTime = 0;
+      audioRef.current.src = listeEcoutee[prochain].chemin_fichier;
+      audioRef.current.play();
 
     } else if (typeBouclage === "desactive") {
       setIsPlaying(false);
       audioRef.current.currentTime = 0;
       setIndexCourant(0);
+      audioRef.current.src = listeEcoutee[0].chemin_fichier;
       
     } else {
       audioRef.current.currentTime = 0;
