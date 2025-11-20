@@ -34,6 +34,7 @@ export default function ModifierProfil() {
     });
     if (!reponse.ok) throw new Error(`HTTP ${reponse.status}`);
     const donnees = await reponse.json();
+    if (donnees["cheminImage"] === null || donnees["cheminImage"] === '') donnees["cheminImage"] = imageDefaut;
     setDonneesListe({
         nom: donnees["nom"] || "",
         description: donnees["description"] || "",
