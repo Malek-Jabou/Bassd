@@ -89,6 +89,8 @@ async def obtenir_liste(request: Request):
 
 
 def __securiser_chemin_image(chemin):
+    if chemin is None:
+        return ""
     pos = chemin.find("fichiers_png/")
     if pos != -1:
         return "http://localhost:8000/fichiers_png/" + chemin[pos + len("fichiers_png/"):] 

@@ -45,6 +45,8 @@ class Musique:
         }
 
     def __construire_chemin(self, chemin):
+        if chemin is None:
+            return ""
         pos = chemin.find("fichiers_mp3/")
         if pos != -1:
             return self.URL_FICHIER_MP3 + chemin[pos + len("fichiers_mp3/"):] 
