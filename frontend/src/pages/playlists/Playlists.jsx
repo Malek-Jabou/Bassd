@@ -1,6 +1,8 @@
 import { use, useEffect, useState } from "react";
 import MenuNavigation from "../../components/MenuNavigation";
 import Joueur_musique from "../../components/controles/Joueur_musique";
+import BoutonPartagerListe from "../../components/BoutonPartagerListe"
+
 import "./Playlists.css";
 import { useQuery } from "@tanstack/react-query";
 import { recupererListeComplete, recupererMetadonneesListe} from "../../api/liste_lecture";
@@ -411,6 +413,7 @@ export default function Playlist() {
                                                     </div>
                                                 </div>
                                             </button>
+                                            <BoutonPartagerListe />
                                         </div>
                                     </div>
                                 </div>
