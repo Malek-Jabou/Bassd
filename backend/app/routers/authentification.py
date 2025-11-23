@@ -42,7 +42,6 @@ async def verifier_information_authentification(request: Request,response: Respo
                 secure=False,
                 path="/"
             )
-            print("what the fuck man!")
             return {"ok": True, "detail": ""}
         else:
             return {"ok": False, "detail": message_erreur_authentification}
