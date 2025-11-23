@@ -1,25 +1,28 @@
+/* ===== VARIABLES ===== */
 :root {
     --bg-dark: #1B2430;
     --bg-dark-2: #101722;
     --text-light: #ffffff;
 }
 
-/* ===== BAR ===== */
-
+/* ===== NAVBAR FIXE ===== */
 .menu-nav {
-    padding: 0% 10% 0% 10%;
-    width: 100%;
-    position: sticky;
+    position: fixed; /* Toujours collée en haut */
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 999;
     display: flex;
     justify-content: center;
     align-items: center;
     height: 4.2rem;
+    padding: 0 10%;
     box-shadow: 0 6px 15px rgba(0, 0, 0, 0.35);
-    z-index: 999;
+    background: var(--bg-dark-2);
     border-bottom: 1px solid rgba(214, 213, 168, 0.1);
 }
 
-/* ===== BRAND TEXT ===== */
+/* ===== BRAND ===== */
 .brand {
     color: var(--text-light);
     font-weight: 700;
@@ -58,6 +61,8 @@
     padding: 0 2rem;
     margin: 0;
     gap: 2.2rem;
+    margin: 0;
+    padding: 0;
     height: 100%;
 }
 
@@ -86,11 +91,11 @@
 .menu-items a {
     text-decoration: none;
     color: var(--text-light);
-    font-size: .8rem;
-    letter-spacing: .1em;
-    padding: .3rem .6rem;
+    font-size: 0.8rem;
+    letter-spacing: 0.1em;
+    padding: 0.3rem 0.6rem;
     border-radius: 6px;
-    transition: all .3s ease;
+    transition: all 0.3s ease;
 }
 
 .menu-items a:hover {
@@ -108,9 +113,9 @@
     text-decoration: none;
     color: var(--text-light);
     border: 2px solid var(--text-light);
-    padding: .35rem .9rem;
+    padding: 0.35rem 0.9rem;
     border-radius: 8px;
-    transition: all .3s ease;
+    transition: all 0.3s ease;
 }
 
 .login-item a:hover {
@@ -118,7 +123,7 @@
     color: var(--bg-dark);
 }
 
-/* ===== SCROLL TO TOP BTN ===== */
+/* ===== SCROLL TO TOP ===== */
 .scroll-top-btn {
     position: fixed;
     right: 1.6rem;
@@ -135,7 +140,7 @@
     font-size: 1.1rem;
     cursor: pointer;
     box-shadow: 0 12px 25px rgba(0, 0, 0, 0.35);
-    transition: opacity .25s ease, transform .25s ease;
+    transition: opacity 0.25s ease, transform 0.25s ease;
     opacity: 0;
     pointer-events: none;
     z-index: 999;
@@ -147,16 +152,62 @@
     transform: translateY(0);
 }
 
-.scroll-top-btn:not(.is-visible) {
-    transform: translateY(12px);
-}
-
-.scroll-top-btn:hover {
-    background: rgba(255, 255, 255, 0.14);
-    border-color: rgba(255, 255, 255, 0.65);
-}
-
 .arrow-up {
     line-height: 1;
     transform: translateY(-1px);
+}
+
+/* ===== ALBUM PAGE ===== */
+.album-page {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-top: 5rem; /* espace pour navbar fixe */
+    width: 100%;
+    margin: 0;
+}
+
+.album-container {
+    width: 70vh;
+    min-height: 30vh;
+    margin: 0 auto;
+    padding: 2rem;
+    background: #1A1A1D;
+    border-radius: 8px;
+    border: 1px solid #000;
+}
+
+.album-cover {
+    width: 220px;
+    height: 220px;
+    object-fit: cover;
+    box-shadow: 0 0 14px rgba(159, 107, 255, 0.4);
+}
+
+.tracks-list .track-item {
+    background: #2A2A2E;
+    color: #C0C0C5;
+    display: flex;
+    justify-content: space-between;
+    transition: 0.2s;
+    padding: 0.5rem 1rem;
+    border-radius: 6px;
+    margin-bottom: 0.5rem;
+}
+
+.tracks-list .track-item:hover {
+    background: #3A3A3E;
+    box-shadow: 0 0 10px rgba(159, 107, 255, 0.3);
+}
+
+.violet {
+    color: #9F6BFF;
+}
+
+.gris {
+    color: #C0C0C5;
+}
+
+.background-form {
+    background: #1A1A1D;
 }

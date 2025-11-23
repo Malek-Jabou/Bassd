@@ -30,12 +30,11 @@ export default function Authentifier() {
     const motDePasse = document.getElementById('motdepasse');
     // Valider Champs
     if (sontChampsValides(courriel, motDePasse)) {
-      fetch("http://localhost:8000/authentifier/", {
+      fetch("http://localhost:8000/authentifier", {
         method: "POST",
-
         credentials: "include",
         headers: {
-          "Content-Type": "application/json",
+          "Content-Type": "application/json"
         },
         body: JSON.stringify({ 
           identifiant: courriel.value.trim(),
