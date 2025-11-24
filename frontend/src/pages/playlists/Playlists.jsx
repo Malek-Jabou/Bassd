@@ -499,6 +499,7 @@ export default function Playlist() {
                                             <span className="tracks-col-album">
                                                 <Link
                                                     to={`/album/${track.id_album}`}
+                                                    style={{ color: "inherit" }}
                                                     className="tracks-col-album-text"
                                                 >
                                                     {track.nom_album}

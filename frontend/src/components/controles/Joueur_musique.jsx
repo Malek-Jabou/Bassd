@@ -95,9 +95,11 @@ export default function Joueur_musique({listeEcoutee, indiceChansonJouee}) {
       <BoutonBoucler typeBouclage={typeBouclage} changerModeBouclage={changerModeBouclage}/>
 
       <button
+        type="button"
+        style={{ backgroundColor: "#111", color: "#fff" }}
         onClick={() => window.location.href = "http://localhost:8000/musiques/telecharger/1"}
-        style={{ margin: "10px" }}>
-        Télécharger
+      >
+        <i className="bi bi-download"></i>
       </button>
 
       <audio
