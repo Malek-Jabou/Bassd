@@ -5,7 +5,7 @@ import Boutton_play_pause from "./Boutton_play_pause";
 import BoutonBoucler from "./BoutonBoucler";
 import "./Joueur_musique.css";
 
-export default function Joueur_musique({listeEcoutee, indiceChansonJouee}) {
+export default function Joueur_musique({listeEcoutee, indiceChansonJouee, onNextTrack}) {
 
   const ModesBouclage = ["desactive", "liste", "musique"];
 
@@ -17,7 +17,6 @@ export default function Joueur_musique({listeEcoutee, indiceChansonJouee}) {
   const [progress, setProgress] = useState(0);
 
   const audioRef = useRef(null);
-
 
   useEffect(() => {
     if (listeEcoutee && listeEcoutee.length > 0 && indiceChansonJouee != null) {
@@ -41,31 +40,31 @@ export default function Joueur_musique({listeEcoutee, indiceChansonJouee}) {
 
 
   const gererFinChanson = () => {
+    let prochain = null;
+
     if (typeBouclage === "liste") {
-      const prochain = (indexCourant + 1) % listeEcoutee.length;
-      setIndexCourant(prochain);
-      audioRef.current.currentTime = 0;
-      audioRef.current.src = listeEcoutee[prochain].chemin_fichier;
-      audioRef.current.play();
-
+      prochain = (indexCourant + 1) % listeEcoutee.length;
     } else if (typeBouclage === "desactive" && indexCourant < listeEcoutee.length - 1) {
-      const prochain = indexCourant + 1;
-      setIndexCourant(prochain);
-      audioRef.current.currentTime = 0;
-      audioRef.current.src = listeEcoutee[prochain].chemin_fichier;
-      audioRef.current.play();
-
+      prochain = indexCourant + 1;
     } else if (typeBouclage === "desactive") {
       setIsPlaying(false);
-      audioRef.current.currentTime = 0;
       setIndexCourant(0);
+      audioRef.current.currentTime = 0;
       audioRef.current.src = listeEcoutee[0].chemin_fichier;
-      
-    } else {
+      return;
+    } else if (typeBouclage === "musique") {
       audioRef.current.currentTime = 0;
       audioRef.current.play();
+      return;
     }
-  }
+
+    setIndexCourant(prochain);
+    audioRef.current.currentTime = 0;
+    audioRef.current.src = listeEcoutee[prochain].chemin_fichier;
+    audioRef.current.play();
+
+    if (onNextTrack) onNextTrack(listeEcoutee[prochain].id_musique, prochain);
+  };
 
   const changerModeBouclage = () => {
     let indexMode = ModesBouclage.indexOf(typeBouclage);
@@ -95,9 +94,11 @@ export default function Joueur_musique({listeEcoutee, indiceChansonJouee}) {
       <BoutonBoucler typeBouclage={typeBouclage} changerModeBouclage={changerModeBouclage}/>
 
       <button
+        type="button"
+        style={{ backgroundColor: "#111", color: "#fff" }}
         onClick={() => window.location.href = "http://localhost:8000/musiques/telecharger/1"}
-        style={{ margin: "10px" }}>
-        Télécharger
+      >
+        <i className="bi bi-download"></i>
       </button>
 
       <audio

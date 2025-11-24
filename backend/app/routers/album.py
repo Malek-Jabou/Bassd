@@ -39,14 +39,15 @@ def obtenir_album(id_album: int, request: Request):
 
         musiques = [
             m.Musique(
-                id=musique[0],
-                id_artiste=musique[1],
+                id_musique=musique[0],
+                nom_artiste=musique[2],
                 titre=musique[3],
                 duree=musique[4],
                 date_publication=musique[5],
                 paroles=musique[6],
-                chemin=musique[7],
-                nom_artiste=musique[2]
+                chemin_fichier=musique[7],
+                id_album=id_album,
+                nom_album=album[0]
             )
             for musique in resultats
         ]

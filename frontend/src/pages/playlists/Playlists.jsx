@@ -1,4 +1,4 @@
-import { use, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import MenuNavigation from "../../components/MenuNavigation";
 import Joueur_musique from "../../components/controles/Joueur_musique";
 import BoutonPartagerListe from "../../components/BoutonPartagerListe"
@@ -7,6 +7,10 @@ import "./Playlists.css";
 import { useQuery } from "@tanstack/react-query";
 import { recupererListeComplete, recupererMetadonneesListe } from "../../api/liste_lecture";
 
+import { MOCK_METADONNEES, MOCK_PLAYLIST_COMPLETE } from "../../mocks/playliste_mock";
+import BoutonQueue from "../../components/BoutonQueue";
+import { Link } from "react-router-dom";
+
 // --- MOCK OBJECT ---
 const MOCK_UTILISATEUR = {
     id_utilisateur: 1,
@@ -14,37 +18,56 @@ const MOCK_UTILISATEUR = {
 };
 
 export default function Playlist() {
+    const mockMode = false; // true pour utiliser les mocks, false pour l'API réelle sauf si API indisponible aka pour venv, la ca renvoie toujours les mocks
 
-    const { data } = useQuery({
-        queryKey: ["metadonnees_liste"],
-        queryFn: recupererMetadonneesListe,
-        staleTime: Infinity,
-        cacheTime: Infinity,
-    });
-
-    const playlists = data ?? [];
     const [selectedPlaylistId, setSelectedPlaylistId] = useState(null);
+    const [selectedTrackId, setSelectedTrackId] = useState(null);
+
+    const useMockableQuery = (queryKey, apiFn, mockValue, enabled = true) => {
+        const { data, error, isLoading } = useQuery({
+            queryKey,
+            queryFn: apiFn,
+            enabled: enabled && !mockMode,        // désactive la requête si mockMode est ON pour evite des problemes
+            retry: mockMode ? false : 1,
+        });
+
+        // mockMode ON  → Retourne toujours la valeur mock
+        // mockMode OFF → retourne la donnée API si disponible, sinon la valeur mock
+        return {
+            data: mockMode ? mockValue : data ?? mockValue,
+            isLoading,
+            error,
+        };
+    };
+
+    const { data: playlists } = useMockableQuery(
+        ["metadonnees_liste"],
+        recupererMetadonneesListe,
+        MOCK_METADONNEES
+    );
 
     useEffect(() => {
-        if (data && data.length > 0) {
-            setSelectedPlaylistId(data[0].id_liste);
+        if (playlists.length > 0) {
+        setSelectedPlaylistId(playlists[0].id_liste);
         }
-    }, [data]);
+    }, [playlists]);
 
-    const { data: selectedPlaylist, isLoading: isLoadingPlaylist } = useQuery({
-        queryKey: ["liste_complete", selectedPlaylistId],
-        queryFn: () => recupererListeComplete(selectedPlaylistId),
-        enabled: !!selectedPlaylistId,
-    });
-
-    const [selectedTrackId, setSelectedTrackId] = useState(
-        selectedPlaylist?.musiques[0]?.id_musique ?? null
+    const { data: selectedPlaylist } = useMockableQuery(
+        ["liste_complete", selectedPlaylistId],
+        () => recupererListeComplete(selectedPlaylistId),
+        MOCK_PLAYLIST_COMPLETE,
+        !!selectedPlaylistId
     );
+
+    useEffect(() => {
+        if (selectedPlaylist?.musiques?.length > 0) {
+            setSelectedTrackId(selectedPlaylist.musiques[0].id_musique);
+        }
+    }, [selectedPlaylist]);
 
     const [isShuffled, setIsShuffled] = useState(false);
     const [sortBy, setSortBy] = useState("custom"); // personnalisé, titre, artiste, album
     const [isPlaying, setIsPlaying] = useState(false);
-    const [volume, setVolume] = useState(70);
 
     const [idListe, setIdListe] = useState([]);
     const [modalOuvert, setModalOuvert] = useState(false);
@@ -52,6 +75,8 @@ export default function Playlist() {
     const [sortOrder, setSortOrder] = useState("asc"); // asc | desc
 
     const [musicListIndex, setMusicListIndex] = useState(0);
+
+    const [queue, setQueue] = useState([]);
 
     const currentTrack =
         selectedPlaylist?.musiques?.find((m) => m.id_musique === selectedTrackId) ??
@@ -98,22 +123,6 @@ export default function Playlist() {
         setIsPlaying((prev) => !prev);
     }
 
-    function handlePlayTrack(trackId) {
-        setSelectedTrackId(trackId);
-        setIsPlaying(true);
-    }
-
-    function handleTogglePlay() {
-        // Bouton central du lecteur (en bas)
-        setIsPlaying((prev) => !prev);
-    }
-
-    function handleVolumeChange(e) {
-        const newVolume = Number(e.target.value);
-        setVolume(newVolume);
-        // plus tard : appliquer newVolume à ton <audio> ou contexte global
-    }
-
     // Trier les pistes selon le critère sélectionné
     function getSortedTracks(tracks) {
         if (!tracks) return [];
@@ -131,10 +140,10 @@ export default function Playlist() {
                 sorted.sort((a, b) => factor * a.titre.localeCompare(b.titre));
                 break;
             case "artist":
-                sorted.sort((a, b) => factor * a.artiste.localeCompare(b.artiste));
+                sorted.sort((a, b) => factor * a.nom_artiste.localeCompare(b.nom_artiste));
                 break;
             case "album":
-                sorted.sort((a, b) => factor * a.album.localeCompare(b.album));
+                sorted.sort((a, b) => factor * a.nom_album.localeCompare(b.nom_album));
                 break;
             case "custom":
             default:
@@ -192,6 +201,31 @@ export default function Playlist() {
             prev.includes(id) ? prev.filter(pid => pid !== id) : [...prev, id]
         );
     };
+
+    useEffect(() => {
+        if (!selectedPlaylist?.musiques) return;
+
+        const copy = [...selectedPlaylist.musiques];
+
+        setQueue(copy);
+        setSelectedTrackId(copy[0]?.id_musique ?? null);
+
+    }, [selectedPlaylist]);
+
+
+    function handlePlayTrack(trackId) {
+        setQueue(prev => {
+        const current = prev.find(t => t.id_musique === trackId);
+        if (!current) return prev; 
+        
+        
+            const rest = prev.filter(t => t.id_musique !== trackId);
+            return [current, ...rest];
+        });
+
+        setSelectedTrackId(trackId);
+        setIsPlaying(true);
+    }
 
 
 
@@ -416,6 +450,13 @@ export default function Playlist() {
                                                 </div>
                                             </button>
                                             <BoutonPartagerListe />
+                                            <BoutonQueue
+                                                queue={queue}
+                                                setQueue={setQueue}
+                                                selectedTrackId={selectedTrackId}
+                                                setSelectedTrackId={setSelectedTrackId}
+                                                setIndiceChansonJouee={setMusicListIndex}
+                                            />
                                         </div>
                                     </div>
                                 </div>
@@ -453,12 +494,16 @@ export default function Playlist() {
                                                 {track.titre}
                                             </span>
                                             <span className="tracks-col-artist">
-                                                {track.artiste}
+                                                {track.nom_artiste}
                                             </span>
                                             <span className="tracks-col-album">
-                                                <span className="tracks-col-album-text">
-                                                    Album {index + 20}
-                                                </span>
+                                                <Link
+                                                    to={`/album/${track.id_album}`}
+                                                    style={{ color: "inherit" }}
+                                                    className="tracks-col-album-text"
+                                                >
+                                                    {track.nom_album}
+                                                </Link>
                                             </span>
                                             <span className="tracks-col-duration">
                                                 {Math.floor(track.duree / 60)}:{track.duree % 60}
@@ -538,7 +583,19 @@ export default function Playlist() {
 
 
             {selectedPlaylist && musicListIndex != null &&
-                <Joueur_musique listeEcoutee={selectedPlaylist.musiques} indiceChansonJouee={musicListIndex} />
+                <Joueur_musique listeEcoutee={queue}
+                    indiceChansonJouee={musicListIndex}
+                    onNextTrack={(nextTrackId, nextIndex) => {
+                        setSelectedTrackId(nextTrackId);
+                        setMusicListIndex(nextIndex);
+
+                        setQueue(prev => {
+                            const current = prev.find(t => t.id_musique === nextTrackId);
+                            const rest = prev.filter(t => t.id_musique !== nextTrackId);
+                            return [current, ...rest];
+                        });
+                    }}
+                 />
             }
 
         </div>
