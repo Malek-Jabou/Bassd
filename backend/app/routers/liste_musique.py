@@ -40,7 +40,7 @@ def obtenir_metadonnees(request: Request):
 def obtenir_liste_complete(id_liste: int, request: Request):
     user_id = request.cookies.get("user_id")
     if not user_id:
-    return None
+        return None
 
     try:
         connexion = request.app.state.bd
