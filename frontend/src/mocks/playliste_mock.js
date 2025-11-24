@@ -7,7 +7,7 @@ musiques: [
   {
     id_musique: 12,
     id_artiste: 4,
-    artiste: "Artiste 4",
+    nom_artiste: "Artiste 4",
     titre: "Le Soleil",
     duree: 215,
     date_publication: "2020-05-17",
@@ -19,7 +19,7 @@ musiques: [
   {
     id_musique: 33,
     id_artiste: 7,
-    artiste: "Artiste 7",
+    nom_artiste: "Artiste 7",
     titre: "Minuit",
     duree: 189,
     date_publication: "2019-11-02",
@@ -31,7 +31,7 @@ musiques: [
   {
     id_musique: 45,
     id_artiste: 2,
-    artiste: "Artiste 2",
+    nom_artiste: "Artiste 2",
     titre: "Étoiles Filantes",
     duree: 240,
     date_publication: "2021-02-12",
@@ -43,7 +43,7 @@ musiques: [
   {
     id_musique: 56,
     id_artiste: 9,
-    artiste: "Artiste 9",
+    nom_artiste: "Artiste 9",
     titre: "Rêverie",
     duree: 200,
     date_publication: "2018-07-23",
@@ -55,7 +55,7 @@ musiques: [
   {
     id_musique: 67,
     id_artiste: 5,
-    artiste: "Artiste 5",
+    nom_artiste: "Artiste 5",
     titre: "Ondes",
     duree: 225,
     date_publication: "2022-03-10",
@@ -67,7 +67,7 @@ musiques: [
   {
     id_musique: 78,
     id_artiste: 3,
-    artiste: "Artiste 3",
+    nom_artiste: "Artiste 3",
     titre: "Lune Rousse",
     duree: 198,
     date_publication: "2017-09-18",
@@ -79,7 +79,7 @@ musiques: [
   {
     id_musique: 89,
     id_artiste: 6,
-    artiste: "Artiste 6",
+    nom_artiste: "Artiste 6",
     titre: "Horizons",
     duree: 260,
     date_publication: "2021-12-01",
@@ -91,7 +91,7 @@ musiques: [
   {
     id_musique: 91,
     id_artiste: 8,
-    artiste: "Artiste 8",
+    nom_artiste: "Artiste 8",
     titre: "Brise Matinale",
     duree: 180,
     date_publication: "2020-08-14",
@@ -103,7 +103,7 @@ musiques: [
   {
     id_musique: 102,
     id_artiste: 1,
-    artiste: "Artiste 1",
+    nom_artiste: "Artiste 1",
     titre: "Silence",
     duree: 210,
     date_publication: "2019-05-30",

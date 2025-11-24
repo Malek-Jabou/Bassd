@@ -140,7 +140,7 @@ export default function Playlist() {
                 sorted.sort((a, b) => factor * a.titre.localeCompare(b.titre));
                 break;
             case "artist":
-                sorted.sort((a, b) => factor * a.artiste.localeCompare(b.artiste));
+                sorted.sort((a, b) => factor * a.nom_artiste.localeCompare(b.nom_artiste));
                 break;
             case "album":
                 sorted.sort((a, b) => factor * a.nom_album.localeCompare(b.nom_album));
@@ -494,7 +494,7 @@ export default function Playlist() {
                                                 {track.titre}
                                             </span>
                                             <span className="tracks-col-artist">
-                                                {track.artiste}
+                                                {track.nom_artiste}
                                             </span>
                                             <span className="tracks-col-album">
                                                 <Link
@@ -588,7 +588,7 @@ export default function Playlist() {
                     onNextTrack={(nextTrackId, nextIndex) => {
                         setSelectedTrackId(nextTrackId);
                         setMusicListIndex(nextIndex);
-                        
+
                         setQueue(prev => {
                             const current = prev.find(t => t.id_musique === nextTrackId);
                             const rest = prev.filter(t => t.id_musique !== nextTrackId);
