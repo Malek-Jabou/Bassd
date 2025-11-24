@@ -33,7 +33,7 @@ class Musique:
         return self.__chemin
 
     def obtenir_artiste(self):
-        return self.nom_artiste
+        return self.__nom_artiste
 
     def obtenir_id_album(self):
         return self.__id_album
