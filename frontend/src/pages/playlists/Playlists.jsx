@@ -5,7 +5,7 @@ import BoutonPartagerListe from "../../components/BoutonPartagerListe"
 
 import "./Playlists.css";
 import { useQuery } from "@tanstack/react-query";
-import { recupererListeComplete, recupererMetadonneesListe} from "../../api/liste_lecture";
+import { recupererListeComplete, recupererMetadonneesListe } from "../../api/liste_lecture";
 
 // --- MOCK OBJECT ---
 const MOCK_UTILISATEUR = {
@@ -20,7 +20,7 @@ export default function Playlist() {
         queryFn: recupererMetadonneesListe,
         staleTime: Infinity,
         cacheTime: Infinity,
-      });
+    });
 
     const playlists = data ?? [];
     const [selectedPlaylistId, setSelectedPlaylistId] = useState(null);
@@ -158,12 +158,14 @@ export default function Playlist() {
 
             // update l'affichage si succes
             if (res.ok) {
-                displayedTracks = displayedTracks.filter(t => t.id_musique !== trackId);
+                window.location.reload();
             }
         } catch (e) {
             console.error("Oopsy:", e);
         }
     };
+
+
     const ajourMusiqueListe = async () => {
         if (!musiqueAjout) return;
 
@@ -459,7 +461,7 @@ export default function Playlist() {
                                                 </span>
                                             </span>
                                             <span className="tracks-col-duration">
-                                                {Math.floor(track.duree / 60) }:{track.duree % 60}
+                                                {Math.floor(track.duree / 60)}:{track.duree % 60}
                                             </span>
                                             <span className="tracks-col-more">
                                                 <button
@@ -535,10 +537,10 @@ export default function Playlist() {
             {/* --------- LECTEUR VISUEL (toujours visible) --------- */}
 
 
-            { selectedPlaylist && musicListIndex != null && 
-                <Joueur_musique listeEcoutee={selectedPlaylist.musiques} indiceChansonJouee={musicListIndex}/>
+            {selectedPlaylist && musicListIndex != null &&
+                <Joueur_musique listeEcoutee={selectedPlaylist.musiques} indiceChansonJouee={musicListIndex} />
             }
-            
+
         </div>
     );
 }
