@@ -9,6 +9,7 @@ import { recupererListeComplete, recupererMetadonneesListe } from "../../api/lis
 
 import { MOCK_METADONNEES, MOCK_PLAYLIST_COMPLETE } from "../../mocks/playliste_mock";
 import BoutonQueue from "../../components/BoutonQueue";
+import { Link } from "react-router-dom";
 
 // --- MOCK OBJECT ---
 const MOCK_UTILISATEUR = {
@@ -67,7 +68,6 @@ export default function Playlist() {
     const [isShuffled, setIsShuffled] = useState(false);
     const [sortBy, setSortBy] = useState("custom"); // personnalisé, titre, artiste, album
     const [isPlaying, setIsPlaying] = useState(false);
-    const [volume, setVolume] = useState(70);
 
     const [idListe, setIdListe] = useState([]);
     const [modalOuvert, setModalOuvert] = useState(false);
@@ -123,17 +123,6 @@ export default function Playlist() {
         setIsPlaying((prev) => !prev);
     }
 
-    function handleTogglePlay() {
-        // Bouton central du lecteur (en bas)
-        setIsPlaying((prev) => !prev);
-    }
-
-    function handleVolumeChange(e) {
-        const newVolume = Number(e.target.value);
-        setVolume(newVolume);
-        // plus tard : appliquer newVolume à ton <audio> ou contexte global
-    }
-
     // Trier les pistes selon le critère sélectionné
     function getSortedTracks(tracks) {
         if (!tracks) return [];
@@ -154,7 +143,7 @@ export default function Playlist() {
                 sorted.sort((a, b) => factor * a.artiste.localeCompare(b.artiste));
                 break;
             case "album":
-                sorted.sort((a, b) => factor * a.album.localeCompare(b.album));
+                sorted.sort((a, b) => factor * a.nom_album.localeCompare(b.nom_album));
                 break;
             case "custom":
             default:
@@ -508,9 +497,12 @@ export default function Playlist() {
                                                 {track.artiste}
                                             </span>
                                             <span className="tracks-col-album">
-                                                <span className="tracks-col-album-text">
-                                                    Album {index + 20}
-                                                </span>
+                                                <Link
+                                                    to={`/album/${track.id_album}`}
+                                                    className="tracks-col-album-text"
+                                                >
+                                                    {track.nom_album}
+                                                </Link>
                                             </span>
                                             <span className="tracks-col-duration">
                                                 {Math.floor(track.duree / 60)}:{track.duree % 60}
