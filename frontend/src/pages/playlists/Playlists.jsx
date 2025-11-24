@@ -583,7 +583,19 @@ export default function Playlist() {
 
 
             {selectedPlaylist && musicListIndex != null &&
-                <Joueur_musique listeEcoutee={queue} indiceChansonJouee={musicListIndex} />
+                <Joueur_musique listeEcoutee={queue}
+                    indiceChansonJouee={musicListIndex}
+                    onNextTrack={(nextTrackId, nextIndex) => {
+                        setSelectedTrackId(nextTrackId);
+                        setMusicListIndex(nextIndex);
+                        
+                        setQueue(prev => {
+                            const current = prev.find(t => t.id_musique === nextTrackId);
+                            const rest = prev.filter(t => t.id_musique !== nextTrackId);
+                            return [current, ...rest];
+                        });
+                    }}
+                 />
             }
 
         </div>
