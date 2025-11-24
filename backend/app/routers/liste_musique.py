@@ -56,7 +56,10 @@ def obtenir_liste_complete(id_liste: int, request: Request):
         if not resultat:
             return None
 
-        nom_liste, description_liste, chemin_image = resultat
+        nom_liste = resultat[0]
+        description_liste = resultat[1]
+        chemin_image = resultat[2]
+
 
         curseur.execute(
             """SELECT m.id_musique, m.id_artiste, u.nom_utilisateur AS nom_artiste, m.titre, m.duree, 
@@ -75,8 +78,7 @@ def obtenir_liste_complete(id_liste: int, request: Request):
         musiques = [
             m.Musique(
                 id_musique=musique[0],
-                id_artiste=musique[1],
-                artiste=musique[2],
+                nom_artiste=musique[2],
                 titre=musique[3],
                 duree=musique[4],
                 date_publication=musique[5],
