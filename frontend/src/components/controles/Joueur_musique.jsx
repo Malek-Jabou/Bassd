@@ -87,19 +87,44 @@ export default function Joueur_musique({listeEcoutee, indiceChansonJouee, onNext
   };
 
   return (
-    <div className="player-container">
-      <Controles_vitesse speed={speed} setSpeed={setSpeed} />
-      <Barre_progression progress={progress} onSeek={handleSeek} />
-      <Boutton_play_pause isPlaying={isPlaying} setIsPlaying={setIsPlaying} />
-      <BoutonBoucler typeBouclage={typeBouclage} changerModeBouclage={changerModeBouclage}/>
+    <div className="conteneur-lecteur">
 
-      <button
-        type="button"
-        style={{ backgroundColor: "#111", color: "#fff" }}
-        onClick={() => window.location.href = "http://localhost:8000/musiques/telecharger/1"}
-      >
-        <i className="bi bi-download"></i>
-      </button>
+      <div className="conteneur-gauche-lecteur">
+        <p>Détails chanson</p>
+      </div>
+
+      <div className="conteneur-centre-lecteur">
+
+        <div className="haut-barre-progression">
+          <Boutton_play_pause isPlaying={isPlaying} setIsPlaying={setIsPlaying} />
+          <BoutonBoucler typeBouclage={typeBouclage} changerModeBouclage={changerModeBouclage}/>
+        </div>
+
+        <div className="conteneur-barre-progression">
+          <Barre_progression progress={progress} onSeek={handleSeek} />
+        </div>
+        
+
+      </div>
+
+      <div className="conteneur-droite-lecteur">
+
+        <Controles_vitesse speed={speed} setSpeed={setSpeed} />
+
+        <button
+          type="button"
+          style={{ backgroundColor: "#111", color: "#fff" }}
+          onClick={() => window.location.href = "http://localhost:8000/musiques/telecharger/1"}
+        >
+          <i className="bi bi-download"></i>
+        </button>
+
+      </div>
+
+      
+      
+
+      
 
       <audio
         ref={audioRef}
