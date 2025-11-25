@@ -3,6 +3,7 @@ import Controles_vitesse from "./Controles_vitesse";
 import Barre_progression from "./Barre_progression";
 import Boutton_play_pause from "./Boutton_play_pause";
 import BoutonBoucler from "./BoutonBoucler";
+import BoutonTelecharger from "./BoutonTelecharger";
 import "./Joueur_musique.css";
 
 export default function Joueur_musique({listeEcoutee, indiceChansonJouee, onNextTrack}) {
@@ -118,14 +119,7 @@ export default function Joueur_musique({listeEcoutee, indiceChansonJouee, onNext
       <div className="conteneur-droite-lecteur">
 
         <Controles_vitesse speed={speed} setSpeed={setSpeed} />
-
-        <button
-          type="button"
-          style={{ backgroundColor: "#111", color: "#fff" }}
-          onClick={() => window.location.href = "http://localhost:8000/musiques/telecharger/1"}
-        >
-          <i className="bi bi-download"></i>
-        </button>
+        <BoutonTelecharger id_musique={1}></BoutonTelecharger>
 
       </div>
 
