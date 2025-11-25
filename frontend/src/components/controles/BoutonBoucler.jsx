@@ -2,7 +2,7 @@ import "./BoutonBoucler.css";
 import BoucleListe from "../../assets/boucle_liste.svg?react";
 import BoucleMusique from "../../assets/boucle_musique.svg?react";
 
-export default function ({typeBouclage, changerModeBouclage}) {
+export default function BoutonBoucler({typeBouclage, changerModeBouclage}) {
 
     let ComposantBouclage = typeBouclage === "desactive" || typeBouclage === "liste" ?
         BoucleListe : BoucleMusique;
