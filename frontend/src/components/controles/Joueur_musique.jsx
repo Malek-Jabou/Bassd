@@ -18,6 +18,8 @@ export default function Joueur_musique({listeEcoutee, indiceChansonJouee, onNext
 
   const audioRef = useRef(null);
 
+  const [toastMessage, setToastMessage] = useState(null);
+
   useEffect(() => {
     if (listeEcoutee && listeEcoutee.length > 0 && indiceChansonJouee != null) {
     const safeIndex = Math.min(indiceChansonJouee, listeEcoutee.length - 1);
@@ -86,6 +88,34 @@ export default function Joueur_musique({listeEcoutee, indiceChansonJouee, onNext
     }
   };
 
+  const handleDownload = async () => {
+    if (!listeEcoutee || !listeEcoutee[indexCourant]) return;
+    const track = listeEcoutee[indexCourant];
+
+    try {
+      const res = await fetch(`http://localhost:8000/musiques/telecharger/${track.id_musique}`);
+      const data = await res.json();
+
+      if (data.detail === "Erreur interne du serveur") {
+        setToastMessage("⚠️ Une erreur est survenue lors du téléchargement !");
+        setTimeout(() => setToastMessage(null), 3000);
+        return;
+      }
+
+      const a = document.createElement("a");
+      a.href = `http://localhost:8000/musiques/telecharger/${track.id_musique}`;
+      a.download = track.titre + ".mp3";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+
+    } catch (e) {
+      setToastMessage("⚠️ Impossible de télécharger le fichier. Veuillez réessayer.");
+      setTimeout(() => setToastMessage(null), 5000);
+      console.error(e);
+    }
+  };
+
   return (
     <div className="player-container">
       <Controles_vitesse speed={speed} setSpeed={setSpeed} />
@@ -93,13 +123,35 @@ export default function Joueur_musique({listeEcoutee, indiceChansonJouee, onNext
       <Boutton_play_pause isPlaying={isPlaying} setIsPlaying={setIsPlaying} />
       <BoutonBoucler typeBouclage={typeBouclage} changerModeBouclage={changerModeBouclage}/>
 
-      <button
-        type="button"
-        style={{ backgroundColor: "#111", color: "#fff" }}
-        onClick={() => window.location.href = "http://localhost:8000/musiques/telecharger/1"}
-      >
-        <i className="bi bi-download"></i>
-      </button>
+      <div>
+        <button
+          type="button"
+          style={{ backgroundColor: "#111", color: "#fff" }}
+          onClick={handleDownload}
+        >
+          <i className="bi bi-download"></i>
+        </button>
+
+        {toastMessage && (
+          <div
+            style={{
+              position: "fixed",
+              top: "100px",
+              left: "50%",
+              transform: "translateX(-50%)",
+              backgroundColor: "#333",
+              color: "#fff",
+              padding: "12px 24px",
+              borderRadius: "8px",
+              boxShadow: "0 2px 10px rgba(0,0,0,0.3)",
+              zIndex: 1000,
+              transition: "all 0.3s ease",
+            }}
+          >
+            {toastMessage}
+          </div>
+        )}
+      </div>
 
       <audio
         ref={audioRef}

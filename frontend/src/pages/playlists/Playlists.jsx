@@ -7,7 +7,7 @@ import "./Playlists.css";
 import { useQuery } from "@tanstack/react-query";
 import { recupererListeComplete, recupererMetadonneesListe } from "../../api/liste_lecture";
 
-import { MOCK_METADONNEES, MOCK_PLAYLIST_COMPLETE } from "../../mocks/playliste_mock";
+import { MOCK_METADONNEES, MOCK_PLAYLIST_COMPLETE, MOCK_PLAYLIST_CHILL } from "../../mocks/playliste_mock";
 import BoutonQueue from "../../components/BoutonQueue";
 import { Link } from "react-router-dom";
 
@@ -22,6 +22,12 @@ export default function Playlist() {
 
     const [selectedPlaylistId, setSelectedPlaylistId] = useState(null);
     const [selectedTrackId, setSelectedTrackId] = useState(null);
+
+    function getMockPlaylist(id) {
+        if (id === 1) return MOCK_PLAYLIST_COMPLETE;
+        if (id === 2) return MOCK_PLAYLIST_CHILL;
+        return MOCK_PLAYLIST_COMPLETE;
+    }
 
     const useMockableQuery = (queryKey, apiFn, mockValue, enabled = true) => {
         const { data, error, isLoading } = useQuery({
@@ -55,7 +61,7 @@ export default function Playlist() {
     const { data: selectedPlaylist } = useMockableQuery(
         ["liste_complete", selectedPlaylistId],
         () => recupererListeComplete(selectedPlaylistId),
-        MOCK_PLAYLIST_COMPLETE,
+        getMockPlaylist(selectedPlaylistId),
         !!selectedPlaylistId
     );
 
@@ -77,6 +83,7 @@ export default function Playlist() {
     const [musicListIndex, setMusicListIndex] = useState(0);
 
     const [queue, setQueue] = useState([]);
+    const [lastPlayedPlaylistId, setLastPlayedPlaylistId] = useState(null);
 
     const currentTrack =
         selectedPlaylist?.musiques?.find((m) => m.id_musique === selectedTrackId) ??
@@ -96,7 +103,30 @@ export default function Playlist() {
     }
 
     function handleShuffle() {
-        setIsShuffled((prev) => !prev);
+        setIsShuffled(prev => {
+            const newShuffle = !prev;
+        
+            // If shuffle is being enabled, shuffle the queue
+            if (newShuffle && queue.length > 0) {
+                const shuffledQueue = [...queue];
+                for (let i = shuffledQueue.length - 1; i > 0; i--) {
+                    const j = Math.floor(Math.random() * (i + 1));
+                    [shuffledQueue[i], shuffledQueue[j]] = [shuffledQueue[j], shuffledQueue[i]];
+                }
+                setQueue(shuffledQueue);
+                setMusicListIndex(0);
+                setSelectedTrackId(shuffledQueue[0].id_musique);
+            }
+        
+            // If shuffle is being disabled, restore original order from selectedPlaylist
+            if (!newShuffle && selectedPlaylist?.musiques) {
+                setQueue([...selectedPlaylist.musiques]);
+                setMusicListIndex(0);
+                setSelectedTrackId(selectedPlaylist.musiques[0].id_musique);
+            }
+        
+            return newShuffle;
+        });
     }
 
     function handleSort(type) {
@@ -110,17 +140,20 @@ export default function Playlist() {
     }
 
     function handlePlayPlaylist() {
-        if (!selectedPlaylist || selectedPlaylist.musiques.length === 0) return;
-
-        // Si aucune piste n'est encore sélectionnée, démarrer sur la première
-        if (!currentTrack) {
-            setSelectedTrackId(selectedPlaylist.musiques[0].id_musique);
+        if (!selectedPlaylist) return;
+        
+        // nouvelle playlist sélectionnée → démarrer la lecture depuis le début
+        if (selectedPlaylist.id_liste !== lastPlayedPlaylistId) {
+            const tracks = selectedPlaylist.musiques;
+            setQueue(tracks);
+            setSelectedTrackId(tracks[0]?.id_musique ?? null);
+            setLastPlayedPlaylistId(selectedPlaylist.id_liste);
             setIsPlaying(true);
             return;
         }
-
-        // Sinon : basculer lecture / pause
-        setIsPlaying((prev) => !prev);
+    
+        // meme playlist que celle en cours de lecture → basculer play/pause
+        setIsPlaying(prev => !prev);
     }
 
     // Trier les pistes selon le critère sélectionné
@@ -202,32 +235,39 @@ export default function Playlist() {
         );
     };
 
-    useEffect(() => {
+    function handlePlayTrack(trackId) {
         if (!selectedPlaylist?.musiques) return;
 
-        const copy = [...selectedPlaylist.musiques];
+        const tracks = selectedPlaylist.musiques;
+        const index = tracks.findIndex(t => t.id_musique === trackId);
 
-        setQueue(copy);
-        setSelectedTrackId(copy[0]?.id_musique ?? null);
+        if (index === -1) return;
 
-    }, [selectedPlaylist]);
+        const rotatedQueue = [
+            ...tracks.slice(index),
+            ...tracks.slice(0, index) 
+        ];
 
-
-    function handlePlayTrack(trackId) {
-        setQueue(prev => {
-        const current = prev.find(t => t.id_musique === trackId);
-        if (!current) return prev; 
-        
-        
-            const rest = prev.filter(t => t.id_musique !== trackId);
-            return [current, ...rest];
-        });
-
+        setQueue(rotatedQueue);
         setSelectedTrackId(trackId);
+        setMusicListIndex(0); 
         setIsPlaying(true);
+        setLastPlayedPlaylistId(selectedPlaylist.id_liste);
     }
 
+    function addToQueueNext(track) {
+        setQueue(prevQueue => {
+            if (prevQueue.length === 0) {
+                setSelectedTrackId(track.id_musique);
+                setIsPlaying(true);
+                return [track];
+            }
 
+            const currentTrack = prevQueue[0];
+            const filtered = prevQueue.filter(t => t.id_musique !== track.id_musique);
+            return [currentTrack, track, ...filtered.slice(1)];
+        });
+    }
 
     return (
         <div className="playlist-page">
@@ -536,6 +576,15 @@ export default function Playlist() {
                                                             <span>
                                                                 Retirer de cette playlist
                                                             </span>
+                                                        </div>
+                                                        <div className="track-options-item"
+                                                            onClick={(e) => {
+                                                                e.stopPropagation();
+                                                                addToQueueNext(track);
+                                                            }}
+                                                        >
+                                                            <i className="bi bi-fast-forward track-options-icon"></i>
+                                                            <span>Ajouter a la file d'attente</span>
                                                         </div>
                                                     </div>
                                                 </button>
