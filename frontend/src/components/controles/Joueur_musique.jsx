@@ -90,7 +90,7 @@ export default function Joueur_musique({listeEcoutee, indiceChansonJouee, onNext
     <div className="conteneur-lecteur">
 
       <div className="conteneur-gauche-lecteur">
-        <p>Détails chanson</p>
+        <span>Détails chanson</span>
       </div>
 
       <div className="conteneur-centre-lecteur">
@@ -101,7 +101,15 @@ export default function Joueur_musique({listeEcoutee, indiceChansonJouee, onNext
         </div>
 
         <div className="conteneur-barre-progression">
+          <span>
+            {audioRef.current && (!isNaN(audioRef.current.currentTime) ? Math.floor(audioRef.current.currentTime / 60).toString() + 
+                ":" + Math.floor(audioRef.current.currentTime % 60).toString().padStart(2, "0") : "0:00")}
+          </span>
           <Barre_progression progress={progress} onSeek={handleSeek} />
+          <span>
+            {audioRef.current && (!isNaN(audioRef.current.duration) ? Math.floor(audioRef.current.duration / 60).toString() + 
+              ":" + Math.floor(audioRef.current.duration % 60).toString().padStart(2, "0") : "0:00")}
+          </span>
         </div>
         
 
