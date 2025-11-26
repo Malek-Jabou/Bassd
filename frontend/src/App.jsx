@@ -12,6 +12,7 @@ import Confirmation from './pages/confirmation/Confirmation';
 import Lecteur from './pages/lecteur/Lecteur';
 import Playlist from './pages/playlists/Playlists.jsx';
 import Album from './pages/album/Album.jsx';
+import ArtistePageWrapper from "./pages/artiste/ArtistePageWrapper";
 import 'bootstrap-icons/font/bootstrap-icons.css';
 
 function AlbumPageWrapper() {
@@ -35,6 +36,7 @@ function App() {
                 <Route path="/creer_liste" element={<CreerListeLecture />} />
                 <Route path="/playlists" element={<Playlist />} />
                 <Route path="/album/:idAlbum" element={<AlbumPageWrapper />} />
+                <Route path="/artiste/:idArtiste" element={<ArtistePageWrapper />} />
             </Routes>
         </Router>
     );
