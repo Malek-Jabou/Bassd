@@ -78,6 +78,7 @@ def obtenir_liste_complete(id_liste: int, request: Request):
         musiques = [
             m.Musique(
                 id_musique=musique[0],
+                id_artiste=musique[1],
                 nom_artiste=musique[2],
                 titre=musique[3],
                 duree=musique[4],

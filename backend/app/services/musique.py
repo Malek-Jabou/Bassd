@@ -3,13 +3,14 @@ class Musique:
 
     URL_FICHIER_MP3 = "http://localhost:8000/fichiers_mp3/"
 
-    def __init__(self, id_musique=-1, nom_artiste="", titre="", duree=1, date_publication="", paroles="", chemin_fichier="", id_album=0, nom_album=""):
+    def __init__(self, id_musique=-1, nom_artiste="", titre="", duree=1, date_publication="", paroles="", chemin_fichier="", id_album=0, nom_album="", id_artiste=None,):
         self.__identifiant = id_musique
         self.__titre = titre
         self.__duree = duree
         self.__date_publication = date_publication
         self.__paroles = paroles
         self.__chemin = self.__construire_chemin(chemin_fichier)
+        self.__nom_album = nom_album
         self.__nom_artiste = nom_artiste
         self.__id_album = id_album
         self.__nom_album = nom_album
@@ -35,6 +36,9 @@ class Musique:
     def obtenir_artiste(self):
         return self.__nom_artiste
 
+    def obtenir_id_artiste(self):
+            return self.__id_artiste
+
     def obtenir_id_album(self):
         return self.__id_album
 
@@ -44,6 +48,7 @@ class Musique:
     def convertir_vers_dictionnaire(self):
         return {
             "id_musique": self.obtenir_identifiant(),
+            "id_artiste": self.obtenir_id_artiste(),
             "titre": self.obtenir_titre(),
             "duree": self.obtenir_duree(),
             "date_publication": self.obtenir_date_publication(),
