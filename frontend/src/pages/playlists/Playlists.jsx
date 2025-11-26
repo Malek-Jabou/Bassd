@@ -48,7 +48,7 @@ export default function Playlist() {
 
     useEffect(() => {
         if (playlists.length > 0) {
-        setSelectedPlaylistId(playlists[0].id_liste);
+            setSelectedPlaylistId(playlists[0].id_liste);
         }
     }, [playlists]);
 
@@ -215,10 +215,10 @@ export default function Playlist() {
 
     function handlePlayTrack(trackId) {
         setQueue(prev => {
-        const current = prev.find(t => t.id_musique === trackId);
-        if (!current) return prev; 
-        
-        
+            const current = prev.find(t => t.id_musique === trackId);
+            if (!current) return prev;
+
+
             const rest = prev.filter(t => t.id_musique !== trackId);
             return [current, ...rest];
         });
@@ -595,7 +595,18 @@ export default function Playlist() {
                             return [current, ...rest];
                         });
                     }}
-                 />
+
+        onPrevTrack={(prevTrackId, prevIndex) => {
+            setSelectedTrackId(prevTrackId);
+            setMusicListIndex(prevIndex);
+
+            setQueue(prev => {
+                const current = prev.find(t => t.id_musique === prevTrackId);
+                const rest = prev.filter(t => t.id_musique !== prevTrackId);
+                return [current, ...rest];
+            });
+        }}
+                />
             }
 
         </div>
