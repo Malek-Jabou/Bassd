@@ -3,6 +3,7 @@ import Controles_vitesse from "./Controles_vitesse";
 import Barre_progression from "./Barre_progression";
 import Boutton_play_pause from "./Boutton_play_pause";
 import BoutonBoucler from "./BoutonBoucler";
+import BoutonTelecharger from "./BoutonTelecharger";
 import "./Joueur_musique.css";
 
 export default function Joueur_musique({listeEcoutee, indiceChansonJouee, onNextTrack}) {
@@ -117,12 +118,9 @@ export default function Joueur_musique({listeEcoutee, indiceChansonJouee, onNext
   };
 
   return (
-    <div className="player-container">
-      <Controles_vitesse speed={speed} setSpeed={setSpeed} />
-      <Barre_progression progress={progress} onSeek={handleSeek} />
-      <Boutton_play_pause isPlaying={isPlaying} setIsPlaying={setIsPlaying} />
-      <BoutonBoucler typeBouclage={typeBouclage} changerModeBouclage={changerModeBouclage}/>
+    <div className="conteneur-lecteur">
 
+      {/*
       <div>
         <button
           type="button"
@@ -151,6 +149,39 @@ export default function Joueur_musique({listeEcoutee, indiceChansonJouee, onNext
             {toastMessage}
           </div>
         )}
+      </div>
+      */}
+      <div className="conteneur-gauche-lecteur">
+        <span>Détails chanson</span>
+      </div>
+
+      <div className="conteneur-centre-lecteur">
+
+        <div className="haut-barre-progression">
+          <Boutton_play_pause isPlaying={isPlaying} setIsPlaying={setIsPlaying} />
+          <BoutonBoucler typeBouclage={typeBouclage} changerModeBouclage={changerModeBouclage}/>
+        </div>
+
+        <div className="conteneur-barre-progression">
+          <span>
+            {audioRef.current && (!isNaN(audioRef.current.currentTime) ? Math.floor(audioRef.current.currentTime / 60).toString() + 
+                ":" + Math.floor(audioRef.current.currentTime % 60).toString().padStart(2, "0") : "0:00")}
+          </span>
+          <Barre_progression progress={progress} onSeek={handleSeek} />
+          <span>
+            {audioRef.current && (!isNaN(audioRef.current.duration) ? Math.floor(audioRef.current.duration / 60).toString() + 
+              ":" + Math.floor(audioRef.current.duration % 60).toString().padStart(2, "0") : "0:00")}
+          </span>
+        </div>
+        
+
+      </div>
+
+      <div className="conteneur-droite-lecteur">
+
+        <Controles_vitesse speed={speed} setSpeed={setSpeed} />
+        <BoutonTelecharger id_musique={1}></BoutonTelecharger>
+
       </div>
 
       <audio

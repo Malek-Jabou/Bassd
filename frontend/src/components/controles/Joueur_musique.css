@@ -1,16 +1,61 @@
-.player-container {
+.conteneur-lecteur {
+  position: sticky;
+  bottom: 0;
   display: flex;
   flex-direction: row;
   align-items: center;
   justify-content: center;
-
-  gap: 8px; 
-  padding: 0 20% 0 20%;  
-  margin: 0px auto; 
-
   width: 100%;
-
-  background-color: #111;
+  height: 5.2rem;
+  padding: 0 1rem 0 1rem;
+  background-color: #000000;
   border-radius: 8px;
   box-shadow: 0 2px 8px rgba(0,0,0,0.4);
+}
+
+.conteneur-gauche-lecteur {
+  flex: 20%;
+  display: flex;
+  flex-direction: row;
+  justify-content: left;
+}
+
+.conteneur-centre-lecteur {
+  flex: 40%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.3rem;
+}
+
+.conteneur-droite-lecteur {
+  flex: 20%;
+  display: flex;
+  flex-direction: row;
+  justify-content: right;
+  align-items: center;
+  gap: 1rem;
+}
+
+.haut-barre-progression {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+}
+
+.conteneur-barre-progression {
+  width: 100%;
+  display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.conteneur-barre-progression span {
+  flex-shrink: 0;
+  color: rgb(153, 153, 153);
 }

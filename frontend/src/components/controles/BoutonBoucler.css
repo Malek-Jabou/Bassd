@@ -1,10 +1,11 @@
 #wrapper-boucler-liste {
     background: none;
     border: none;
+    padding: 0;
 }
 
 .boucle {
-    color: rgb(98, 98, 98);
+    color: rgb(153, 153, 153);
     width: 24px;
     height: 24px;
 }
@@ -14,11 +15,11 @@
 }
 
 .boucle-liste {
-    color: rgb(190, 114, 231);
+    color: rgb(247, 151, 250);
 }
 
 .boucle-musique {
-    color: rgb(190, 114, 231);
+    color: rgb(247, 151, 250);
     width: 28px;
     height: 28px;
 }
