@@ -90,9 +90,29 @@ export default function Joueur_musique({ listeEcoutee, indiceChansonJouee, onNex
   };
 
 
-  //à compléter
   const handleNext = () => {
-  };
+    let suivant = null;
+
+    // différents cas de type de boucle
+    if (typeBouclage === "liste") {
+        suivant = (indexCourant + 1) % listeEcoutee.length;
+    } else if (typeBouclage === "desactive" && indexCourant < listeEcoutee.length - 1) {
+        suivant = indexCourant + 1;
+    } else if (typeBouclage === "desactive") {
+        return;
+    } else if (typeBouclage === "musique") {
+        audioRef.current.currentTime = 0;
+        audioRef.current.play();
+        return;
+    }
+
+    // si il y a un suivant on passe au suivant
+    if (suivant !== null) {
+        setIndexCourant(suivant);
+        audioRef.current.src = listeEcoutee[suivant].chemin_fichier;
+        audioRef.current.play();
+    }
+};
 
 
  const handlePrev = () => {
