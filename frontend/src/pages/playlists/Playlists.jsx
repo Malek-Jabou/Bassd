@@ -234,7 +234,7 @@ export default function Playlist() {
             prev.includes(id) ? prev.filter(pid => pid !== id) : [...prev, id]
         );
     };
-    {/*
+
     function handlePlayTrack(trackId) {
         if (!selectedPlaylist?.musiques) return;
 
@@ -247,19 +247,6 @@ export default function Playlist() {
             ...tracks.slice(index),
             ...tracks.slice(0, index) 
         ];
-    }, [selectedPlaylist]);
-    */}
-
-
-    function handlePlayTrack(trackId) {
-        setQueue(prev => {
-            const current = prev.find(t => t.id_musique === trackId);
-            if (!current) return prev;
-
-
-            const rest = prev.filter(t => t.id_musique !== trackId);
-            return [current, ...rest];
-        });
 
         setQueue(rotatedQueue);
         setSelectedTrackId(trackId);
@@ -267,6 +254,7 @@ export default function Playlist() {
         setIsPlaying(true);
         setLastPlayedPlaylistId(selectedPlaylist.id_liste);
     }
+
 
     function addToQueueNext(track) {
         setQueue(prevQueue => {
