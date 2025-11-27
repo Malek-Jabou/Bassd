@@ -12,6 +12,7 @@ class Musique:
         self.__chemin = self.__construire_chemin(chemin_fichier)
         self.__nom_album = nom_album
         self.__nom_artiste = nom_artiste
+        self.__id_artiste = id_artiste
         self.__id_album = id_album
         self.__nom_album = nom_album
     

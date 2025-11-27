@@ -1,117 +1,166 @@
+/* ===== PAGE BACKGROUND ===== */
+
 .artist-page {
     min-height: 100vh;
-    background: radial-gradient(circle at top left, #1f2933 0, #020617 55%);
-    color: #f5f5f5;
+    padding-top: 80px;          /* space for top nav */
+    padding-bottom: 40px;
+    background:
+            radial-gradient(circle at top, #252545 0, #070513 50%, #02000a 100%);
+    color: #f5f5f7;
 }
+
+/* ===== MAIN CONTAINER ===== */
 
 .artist-container {
-    margin-top: 2rem;
+    max-width: 1100px;
+    margin: 0 auto;
+    border-radius: 28px;
+    background: linear-gradient(
+            135deg,
+            rgba(33, 26, 70, 0.95),
+            rgba(10, 10, 20, 0.98)
+    );
+    box-shadow: 0 18px 45px rgba(0, 0, 0, 0.7);
+    border: 1px solid rgba(159, 107, 255, 0.18);
+    backdrop-filter: blur(12px);
 }
 
-/* Header */
+/* ===== HEADER (ARTIST INFO) ===== */
 
 .artist-header {
-    border-bottom: 1px solid rgba(148, 163, 184, 0.25);
-    padding-bottom: 1.5rem;
+    margin-bottom: 32px;
 }
 
 .artist-cover-wrapper {
-    width: 180px;
-    height: 180px;
     flex-shrink: 0;
 }
 
-.artist-cover,
-.artist-cover--fallback {
-    width: 100%;
-    height: 100%;
+/* main artist image (with default or album cover) */
+.artist-cover {
+    width: 230px;
+    height: 230px;
     object-fit: cover;
-    background-color: #111827;
+    border-radius: 50%; /* round avatar style */
+    box-shadow: 0 0 40px rgba(159, 107, 255, 0.6);
 }
 
-.artist-cover--fallback span {
-    font-size: 2rem;
-    color: #a855f7;
+/* if you keep the fallback <div class="artist-cover artist-cover--fallback"> */
+.artist-cover--fallback {
+    background: radial-gradient(circle at top, #444 0, #111 60%);
+    font-size: 3rem;
+    color: #9f6bff;
 }
 
-.artist-infos .artist-name {
-    word-break: break-word;
+.artist-infos {
+    align-items: flex-start;
+}
+
+.artist-name {
+    font-size: 2.5rem;
+    font-weight: 700;
 }
 
 .artist-country {
-    font-size: 0.9rem;
+    font-size: 0.95rem;
+    opacity: 0.9;
 }
 
 .artist-bio {
-    font-size: 0.9rem;
-    line-height: 1.5;
     max-width: 600px;
+    font-size: 0.9rem;
+    opacity: 0.95;
 }
 
-/* Sections */
+/* ===== ALBUMS GRID ===== */
 
 .artist-section {
-    background-color: rgba(15, 23, 42, 0.85);
-    border-radius: 16px;
-    padding: 1.5rem;
-    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
+    margin-top: 8px;
 }
 
-/* Albums */
+.artist-album-link {
+    text-decoration: none;
+}
 
+/* card around each album */
 .artist-album-card {
-    background-color: #020617;
-    border: 1px solid rgba(31, 41, 55, 0.8);
-    transition: transform 0.15s ease, box-shadow 0.15s ease;
+    background: rgba(10, 10, 25, 0.85);
+    border-radius: 16px;
+    border: 1px solid transparent;
+    transition:
+            background 0.18s ease,
+            transform 0.18s ease,
+            box-shadow 0.18s ease,
+            border-color 0.18s ease;
+    cursor: pointer;
 }
 
 .artist-album-card:hover {
+    background: rgba(22, 16, 52, 0.95);
     transform: translateY(-3px);
-    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.45);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.7);
+    border-color: rgba(159, 107, 255, 0.5);
 }
 
+/* album cover images */
 .artist-album-cover {
     width: 100%;
-    height: 150px;
+    aspect-ratio: 1 / 1; /* always square */
     object-fit: cover;
+    border-radius: 12px;
+    box-shadow: 0 0 16px rgba(0, 0, 0, 0.6);
 }
 
+/* album text */
 .album-title {
     font-size: 0.95rem;
-    font-weight: 600;
+    font-weight: 500;
+    margin-bottom: 2px;
 }
 
 .album-meta {
     font-size: 0.8rem;
+    opacity: 0.85;
 }
 
-/* Tracks */
+/* ===== UTILITIES (reuse your existing colors) ===== */
 
-.tracks-list .track-item {
-    background-color: #020617;
-    border: 1px solid transparent;
-    transition: background-color 0.15s ease, border-color 0.15s ease;
+.violet {
+    color: #9f6bff;
 }
 
-.tracks-list .track-item:hover {
-    background-color: #0b1220;
-    border-color: #4c1d95;
-    cursor: pointer;
+.gris {
+    color: #c0c0c5;
 }
 
-.track-index {
-    font-size: 0.8rem;
-    opacity: 0.8;
+/* you can keep this or set transparent because we already style artist-container */
+.background-form {
+    background: transparent;
 }
 
-.track-title {
-    font-weight: 500;
-}
+/* ===== RESPONSIVE ===== */
 
-.track-album {
-    font-size: 0.8rem;
-}
+@media (max-width: 768px) {
+    .artist-page {
+        padding-top: 70px;
+    }
 
-.track-duration {
-    font-size: 0.85rem;
+    .artist-container {
+        padding: 24px 18px !important;
+    }
+
+    .artist-header {
+        flex-direction: column !important;
+        align-items: center !important;
+        text-align: center;
+        gap: 18px;
+    }
+
+    .artist-infos {
+        align-items: center;
+    }
+
+    .artist-cover {
+        width: 190px;
+        height: 190px;
+    }
 }

@@ -4,10 +4,8 @@ import Artiste from "./Artiste";
 
 export default function ArtistePageWrapper() {
     const params = useParams();
-    console.log("ArtistePageWrapper params:", params);
 
     const { idArtiste } = params || {};
-    console.log("ArtistePageWrapper idArtiste from URL:", idArtiste);
 
     const parsedId = parseInt(idArtiste, 10);
 
