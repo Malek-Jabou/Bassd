@@ -1,4 +1,4 @@
-import { useState, useRef, useEffect, use } from "react";
+import { useState, useRef, useEffect } from "react";
 import Controles_vitesse from "./Controles_vitesse";
 import Barre_progression from "./Barre_progression";
 import Boutton_play_pause from "./Boutton_play_pause";
@@ -89,7 +89,6 @@ export default function Joueur_musique({ listeEcoutee, indiceChansonJouee, onNex
     }
   };
 
-
   const handleNext = () => {
     let suivant = null;
 
@@ -139,10 +138,8 @@ export default function Joueur_musique({ listeEcoutee, indiceChansonJouee, onNex
     }
 };
 
-
   return (
     <div className="conteneur-lecteur">
-
       <div className="conteneur-gauche-lecteur">
         <span>Détails chanson</span>
       </div>
@@ -176,14 +173,9 @@ export default function Joueur_musique({ listeEcoutee, indiceChansonJouee, onNex
       <div className="conteneur-droite-lecteur">
 
         <Controles_vitesse speed={speed} setSpeed={setSpeed} />
-        <BoutonTelecharger id_musique={1}></BoutonTelecharger>
+        <BoutonTelecharger id_musique={listeEcoutee[0].id_musique}></BoutonTelecharger>
 
       </div>
-
-
-
-
-
 
       <audio
         ref={audioRef}
