@@ -173,7 +173,7 @@ export default function Joueur_musique({ listeEcoutee, indiceChansonJouee, onNex
       <div className="conteneur-droite-lecteur">
 
         <Controles_vitesse speed={speed} setSpeed={setSpeed} />
-        <BoutonTelecharger id_musique={listeEcoutee[0].id_musique}></BoutonTelecharger>
+        <BoutonTelecharger id_musique={1}></BoutonTelecharger>
 
       </div>
 
