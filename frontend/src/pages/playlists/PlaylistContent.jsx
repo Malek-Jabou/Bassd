@@ -1,7 +1,10 @@
+import { Link } from "react-router-dom";
+import { useState } from "react";
+
 import BoutonPartagerListe from "../../components/BoutonPartagerListe";
 import BoutonQueue from "../../components/BoutonQueue";
-import { Link } from "react-router-dom";
-
+import BoutonVoirPlus from "./BoutonVoirPlus";
+import ModalAjoutVersPlaylist from "./ModalAjoutVersPlaylist";
 
 export default function PlaylistContent({
     selectedPlaylist,
@@ -20,6 +23,10 @@ export default function PlaylistContent({
     setSelectedTrackId,
     setMusicListIndex,
 }) {
+
+    const [estModalOuvert, setEstModalOuvert] = useState(false);
+
+
     if (!selectedPlaylist) {
         return (
             <main className="playlist-main">
@@ -130,7 +137,7 @@ export default function PlaylistContent({
                     <span className="tracks-col-artist">Artiste</span>
                     <span className="tracks-col-album">Album</span>
                     <span className="tracks-col-duration">Durée</span>
-                    <span className="tracks-col-more-header"></span>
+                    <span className="tracks-col-more"></span>
                 </div>
 
                 <ul className="tracks-list">
@@ -161,14 +168,15 @@ export default function PlaylistContent({
                                 {Math.floor(track.duree / 60)}:{track.duree % 60}
                             </span>
 
-                            {/*Peut-être à mettre dans son propre composant (option see more)!*/}
                             <span className="tracks-col-more">
-                                
+                                <BoutonVoirPlus setEstModalOuvert={setEstModalOuvert} idMusique={track.id_musique}/>
                             </span>
                         </li>
                     ))}
                 </ul>
             </section>
+
+            {estModalOuvert && <ModalAjoutVersPlaylist setEstModalOuvert={setEstModalOuvert} playlists={playlists}/>}
         </main>
     );
 }                                 
