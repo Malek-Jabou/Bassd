@@ -123,6 +123,16 @@ export default function PlaylistContent({
             </header>
 
             <section className="playlist-tracks">
+
+                <div className="tracks-header-row">
+                    <span className="tracks-col-number">#</span>
+                    <span className="tracks-col-title">Titre</span>
+                    <span className="tracks-col-artist">Artiste</span>
+                    <span className="tracks-col-album">Album</span>
+                    <span className="tracks-col-duration">Durée</span>
+                    <span className="tracks-col-more-header"></span>
+                </div>
+
                 <ul className="tracks-list">
                     {displayedTracks.map((track, idx) => (
                         <li
