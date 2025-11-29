@@ -1,3 +1,13 @@
+.dropdown-menu.options-vitesse {
+  background: rgb(26, 31, 42);
+  border: 1px solid #2a3040;
+  border-radius: 8px;
+  padding: 0.4rem;
+  min-width: 220px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.6);
+  z-index: 1;
+}
+
 .wrapper-vitesse {
   background: none;
   border: none;
