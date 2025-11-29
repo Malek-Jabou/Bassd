@@ -43,11 +43,17 @@ export default function PlaylistContent({
     return (
         <main className="playlist-main">
             <header className="playlist-header">
+                
                 <div className="playlist-cover-wrapper">
                     {selectedPlaylist.chemin_image ? (
-                        <img src={selectedPlaylist.chemin_image} />
+                        <img
+                            src={selectedPlaylist.chemin_image}
+                            alt={`Illustration de la playlist ${selectedPlaylist.nom_liste}`}
+                        />
                     ) : (
-                        <div className="playlist-cover-fallback">♪</div>
+                        <div className="playlist-cover-fallback">
+                            <span>♪</span>
+                        </div>
                     )}
                 </div>
 
