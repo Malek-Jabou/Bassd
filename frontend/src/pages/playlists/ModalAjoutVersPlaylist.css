@@ -1,0 +1,37 @@
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.7);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.modal-content {
+    background: #1a1a1a;
+    color: #fff;
+    padding: 20px;
+    border-radius: 7px;
+    max-width: 400px;
+}
+
+.modal-content ul {
+    padding: 0;
+    margin: 15px 0;
+    list-style: none; 
+}
+
+.modal-content input {
+    margin-right: 8px;
+    accent-color: #6b2d91; 
+}
+
+.modal-content button {
+    background: #6b2d91;
+    color: #fff;
+    border-radius: 5px;
+}
+
+.modal-content button:hover {
+    background: #4e1f6d;
+}
