@@ -3,7 +3,6 @@ import "./BoutonVoirPlus.css";
 export default function BoutonVoirPlus(setEstModalOuvert, idMusique) {
 
     return <>
-    
 
         <div className="dropdown">
             <button
@@ -17,10 +16,18 @@ export default function BoutonVoirPlus(setEstModalOuvert, idMusique) {
             </button>
 
             <ul className="dropdown-menu track-options-menu">
-                <li><button className="dropdown-item track-options-item">
-                    <i className="bi bi-plus-circle"></i>
-                    Ajouter à une playlist
-                </button></li>
+                <li>
+                    <button 
+                        className="dropdown-item track-options-item" 
+                        onClick={() => {
+                            ajouterMusiqueAListe(idMusique);
+                            setEstModalOuvert(true);
+                        }}
+                    >
+                        <i className="bi bi-plus-circle"></i>
+                        Ajouter à une playlist
+                    </button>
+                </li>
 
                 <li><button className="dropdown-item track-options-item">
                     <i className="bi bi-list"></i>
@@ -29,15 +36,19 @@ export default function BoutonVoirPlus(setEstModalOuvert, idMusique) {
 
                 <li><hr className="dropdown-divider track-options-divider" /></li>
 
-                <li><button className="dropdown-item track-options-item danger">
-                    <i className="bi bi-trash3"></i>
-                    Retirer de cette playlist
-                </button></li>
+                <li>
+                    <button 
+                        className="dropdown-item track-options-item danger"
+                        onClick={() => {
+                            retirerMusiqueAListe(idMusique);
+                        }}
+                    >
+                        <i className="bi bi-trash3"></i>
+                        Retirer de cette playlist
+                    </button>
+                </li>
             </ul>
         </div>
-
-
         
-    
     </>
 }
