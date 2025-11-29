@@ -146,19 +146,25 @@ export default function PlaylistContent({
                                 setMusicListIndex(idx);
                             }}
                         >
-                            <span>{idx + 1}</span>
-                            <span>{track.titre}</span>
-                            <span>{track.nom_artiste}</span>
-                            <span>
-                                <Link to={`/album/${track.id_album}`}>{track.nom_album}</Link>
+                            <span className="tracks-col-number">{idx + 1}</span>
+                            <span className="tracks-col-title">{track.titre}</span>
+                            <span className="tracks-col-artist">{track.nom_artiste}</span>
+                            <span className="tracks-col-album">
+                                <Link 
+                                    to={`/album/${track.id_album}`} 
+                                    className="tracks-col-album-text"
+                                >
+                                    {track.nom_album}
+                                </Link>
                             </span>
-                            <span>
+                            <span className="tracks-col-duration">
                                 {Math.floor(track.duree / 60)}:{track.duree % 60}
                             </span>
+                            <span className="tracks-col-more"></span>
                         </li>
                     ))}
                 </ul>
             </section>
         </main>
     );
-}
+}                                 
