@@ -1,6 +1,24 @@
 import "./BoutonVoirPlus.css";
 
-export default function BoutonVoirPlus(setEstModalOuvert, idMusique) {
+export default function BoutonVoirPlus({ setEstModalOuvert, idListe, idMusique }) {
+
+    const retirerMusiqueAListe = async (idMusique) => {
+        try {
+            const res = await fetch(
+                `http://127.0.0.1:8000/liste/${idListe}/supprimer_musique/${idMusique}`,
+                {
+                    method: "DELETE"
+                }
+            );
+
+            // update l'affichage si succes
+            if (res.ok) {
+                window.location.reload();
+            }
+        } catch (e) {
+            console.error("Oopsy:", e);
+        }
+    };
 
     return <>
 
@@ -20,7 +38,6 @@ export default function BoutonVoirPlus(setEstModalOuvert, idMusique) {
                     <button 
                         className="dropdown-item track-options-item" 
                         onClick={() => {
-                            ajouterMusiqueAListe(idMusique);
                             setEstModalOuvert(true);
                         }}
                     >
@@ -49,6 +66,6 @@ export default function BoutonVoirPlus(setEstModalOuvert, idMusique) {
                 </li>
             </ul>
         </div>
-        
+
     </>
 }
