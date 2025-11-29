@@ -1,6 +1,26 @@
 import "./ModalAjoutVersPlaylist.css";
 
-export default function ModalAjoutVersPlaylist (setEstModalOuvert, playlists) {
+export default function ModalAjoutVersPlaylist ({ setEstModalOuvert, playlists, idListe, setIdListe }) {
+
+    const ajouterMusiqueAListe = async () => {
+
+        try {
+            for (const playlistId of idListe) {
+                await fetch(
+                    `http://127.0.0.1:8000/liste/${playlistId}/ajouter_musique/${idMusique}`,
+                    {
+                        method: "POST"
+                    }
+                );
+            }
+            setEstModalOuvert(false);
+            setIdListe([]);
+
+        } catch (error) {
+            console.error("Oopsy:", error);
+        }
+    };
+
 
     return <>
         <div className="modal-overlay" onClick={() => setEstModalOuvert(false)}>
@@ -20,7 +40,7 @@ export default function ModalAjoutVersPlaylist (setEstModalOuvert, playlists) {
                         </li>
                     ))}
                 </ul>
-                <button onClick={ajourMusiqueListe}>Ajouter</button>
+                <button onClick={ajouterMusiqueAListe}>Ajouter</button>
             </div>
         </div>
     </>
