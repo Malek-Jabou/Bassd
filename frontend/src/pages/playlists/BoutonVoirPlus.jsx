@@ -1,4 +1,5 @@
 import "./BoutonVoirPlus.css";
+import { telechargerMusique } from "../../api/musique";
 
 export default function BoutonVoirPlus({ setEstModalOuvert, idListe, idMusique, setMusiqueAjout }) {
 
@@ -46,6 +47,19 @@ export default function BoutonVoirPlus({ setEstModalOuvert, idListe, idMusique, 
                         Ajouter à une playlist
                     </button>
                 </li>
+
+                <li>
+                    <button 
+                        className="dropdown-item track-options-item" 
+                        onClick={() => {
+                            telechargerMusique(idMusique)
+                        }}
+                    >
+                        <i class="bi bi-download"></i>
+                        Télécharger
+                    </button>
+                </li>
+
 
                 <li><button className="dropdown-item track-options-item">
                     <i className="bi bi-list"></i>
