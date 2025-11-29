@@ -1,0 +1,154 @@
+import BoutonPartagerListe from "../../components/BoutonPartagerListe";
+import BoutonQueue from "../../components/BoutonQueue";
+import { Link } from "react-router-dom";
+
+
+export default function PlaylistContent({
+    selectedPlaylist,
+    selectedTrackId,
+    isPlaying,
+    handlePlayPlaylist,
+    handleSort,
+    isShuffled,
+    handleShuffle,
+    sortBy,
+    sortOrder,
+    displayedTracks,
+    handlePlayTrack,
+    queue,
+    setQueue,
+    setSelectedTrackId,
+    setMusicListIndex,
+}) {
+    if (!selectedPlaylist) {
+        return (
+            <main className="playlist-main">
+                <div className="playlist-empty-state">
+                    <p>Sélectionne une playlist dans la colonne de gauche.</p>
+                </div>
+            </main>
+        );
+    }
+
+    return (
+        <main className="playlist-main">
+            <header className="playlist-header">
+                <div className="playlist-cover-wrapper">
+                    {selectedPlaylist.chemin_image ? (
+                        <img src={selectedPlaylist.chemin_image} />
+                    ) : (
+                        <div className="playlist-cover-fallback">♪</div>
+                    )}
+                </div>
+
+                <div className="playlist-header-texts">
+                    <span className="playlist-header-label">Playlist</span>
+                    <h1>{selectedPlaylist.nom_liste}</h1>
+                    <p>{selectedPlaylist.description_liste}</p>
+
+                    <div className="playlist-header-meta">
+                        <button
+                            type="button"
+                            className="playlist-play-button"
+                            onClick={handlePlayPlaylist}
+                        >
+                            <i className={isPlaying ? "bi bi-pause-fill" : "bi bi-play-fill"} />
+                        </button>
+
+                        <span>Créée par {selectedPlaylist.nom_createur}</span>
+                        <span>• {selectedPlaylist.musiques.length} piste(s)</span>
+
+                        <div className="playlist-header-actions">
+                            <button
+                                type="button"
+                                className={
+                                    "playlist-action-btn" +
+                                    (sortBy !== "custom" ? " playlist-action-btn--active" : "")
+                                }
+                            >
+                                <i className="bi bi-arrow-down-up"></i>
+                                <div className="sort-menu">
+                                    {["custom", "title", "artist", "album"].map((type) => (
+                                        <div
+                                            key={type}
+                                            className={
+                                                "sort-menu-item" +
+                                                (sortBy === type ? " sort-menu-item--active" : "")
+                                            }
+                                            onClick={() => handleSort(type)}
+                                        >
+                                            <span>
+                                                {type === "custom"
+                                                    ? "Ordre personnalisé"
+                                                    : type[0].toUpperCase() + type.slice(1)}
+                                            </span>
+                                            {sortBy === type && (
+                                                <i
+                                                    className={
+                                                        "bi " +
+                                                        (sortOrder === "asc"
+                                                            ? "bi-arrow-up-short"
+                                                            : "bi-arrow-down-short")
+                                                    }
+                                                />
+                                            )}
+                                        </div>
+                                    ))}
+                                </div>
+                            </button>
+
+                            <button
+                                type="button"
+                                className={
+                                    "playlist-action-btn" +
+                                    (isShuffled ? " playlist-action-btn--active" : "")
+                                }
+                                onClick={handleShuffle}
+                            >
+                                <i className="bi bi-shuffle" />
+                            </button>
+
+                            <BoutonPartagerListe />
+
+                            <BoutonQueue
+                                queue={queue}
+                                setQueue={setQueue}
+                                selectedTrackId={selectedTrackId}
+                                setSelectedTrackId={setSelectedTrackId}
+                                setIndiceChansonJouee={setMusicListIndex}
+                            />
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <section className="playlist-tracks">
+                <ul className="tracks-list">
+                    {displayedTracks.map((track, idx) => (
+                        <li
+                            key={track.id_musique}
+                            className={
+                                "tracks-row" +
+                                (track.id_musique === selectedTrackId ? " tracks-row--current" : "")
+                            }
+                            onClick={() => {
+                                handlePlayTrack(track.id_musique);
+                                setMusicListIndex(idx);
+                            }}
+                        >
+                            <span>{idx + 1}</span>
+                            <span>{track.titre}</span>
+                            <span>{track.nom_artiste}</span>
+                            <span>
+                                <Link to={`/album/${track.id_album}`}>{track.nom_album}</Link>
+                            </span>
+                            <span>
+                                {Math.floor(track.duree / 60)}:{track.duree % 60}
+                            </span>
+                        </li>
+                    ))}
+                </ul>
+            </section>
+        </main>
+    );
+}
