@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { useState } from "react";
+import { use, useState } from "react";
 
 import BoutonPartagerListe from "../../components/BoutonPartagerListe";
 import BoutonQueue from "../../components/BoutonQueue";
@@ -7,6 +7,7 @@ import BoutonVoirPlus from "./BoutonVoirPlus";
 import ModalAjoutVersPlaylist from "./ModalAjoutVersPlaylist";
 
 export default function PlaylistContent({
+    playlists,
     selectedPlaylist,
     selectedTrackId,
     isPlaying,
@@ -25,6 +26,7 @@ export default function PlaylistContent({
 }) {
 
     const [estModalOuvert, setEstModalOuvert] = useState(false);
+    const [idListe, setIdListe] = useState([]);
 
 
     if (!selectedPlaylist) {
@@ -169,14 +171,14 @@ export default function PlaylistContent({
                             </span>
 
                             <span className="tracks-col-more">
-                                <BoutonVoirPlus setEstModalOuvert={setEstModalOuvert} idMusique={track.id_musique}/>
+                                <BoutonVoirPlus setEstModalOuvert={setEstModalOuvert} idListe={selectedPlaylist.id_liste} idMusique={track.id_musique}/>
                             </span>
                         </li>
                     ))}
                 </ul>
             </section>
 
-            {estModalOuvert && <ModalAjoutVersPlaylist setEstModalOuvert={setEstModalOuvert} playlists={playlists}/>}
+            {estModalOuvert && <ModalAjoutVersPlaylist setEstModalOuvert={setEstModalOuvert} playlists={playlists} idListe={idListe} setIdListe={setIdListe}/> }
         </main>
     );
 }                                 
