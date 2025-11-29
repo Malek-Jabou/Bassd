@@ -164,6 +164,7 @@ export default function Playlist() {
                 />
 
                 <PlaylistContent
+                    playlists={playlists}
                     selectedPlaylist={selectedPlaylist}
                     selectedTrackId={selectedTrackId}
                     isPlaying={isPlaying}
