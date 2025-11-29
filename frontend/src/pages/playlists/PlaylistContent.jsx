@@ -160,7 +160,49 @@ export default function PlaylistContent({
                             <span className="tracks-col-duration">
                                 {Math.floor(track.duree / 60)}:{track.duree % 60}
                             </span>
-                            <span className="tracks-col-more"></span>
+
+                            {/*Peut-être à mettre dans son propre composant (option see more)!*/}
+                            <span className="tracks-col-more">
+                                <button
+                                    type="button"
+                                    className="tracks-col-more-btn"
+                                    aria-label="Plus d'options"
+                                    onClick={(e) => e.stopPropagation()}
+                                >
+                                    <i className="bi bi-three-dots"></i>
+
+                                    <div className="track-options-menu">
+                                        <div className="track-options-item" onClick={() => {
+                                            setMusiqueAjout(track.id_musique);
+                                            setModalOuvert(true);
+                                        }}>
+                                            <i className="bi bi-plus-circle track-options-icon"></i>
+                                            <span>Ajouter à une playlist</span>
+                                        </div>
+                                        <div className="track-options-item">
+                                            <i className="bi bi-heart track-options-icon"></i>
+                                            <span>Ajouter aux favoris</span>
+                                        </div>
+                                        <div className="track-options-divider"></div>
+                                        <div className="track-options-item track-options-item--danger"
+                                            onClick={() => retraitMusique(track.id_musique)}>
+                                            <i className="bi bi-trash track-options-icon"></i>
+                                            <span>
+                                                Retirer de cette playlist
+                                            </span>
+                                        </div>
+                                        <div className="track-options-item"
+                                            onClick={(e) => {
+                                                e.stopPropagation();
+                                                addToQueueNext(track);
+                                            }}
+                                        >
+                                            <i className="bi bi-fast-forward track-options-icon"></i>
+                                            <span>Ajouter a la file d'attente</span>
+                                        </div>
+                                    </div>
+                                </button>
+                            </span>
                         </li>
                     ))}
                 </ul>
