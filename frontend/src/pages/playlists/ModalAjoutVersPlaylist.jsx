@@ -1,13 +1,20 @@
 import "./ModalAjoutVersPlaylist.css";
 
-export default function ModalAjoutVersPlaylist ({ setEstModalOuvert, playlists, idListe, setIdListe }) {
+export default function ModalAjoutVersPlaylist ({ setEstModalOuvert, playlists, idListe, setIdListe, musiqueAjout }) {
+
+    const deroulerPlaylists = (id) => {
+        setIdListe((prev) =>
+            prev.includes(id) ? prev.filter(pid => pid !== id) : [...prev, id]
+        );
+    };
 
     const ajouterMusiqueAListe = async () => {
+        if(!musiqueAjout) return;
 
         try {
             for (const playlistId of idListe) {
                 await fetch(
-                    `http://127.0.0.1:8000/liste/${playlistId}/ajouter_musique/${idMusique}`,
+                    `http://127.0.0.1:8000/liste/${playlistId}/ajouter_musique/${musiqueAjout}`,
                     {
                         method: "POST"
                     }

@@ -27,6 +27,7 @@ export default function PlaylistContent({
 
     const [estModalOuvert, setEstModalOuvert] = useState(false);
     const [idListe, setIdListe] = useState([]);
+    const [musiqueAjout, setMusiqueAjout] = useState(0);
 
 
     if (!selectedPlaylist) {
@@ -171,14 +172,16 @@ export default function PlaylistContent({
                             </span>
 
                             <span className="tracks-col-more">
-                                <BoutonVoirPlus setEstModalOuvert={setEstModalOuvert} idListe={selectedPlaylist.id_liste} idMusique={track.id_musique}/>
+                                <BoutonVoirPlus setEstModalOuvert={setEstModalOuvert} idListe={selectedPlaylist.id_liste} 
+                                    idMusique={track.id_musique} setMusiqueAjout={setMusiqueAjout}/>
                             </span>
                         </li>
                     ))}
                 </ul>
             </section>
 
-            {estModalOuvert && <ModalAjoutVersPlaylist setEstModalOuvert={setEstModalOuvert} playlists={playlists} idListe={idListe} setIdListe={setIdListe}/> }
+            {estModalOuvert && <ModalAjoutVersPlaylist setEstModalOuvert={setEstModalOuvert} playlists={playlists}
+                                    idListe={idListe} setIdListe={setIdListe} musiqueAjout={musiqueAjout}/> }
         </main>
     );
 }                                 

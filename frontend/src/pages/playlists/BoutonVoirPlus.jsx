@@ -1,6 +1,6 @@
 import "./BoutonVoirPlus.css";
 
-export default function BoutonVoirPlus({ setEstModalOuvert, idListe, idMusique }) {
+export default function BoutonVoirPlus({ setEstModalOuvert, idListe, idMusique, setMusiqueAjout }) {
 
     const retirerMusiqueAListe = async (idMusique) => {
         try {
@@ -39,6 +39,7 @@ export default function BoutonVoirPlus({ setEstModalOuvert, idListe, idMusique }
                         className="dropdown-item track-options-item" 
                         onClick={() => {
                             setEstModalOuvert(true);
+                            setMusiqueAjout(idMusique);
                         }}
                     >
                         <i className="bi bi-plus-circle"></i>
