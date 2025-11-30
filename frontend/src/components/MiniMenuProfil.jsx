@@ -22,7 +22,7 @@ export default function MiniMenuProfil({profil}) {
             className="dropdown-toggle icone-profil" data-bs-toggle="dropdown" aria-expanded="false"
             />
 
-            <ul className="dropdown-menu">
+            <ul className="dropdown-menu menu-profil">
                 <li><div className="dropdown-item-text">{profil.nom_utilisateur}</div></li>
                 <li><a className="dropdown-item" href="/profil">Profil</a></li>
                 <li><a className="dropdown-item" href="/">Paramètres</a></li>

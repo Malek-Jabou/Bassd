@@ -8,7 +8,7 @@ export default function BoutonBoucler({isShuffled, handleShuffle}) {
             className={`btn bouton-shuffle ${isShuffled ? "bouton-shuffle-active" : ""}`}
         >
 
-            <i class="bi bi-shuffle"></i>
+            <i className="bi bi-shuffle"></i>
 
         </button>
     );

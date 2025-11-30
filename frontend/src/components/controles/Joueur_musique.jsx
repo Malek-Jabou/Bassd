@@ -3,7 +3,6 @@ import Controles_vitesse from "./Controles_vitesse";
 import Barre_progression from "./Barre_progression";
 import Boutton_play_pause from "./Boutton_play_pause";
 import BoutonBoucler from "./BoutonBoucler";
-import BoutonTelecharger from "./BoutonTelecharger";
 import BoutonSuivant from "./BoutonSuivant";
 import BoutonPrecedent from "./BoutonPrecendent";
 import BoutonShuffle from "./BoutonShuffle";
@@ -175,7 +174,6 @@ export default function Joueur_musique({ listeEcoutee, indiceChansonJouee, onNex
       <div className="conteneur-droite-lecteur">
 
         <Controles_vitesse speed={speed} setSpeed={setSpeed} />
-        <BoutonTelecharger id_musique={1}></BoutonTelecharger>
 
       </div>
 
