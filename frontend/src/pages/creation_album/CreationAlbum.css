@@ -1,0 +1,110 @@
+.creation-album-page {
+  display: flex;
+  flex: 1;
+  box-sizing: border-box;
+  gap: 0;
+  justify-content: center;
+  min-height: max-content;
+  background-color: #1A1A1D;
+  width: 98vw;
+  align-content: center;
+  align-items: center;
+}
+
+.container-form {
+    width: 80%;
+}
+
+.container-form-item {
+    min-width: 100%;
+}
+
+.container-creation-album {
+  width: 100%;
+  display: flex;
+  min-height: 30vh;
+  margin: 0;
+  padding: 20px 0 0 0;
+  align-content: center;
+  flex-wrap: wrap;
+}
+
+.bouton-modifier-creation-album {
+    position: relative;
+    top: 1rem;
+}
+
+.conteneur-creer-album-pochette {
+    position: relative;
+
+}
+
+.album-cover {
+  width: 220px;
+  height: 220px;
+  object-fit: cover;
+  box-shadow: 0 0 14px rgba(159, 107, 255, 0.4);
+}
+
+.liste-chanson {
+  background: #2A2A2E;
+  color: #C0C0C5;
+  display: flex;
+  justify-content: space-between;
+  transition: 0.2s;
+}
+
+.liste-chanson:hover {
+  background: #3A3A3E;
+  box-shadow: 0 0 10px rgba(159, 107, 255, 0.3);
+}
+
+.section-type-album {
+  padding: 1rem;
+}
+
+.violet {
+  color: #9F6BFF;
+}
+
+.gris {
+  color: #C0C0C5;
+}
+
+.background-form {
+  background: #1A1A1D;
+}
+
+.aucun-morceau {
+  width: 100%
+}
+
+.bouton-ajouter-chanson {
+  background-color: green;
+  border: solid black 1px;
+  border-radius: 16px;
+  padding: 0px 8px;
+  transition: 250ms;
+}
+
+.bouton-ajouter-chanson:hover {
+  background-color: rgb(4, 107, 4);
+}
+
+.bouton-retirer-chanson {
+  background-color: red;
+  border: solid black 1px;
+  border-radius: 16px;
+  padding: 0px 8px;
+  transition: 250ms;
+}
+
+.bouton-retirer-chanson:hover {
+  background-color: rgb(138, 17, 17);
+  color: white;
+}
+
+.fill-navbar {
+  height: 4.2rem;
+  width: 100%;
+}
