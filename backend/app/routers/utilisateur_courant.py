@@ -14,22 +14,31 @@ async def utilisateur_courant(request: Request):
 
     try:
         cursor.execute("""
-            SELECT u.nom_utilisateur, u.adresse_courriel, p.biographie, p.pays
+            SELECT
+                u.id_utilisateur,
+                u.nom_utilisateur,
+                u.adresse_courriel,
+                u.role,
+                p.biographie,
+                p.pays
             FROM utilisateurs u
             JOIN profils p ON u.id_utilisateur = p.id_utilisateur
             WHERE u.id_utilisateur = ?
         """, (user_id,))
         utilisateur = cursor.fetchone()
+
         if not utilisateur:
             raise HTTPException(status_code=404, detail="Utilisateur introuvable")
 
         return {
-            "nom_utilisateur": utilisateur[0],
-            "courriel": utilisateur[1],
-            "bio": utilisateur[2] or "",
-            "pays": utilisateur[3] or ""
+            "id_utilisateur": utilisateur[0],
+            "nom_utilisateur": utilisateur[1],
+            "courriel": utilisateur[2],
+            "role": utilisateur[3],
+            "bio": utilisateur[4] or "",
+            "pays": utilisateur[5] or "",
         }
-    
-    except Exception:
+
+    except Exception as e:
+        print("Erreur utilisateur_courant:", e)
         raise HTTPException(status_code=500, detail="Erreur interne du serveur")
-        
