@@ -291,28 +291,6 @@
     color: #b2b6c6;
 }
 
-.tracks-col-more-btn {
-    flex: 0 0 5%;
-    border: none;
-    background: transparent;
-    color: #aaaec0;
-    cursor: pointer;
-    font-size: 1.1rem;
-    padding: 0;
-    width: 32px;
-    height: 32px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border-radius: 4px;
-    transition: all 0.2s ease;
-}
-
-
-.tracks-col-more-btn:hover {
-    color: #f4f4f4;
-    background: rgba(255, 255, 255, 0.06);
-}
 
 /* État vide */
 .playlist-empty-state {
