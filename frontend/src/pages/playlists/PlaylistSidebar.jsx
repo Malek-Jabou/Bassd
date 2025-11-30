@@ -52,7 +52,7 @@ export default function PlaylistSidebar({ playlists, selectedPlaylistId, setSele
 
             
            
-            <ul className="playlist-list">
+            <ul className="playlist-list overflow-y-auto overflow-x-hidden">
                 {playlists.map(pl => {
 
                     const itemsMenuAutreListe = [

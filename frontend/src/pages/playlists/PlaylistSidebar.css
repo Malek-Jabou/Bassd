@@ -85,13 +85,14 @@
     list-style: none;
     margin: 0;
     padding: 0;
+    max-height: 85vh;
 }
 
 .playlist-item {
     display: flex;;
     align-items: center;
     border-radius: 6px;
-    padding: 0.6rem 0 0.6rem 0;
+    padding: 0.6rem 0 0.6rem 0.5rem;
     cursor: pointer;
     transition: background 0.15s ease, transform 0.05s;
     gap: 0.6rem;
@@ -107,11 +108,12 @@
 }
 
 .playlist-item-icon {
-    width: 32px;
-    height: 32px;
+    flex: 0 0 20%;
+    aspect-ratio: 1 / 1;
     border-radius: 8px;
     overflow: hidden;
     background: #11131a;
+    background-size: auto;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -133,6 +135,7 @@
 }
 
 .playlist-item-text {
+    flex: 0 0 52.5%;
     display: flex;
     flex-direction: column;
     min-width: 0;

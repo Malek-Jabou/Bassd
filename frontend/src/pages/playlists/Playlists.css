@@ -20,16 +20,16 @@
 }
 
 .dashboard-main-content {
+    flex: 0 0 75%;
     width: 100%;
     display: flex;
     flex-direction: column;
 }
 
 .dashboard-sidebar {
-    width: 260px;
-    flex-shrink: 0;
+    flex: 0 0 25%;
     border-right: 1px solid #1a1f2a;
-    padding: 0rem 1.5rem 1rem 1rem;
+    padding: 0rem 1rem 1rem 1rem;
     display: flex;
     flex-direction: column;
     justify-content: flex-start;
