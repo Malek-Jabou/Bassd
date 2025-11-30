@@ -1,0 +1,12 @@
+.bouton-musique {
+  background: none;
+  border: none;
+  color: rgba(255, 255, 255, 0.7); 
+  font-size: 1.4rem;
+  cursor: pointer;
+  transition: transform 0.15s ease, color 0.15s ease;
+}
+
+.bouton-musique:hover {
+  transform: scale(1.03);
+}
