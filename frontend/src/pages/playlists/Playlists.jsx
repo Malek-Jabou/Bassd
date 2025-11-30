@@ -189,7 +189,9 @@ export default function Playlist() {
                     <PlaylistSidebar
                         playlists={playlists}
                         selectedPlaylistId={selectedPlaylistId}
+                        setSelectedPlaylistId={setSelectedPlaylistId}
                         onSelectPlaylist={handleSelectPlaylist}
+                        setVueActuelle={setVueActuelle}
                     />
                 </div>
 
