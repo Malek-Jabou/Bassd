@@ -42,7 +42,7 @@ export default function PlaylistContent({
     }
 
     return (
-        <main className="playlist-main">
+        <main className="playlist-main overflow-auto">
             <header className="playlist-header">
                 
                 <div className="playlist-cover-wrapper">

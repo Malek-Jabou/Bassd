@@ -6,7 +6,7 @@ import "./NavigationDashboard.css";
 import { useQuery } from "@tanstack/react-query";
 import { recupererProfilUtilisateur } from "../../api/utilisateur";
 
-export default function NavigationDashBoard() {
+export default function NavigationDashBoard({ setVueActuelle }) {
 
     const { data, isPending } = useQuery({
         queryKey: ["profil_utilisateur"],
@@ -19,13 +19,14 @@ export default function NavigationDashBoard() {
     
         <div className="navigation-dashboard">
 
-            <BarreRecherche />
+            <BarreRecherche setVueActuelle={setVueActuelle}/>
 
             {isPending ? 
                 <Spinner /> 
             : data && 
                 <MiniMenuProfil profil={data}/>
             }
+            
         </div>
     
     </>

@@ -16,6 +16,7 @@
 .dashboard-top-part {
     display: flex;
     flex-direction: row;
+    min-height: 90vh;
 }
 
 .dashboard-main-content {
