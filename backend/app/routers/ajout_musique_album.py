@@ -6,8 +6,6 @@ from mutagen.mp3 import MP3
 
 router = APIRouter()
 
-os.makedirs("/home/mint/Desktop/School/INF6150/inf6150-projet/ressources_bd/fichiers_mp3", exist_ok=True)
-
 EXTENSIONS_PERMISES = {".mp3"}     # Grosse sécurité
 
 @router.post("/ajouter-musique")

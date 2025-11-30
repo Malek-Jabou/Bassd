@@ -7,7 +7,7 @@ from fastapi.staticfiles import StaticFiles
 from app.routers import (adhesion, ajouter_musique_liste, authentification, 
                         liste_musique, modification_profil, modifier_liste_lecture, 
                         retirer_musique_liste, telechargement_musique, utilisateur_courant,
-                        album)
+                        album, ajout_musique_album, artiste)
 
 from app.bd.connection import obtenir_connexion_bd
 from redis import Redis
