@@ -5,8 +5,8 @@ import Accueil from './pages/accueil/Accueil.jsx';
 import Authentification from './pages/authentification/Authentification';
 import Adhesion from './pages/adhesion/Adhesion';
 import Profil from "./pages/profil/Profil";
-import ModifierProfil from "./pages/modifier_profil/ModifierProfil.jsx";
-import CreerListeLecture from "./pages/creer_liste_lecture/CreerListeLecture.jsx"
+import ModifierProfilWrapper from "./pages/modifier_profil/ModifierProfilWrapper.jsx";
+import CreerListeLecture from "./pages/creer_liste_lecture/CreerListeLecture.jsx";
 import ModifierInfoListe from "./pages/modifier_info_liste/ModifierInfoListe";
 import Confirmation from './pages/confirmation/Confirmation';
 import Lecteur from './pages/lecteur/Lecteur';
@@ -16,9 +16,8 @@ import ArtistePageWrapper from "./pages/artiste/ArtistePageWrapper";
 import 'bootstrap-icons/font/bootstrap-icons.css';
 
 function AlbumPageWrapper() {
-  const { idAlbum } = useParams();
-
-  return <Album idAlbum={parseInt(idAlbum, 10)} />;
+    const { idAlbum } = useParams();
+    return <Album idAlbum={parseInt(idAlbum, 10)} />;
 }
 
 function App() {
@@ -31,7 +30,7 @@ function App() {
                 <Route path="/adhesion/confirmer" element={<Confirmation />} />
                 <Route path="/adhesion" element={<Adhesion />} />
                 <Route path="/profil" element={<Profil />} />
-                <Route path="/modifier_profil" element={<ModifierProfil />} />
+                <Route path="/modifier_profil" element={<ModifierProfilWrapper />} />
                 <Route path="/modifier_info_liste/:idListe" element={<ModifierInfoListe />} />
                 <Route path="/creer_liste" element={<CreerListeLecture />} />
                 <Route path="/playlists" element={<Playlist />} />
@@ -42,4 +41,4 @@ function App() {
     );
 }
 
-export default App
+export default App;
