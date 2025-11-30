@@ -52,34 +52,7 @@ export default function ModifierProfil() {
     return false;
   }
   
-  async function supprimerListe() {
-    const reponse = await fetch("http://localhost:8000/liste/supprimer_liste/",{
-      method: "POST",
-      credentials: "include",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({ 
-        id: idListe,
-      }),
-    });
-    const donnees = await reponse.json();
-    if (!donnees.ok) {
-        setMessageErreur(donnees.message);
-        return;
-    } else {
-        const conteneurMessage = document.getElementById('conteneur-erreur');
-        conteneurMessage.classList.remove('text-danger');
-        conteneurMessage.classList.add("text-success");
-        setMessageErreur(donnees.message);
-        
-        // TODO Naviguer à la pages des listes ou home
-        setTimeout(() => {
-          const url = "/playlists"
-          navigate(url);
-        }, 2000);
-    }
-  }
+  
 
   async function modifierInfoListe() {
     const reponse = await fetch("http://localhost:8000/liste/modifier_liste/",{
