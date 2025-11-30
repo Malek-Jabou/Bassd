@@ -6,7 +6,6 @@ import Authentification from './pages/authentification/Authentification';
 import Adhesion from './pages/adhesion/Adhesion';
 import Profil from "./pages/profil/Profil";
 import ModifierProfil from "./pages/modifier_profil/ModifierProfil.jsx";
-import CreerListeLecture from "./pages/creer_liste_lecture/CreerListeLecture.jsx"
 import ModifierInfoListe from "./pages/modifier_info_liste/ModifierInfoListe";
 import AjoutMusiqueArtiste from "./pages/ajouter_musique_page_artiste/AjoutMusiqueArtiste.jsx";
 import Confirmation from './pages/confirmation/Confirmation';
@@ -33,7 +32,6 @@ function App() {
                 <Route path="/profil" element={<Profil />} />
                 <Route path="/modifier_profil" element={<ModifierProfil />} />
                 <Route path="/modifier_info_liste/:idListe" element={<ModifierInfoListe />} />
-                <Route path="/creer_liste" element={<CreerListeLecture />} />
                 <Route path="/playlists" element={<Playlist />} />
                 <Route path="/album/:idAlbum" element={<AlbumPageWrapper />} />
                 <Route path="/ajout_musique_artiste" element={<AjoutMusiqueArtiste />} />

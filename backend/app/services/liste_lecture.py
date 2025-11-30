@@ -4,7 +4,6 @@ class ListeLecture:
     URL_FICHIER_PNG = "http://localhost:8000/fichiers_png/"
 
     def __init__(self, id_liste=-1, nom_liste="", description="", chemin_image="", musiques=None):
-        print(chemin_image)
         self.id_liste = id_liste
         self.nom_liste = nom_liste
         self.description = description

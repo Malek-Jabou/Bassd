@@ -1,16 +1,17 @@
-import { useEffect, useState } from "react";
-import MenuNavigation from "../../components/MenuNavigation";
-import Joueur_musique from "../../components/controles/Joueur_musique";
-import "./Playlists.css";
-
 import { useQuery } from "@tanstack/react-query";
 import { recupererListeComplete, recupererMetadonneesListe } from "../../api/liste_lecture";
+import { useEffect, useState } from "react";
 import { MOCK_METADONNEES, MOCK_PLAYLIST_COMPLETE, MOCK_PLAYLIST_CHILL } from "../../mocks/playliste_mock";
 
+import NavigationDashBoard from "./NavigationDashboard";
+import Joueur_musique from "../../components/controles/Joueur_musique";
 import PlaylistSidebar from "./PlaylistSidebar";
 import PlaylistContent from "./PlaylistContent";
+import ResultatsRecherche from "./ResultatsRecherche";
+import "./Playlists.css";
 
 export default function Playlist() {
+
     const mockMode = false;
 
     const [selectedPlaylistId, setSelectedPlaylistId] = useState(null);
@@ -151,54 +152,76 @@ export default function Playlist() {
         setLastPlayedPlaylistId(selectedPlaylist.id_liste);
     }
 
+
+    // États possible de la vue principale du dashboard
+    // Pour l'instant seulement playlist et search
+    const [vueActuelle, setVueActuelle] = useState("playlist");
+
+    const composantesVuePrincipale = {
+        playlist: 
+            <PlaylistContent
+                playlists={playlists}
+                selectedPlaylist={selectedPlaylist}
+                selectedTrackId={selectedTrackId}
+                isPlaying={isPlaying}
+                handlePlayPlaylist={handlePlayPlaylist}
+                handleSort={handleSort}
+                isShuffled={isShuffled}
+                handleShuffle={handleShuffle}
+                sortBy={sortBy}
+                sortOrder={sortOrder}
+                displayedTracks={getSortedTracks(selectedPlaylist?.musiques)}
+                handlePlayTrack={handlePlayTrack}
+                queue={queue}
+                setQueue={setQueue}
+                setSelectedTrackId={setSelectedTrackId}
+                setMusicListIndex={setMusicListIndex}
+            />,
+        search: 
+            <ResultatsRecherche />,
+    };
+
     return (
-        <div className="playlist-page">
-            <MenuNavigation />
+        <div className="dashboard">
 
-            <div className="playlist-layout">
+            <div className="dashboard-top-part">
+                <div className="dashboard-sidebar">
+                    <PlaylistSidebar
+                        playlists={playlists}
+                        selectedPlaylistId={selectedPlaylistId}
+                        setSelectedPlaylistId={setSelectedPlaylistId}
+                        onSelectPlaylist={handleSelectPlaylist}
+                        setVueActuelle={setVueActuelle}
+                    />
+                </div>
 
-                <PlaylistSidebar
-                    playlists={playlists}
-                    selectedPlaylistId={selectedPlaylistId}
-                    onSelectPlaylist={handleSelectPlaylist}
-                />
+                <div className="dashboard-main-content">
 
-                <PlaylistContent
-                    playlists={playlists}
-                    selectedPlaylist={selectedPlaylist}
-                    selectedTrackId={selectedTrackId}
-                    isPlaying={isPlaying}
-                    handlePlayPlaylist={handlePlayPlaylist}
-                    handleSort={handleSort}
-                    isShuffled={isShuffled}
-                    handleShuffle={handleShuffle}
-                    sortBy={sortBy}
-                    sortOrder={sortOrder}
-                    displayedTracks={getSortedTracks(selectedPlaylist?.musiques)}
-                    handlePlayTrack={handlePlayTrack}
-                    queue={queue}
-                    setQueue={setQueue}
-                    setSelectedTrackId={setSelectedTrackId}
-                    setMusicListIndex={setMusicListIndex}
-                />
+                    <NavigationDashBoard setVueActuelle={setVueActuelle}/>
+
+                    {composantesVuePrincipale[vueActuelle]}
+                </div>
             </div>
-
-            {selectedPlaylist && (
-                <Joueur_musique
-                    listeEcoutee={queue}
-                    indiceChansonJouee={0}
-                    isShuffled={isShuffled}
-                    handleShuffle={handleShuffle}
-                    onNextTrack={(id, idx) => {
-                        setSelectedTrackId(id);
-                        setMusicListIndex(idx);
-                    }}
-                    onPrevTrack={(id, idx) => {
-                        setSelectedTrackId(id);
-                        setMusicListIndex(idx);
-                    }}
-                />
-            )}
+            
+            <div className="dashboard-bottom-part">
+                {selectedPlaylist && (
+                    <Joueur_musique
+                        listeEcoutee={queue}
+                        indiceChansonJouee={0}
+                        isShuffled={isShuffled}
+                        handleShuffle={handleShuffle}
+                        onNextTrack={(id, idx) => {
+                            setSelectedTrackId(id);
+                            setMusicListIndex(idx);
+                        }}
+                        onPrevTrack={(id, idx) => {
+                            setSelectedTrackId(id);
+                            setMusicListIndex(idx);
+                        }}
+                    />
+                )}
+            </div>
+  
         </div>
     );
 }

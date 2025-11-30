@@ -1,10 +1,11 @@
-import { Link } from "react-router-dom";
-import { use, useState } from "react";
-
 import BoutonPartagerListe from "../../components/BoutonPartagerListe";
 import BoutonQueue from "../../components/BoutonQueue";
 import BoutonVoirPlus from "./BoutonVoirPlus";
 import ModalAjoutVersPlaylist from "./ModalAjoutVersPlaylist";
+import "./PlaylistContent.css";
+
+import { Link } from "react-router-dom";
+import { useState } from "react";
 
 export default function PlaylistContent({
     playlists,
@@ -41,7 +42,7 @@ export default function PlaylistContent({
     }
 
     return (
-        <main className="playlist-main">
+        <main className="playlist-main overflow-y-auto">
             <header className="playlist-header">
                 
                 <div className="playlist-cover-wrapper">
