@@ -1,4 +1,5 @@
 import { use, useState, useEffect } from "react";
+import { Modal } from "bootstrap";
 import MenuNavigation from "../../components/MenuNavigation";
 import "./CreationAlbum.css";
 import imageDefault from "../../assets/ImagePlaylistDefaut.png"
@@ -69,6 +70,7 @@ export default function CreerAlbum() {
 
   function ajouterMusiqueAlbum() {
     if (erreurTitreMusique || erreurAnneeMusique || erreurFichierMusique) return;
+    if (!titreMusique || !anneeMusique) return;
     const chanson = {
         titre: titreMusique,
         artiste: "TODO",
@@ -76,7 +78,11 @@ export default function CreerAlbum() {
         duree: dureeMusique,
         cheminMusique: cheminFichierMusique 
     };
-    ajouterChanson(chanson);
+    const modalEl = document.getElementById("staticBackdrop");
+    const modal = Modal.getInstance(modalEl);
+    console.log(modal)
+    if (modal) modal.hide();
+    // ajouterChanson(chanson);
   }
 
   function handleFichierMusique(e) {
@@ -199,9 +205,10 @@ export default function CreerAlbum() {
               <ul className="tracks-list list-unstyled .container-form-item">
                 {listeMusique.length > 0 ? listeMusique.map((m, index) => 
                 <li key={index} className="track-item d-flex justify-content-between p-2 rounded mb-2">
-                  <div className="d-flex flex-row align-items-center">
+                  <div className="d-flex flex-row align-items-center gap-2">
                     <span className="track-title">{m.titre}</span>
-                    <span className="track-artist gris"> • {m.artiste}</span>
+                    <span className="track-artist gris">•</span>
+                    <span className="track-artist gris">{m.artiste}</span>
                   </div>
                   <div className="d-flex flex-row align-items-center gap-3">
                   <span className="track-duration"> {Math.floor(m.duree / 60)}:{(m.duree % 60) >= 10 ? m.duree % 60 : "0" + m.duree % 60 }</span>
@@ -277,7 +284,7 @@ export default function CreerAlbum() {
           </div>
             <div className="modal-footer">
               <button type="button" className="btn btn-danger" data-bs-dismiss="modal">Annuler</button>
-              <button type="button" className="btn" data-bs-dismiss="modal" onClick={ajouterMusiqueAlbum} disabled={!dureeMusique}>Ajouter la chanson</button>
+              <button type="button" className="btn"  onClick={ajouterMusiqueAlbum} disabled={!dureeMusique}>Ajouter la chanson</button>
             </div>
           </div>
         </div>
