@@ -1,0 +1,321 @@
+/* ===== CONTENU PRINCIPAL ===== */
+
+.playlist-main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    padding: 4rem 3rem 70px 2.5rem;
+}
+
+/* En-tête de la playlist */
+.playlist-header {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid #181c27;
+    margin-bottom: 1rem;
+}
+
+.playlist-cover-wrapper {
+    width: 160px;
+    height: 160px;
+    border-radius: 20px;
+    overflow: hidden;
+    background: radial-gradient(circle at 30% 20%, #3b3f52, #10131a);
+    flex-shrink: 0;
+}
+
+.playlist-cover-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.playlist-cover-fallback {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 3rem;
+    color: var(--accent);
+}
+
+.playlist-header-texts {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    align-items: flex-start;
+    text-align: left;
+}
+
+.playlist-header-label {
+    text-transform: uppercase;
+    font-size: 0.75rem;
+    letter-spacing: 0.16em;
+    color: #9ea3b3;
+}
+
+.playlist-header-title {
+    font-size: clamp(2rem, 3vw, 2.8rem);
+    margin: 0;
+    text-align: left;
+}
+
+.playlist-header-description {
+    margin: 0.3rem 0 0.4rem;
+    color: #c1c4d3;
+    max-width: 40rem;
+    font-size: 0.95rem;
+    text-align: left;
+}
+
+.playlist-header-meta {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    margin-top: 0.4rem;
+    font-size: 0.9rem;
+    color: #a1a5b5;
+}
+
+.playlist-header-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+    margin-left: 0.5rem;
+}
+
+.playlist-action-btn {
+    width: 36px;
+    height: 36px;
+    border: 1px solid #2a3040;
+    background: transparent;
+    color: #9ea3b3;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 6px;
+    transition: all 0.2s ease;
+    font-size: 1.1rem;
+    position: relative;
+}
+
+.playlist-action-btn:hover {
+    background: rgba(255, 255, 255, 0.06);
+    color: #f2f2f2;
+    border-color: #3a4050;
+}
+
+.playlist-action-btn--active {
+    color: var(--accent);
+    border-color: var(--accent);
+    background: rgba(214, 213, 168, 0.1);
+}
+
+/* Menu déroulant de tri */
+.sort-menu {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    margin-top: 0.5rem;
+    background: #1a1f2a;
+    border: 1px solid #2a3040;
+    border-radius: 8px;
+    padding: 0.4rem;
+    min-width: 200px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+    z-index: 50;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.2s ease, visibility 0.2s ease;
+    pointer-events: none;
+}
+
+.playlist-action-btn:hover .sort-menu,
+.sort-menu:hover {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+}
+
+.sort-menu-item {
+    padding: 0.7rem 0.9rem;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    color: #d0d4e0;
+    transition: background 0.15s ease;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.sort-menu-item:hover {
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.sort-menu-item--active {
+    color: var(--accent);
+}
+
+.sort-menu-checkmark {
+    margin-left: 0.5rem;
+    font-size: 0.85rem;
+}
+
+.playlist-play-button {
+    width: 56px;
+    height: 56px;
+    border-radius: 999px;
+    border: none;
+    background: var(--accent);
+    color: #111111;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    transition: all 0.2s ease;
+    box-shadow: 0 4px 12px rgba(214, 213, 168, 0.3);
+}
+
+.playlist-play-button:hover {
+    transform: scale(1.05);
+    box-shadow: 0 6px 16px rgba(214, 213, 168, 0.4);
+}
+
+/* ===== PISTES ===== */
+
+.playlist-tracks {
+    margin-top: 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+}
+
+.tracks-header-row {
+    display: flex;
+    gap: 0.5rem;
+    padding: 0.4rem 0.6rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: #83889a;
+    border-bottom: 1px solid #181c27;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    color: #b2b6c6;
+    font-size: 0.85rem;
+}
+
+.tracks-col-more-header {
+    text-align: center;
+}
+
+.tracks-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.tracks-row {
+    display: flex;
+    padding: 0.5rem 0.6rem;
+    align-items: center;
+    font-size: 0.9rem;
+    gap: 0.5rem;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: background 0.12s ease, transform 0.05s;
+    position: relative;
+}
+
+.tracks-row:hover {
+    background: rgba(255, 255, 255, 0.03);
+}
+
+.tracks-row--current {
+    background: rgba(214, 213, 168, 0.14);
+}
+
+.tracks-col-number {
+    flex: 0 0 5%;    /* or whatever percentage you want */
+    text-align: right;
+    color: #8b90a0;
+    font-size: 0.85rem;
+}
+
+.tracks-col-title {
+    flex: 0 0 35%;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.tracks-col-artist {
+    flex: 0 0 20%;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    color: #b2b6c6;
+    font-size: 0.85rem;
+}
+
+.tracks-col-album {
+    flex: 0 0 20%;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    color: #b2b6c6;
+    font-size: 0.85rem;
+}
+
+.tracks-col-album-text {
+    color: #b2b6c6;
+}
+
+.tracks-col-album-text:hover {
+    color: #ffffff;
+}
+
+.tracks-col-duration {
+    flex: 0 0 10%;
+    font-size: 0.85rem;
+    text-align: right;
+    color: #b2b6c6;
+}
+
+.tracks-col-more-btn {
+    flex: 0 0 5%;
+    border: none;
+    background: transparent;
+    color: #aaaec0;
+    cursor: pointer;
+    font-size: 1.1rem;
+    padding: 0;
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 4px;
+    transition: all 0.2s ease;
+}
+
+
+.tracks-col-more-btn:hover {
+    color: #f4f4f4;
+    background: rgba(255, 255, 255, 0.06);
+}
+
+/* État vide */
+.playlist-empty-state {
+    margin-top: 3rem;
+    font-size: 0.95rem;
+    color: #9ea3b3;
+}
