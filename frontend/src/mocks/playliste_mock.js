@@ -115,11 +115,122 @@ musiques: [
   ]
 };
 
+export const MOCK_PLAYLIST_CHILL = {
+  id_liste: 2,
+  nom_liste: "Chill Vibes",
+  description_liste: "Playlist relax pour se détendre",
+  chemin_image: "/images/listes/chill.jpg",
+  musiques: [
+    {
+      id_musique: 201,
+      id_artiste: 12,
+      nom_artiste: "Artiste 12",
+      titre: "Waves",
+      duree: 230,
+      date_publication: "2021-04-12",
+      paroles: "Feel the waves washing over...",
+      chemin_fichier: "/musique/201.mp3",
+      id_album: 201,
+      nom_album: "Ocean Dreams"
+    },
+    {
+      id_musique: 212,
+      id_artiste: 13,
+      nom_artiste: "Artiste 13",
+      titre: "Moonlight Drive",
+      duree: 205,
+      date_publication: "2022-01-17",
+      paroles: null,
+      chemin_fichier: "/musique/212.mp3",
+      id_album: 202,
+      nom_album: "Night Roads"
+    },
+    {
+      id_musique: 223,
+      id_artiste: 14,
+      nom_artiste: "Artiste 14",
+      titre: "Soft Breeze",
+      duree: 190,
+      date_publication: "2020-09-09",
+      paroles: "The breeze whispers quietly...",
+      chemin_fichier: "/musique/223.mp3",
+      id_album: 203,
+      nom_album: "Calm Day"
+    },
+    {
+      id_musique: 234,
+      id_artiste: 15,
+      nom_artiste: "Artiste 15",
+      titre: "Dusk Colors",
+      duree: 240,
+      date_publication: "2018-11-21",
+      paroles: null,
+      chemin_fichier: "/musique/234.mp3",
+      id_album: 204,
+      nom_album: "Sunset Palette"
+    },
+    {
+      id_musique: 245,
+      id_artiste: 16,
+      nom_artiste: "Artiste 16",
+      titre: "Floating",
+      duree: 215,
+      date_publication: "2019-03-14",
+      paroles: "Drifting above the clouds...",
+      chemin_fichier: "/musique/245.mp3",
+      id_album: 205,
+      nom_album: "Skybound"
+    },
+    {
+      id_musique: 256,
+      id_artiste: 17,
+      nom_artiste: "Artiste 17",
+      titre: "Echoes",
+      duree: 188,
+      date_publication: "2021-06-30",
+      paroles: null,
+      chemin_fichier: "/musique/256.mp3",
+      id_album: 206,
+      nom_album: "Canyon"
+    },
+    {
+      id_musique: 267,
+      id_artiste: 18,
+      nom_artiste: "Artiste 18",
+      titre: "Daydreaming",
+      duree: 210,
+      date_publication: "2020-10-28",
+      paroles: "Lose yourself in a daydream...",
+      chemin_fichier: "/musique/267.mp3",
+      id_album: 207,
+      nom_album: "Dreamscapes"
+    },
+    {
+      id_musique: 278,
+      id_artiste: 19,
+      nom_artiste: "Artiste 19",
+      titre: "Snowfall",
+      duree: 199,
+      date_publication: "2017-12-15",
+      paroles: null,
+      chemin_fichier: "/musique/278.mp3",
+      id_album: 208,
+      nom_album: "Winter"
+    }
+  ]
+};
+
+
 
 export const MOCK_METADONNEES = [
   {
     id_liste: 1,
     nom_liste: "Mes Favoris",
     chemin_image: "/images/listes/favoris.jpg"
+  },
+  {
+    id_liste: 2,
+    nom_liste: "Chill Vibes",
+    chemin_image: "/images/listes/chill.jpg"
   }
 ];

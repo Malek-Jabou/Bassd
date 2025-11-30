@@ -1,4 +1,4 @@
-import { useState, useRef, useEffect, use } from "react";
+import { useState, useRef, useEffect } from "react";
 import Controles_vitesse from "./Controles_vitesse";
 import Barre_progression from "./Barre_progression";
 import Boutton_play_pause from "./Boutton_play_pause";
@@ -6,9 +6,10 @@ import BoutonBoucler from "./BoutonBoucler";
 import BoutonTelecharger from "./BoutonTelecharger";
 import BoutonSuivant from "./BoutonSuivant";
 import BoutonPrecedent from "./BoutonPrecendent";
+import BoutonShuffle from "./BoutonShuffle";
 import "./Joueur_musique.css";
 
-export default function Joueur_musique({ listeEcoutee, indiceChansonJouee, onNextTrack }) {
+export default function Joueur_musique({ listeEcoutee, indiceChansonJouee, onNextTrack, onPrevTrack, isShuffled, handleShuffle }) {
 
   const ModesBouclage = ["desactive", "liste", "musique"];
 
@@ -89,7 +90,6 @@ export default function Joueur_musique({ listeEcoutee, indiceChansonJouee, onNex
     }
   };
 
-
   const handleNext = () => {
     let suivant = null;
 
@@ -139,10 +139,8 @@ export default function Joueur_musique({ listeEcoutee, indiceChansonJouee, onNex
     }
 };
 
-
   return (
     <div className="conteneur-lecteur">
-
       <div className="conteneur-gauche-lecteur">
         <span>Détails chanson</span>
       </div>
@@ -163,6 +161,7 @@ export default function Joueur_musique({ listeEcoutee, indiceChansonJouee, onNex
 
 
         <div className="haut-barre-progression">
+          <BoutonShuffle isShuffled={isShuffled} handleShuffle={handleShuffle}/>
           <BoutonPrecedent onClick={handlePrev} />
           <Boutton_play_pause isPlaying={isPlaying} setIsPlaying={setIsPlaying} />
           <BoutonSuivant onClick={handleNext} />
@@ -179,11 +178,6 @@ export default function Joueur_musique({ listeEcoutee, indiceChansonJouee, onNex
         <BoutonTelecharger id_musique={1}></BoutonTelecharger>
 
       </div>
-
-
-
-
-
 
       <audio
         ref={audioRef}

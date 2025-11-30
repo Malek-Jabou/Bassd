@@ -43,7 +43,7 @@
   flex-direction: row;
   align-items: center;
   justify-content: center;
-  gap: 1rem;
+  gap: 0.7rem;
 }
 
 .conteneur-barre-progression {
