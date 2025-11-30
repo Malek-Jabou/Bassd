@@ -1,0 +1,125 @@
+/* ===== BARRE LATÉRALE (SIDEBAR) ===== */
+
+.playlist-sidebar-divider {
+    margin: 0;
+    padding-bottom: 1rem;
+    border-top: 1px solid #76798a;
+    opacity: 1;
+}
+
+.playlist-sidebar-title {
+    font-size: 0.9rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-align: left;
+    padding-bottom: 1rem;
+    margin: 0;
+    color: #9ea3b3;
+}
+
+.playlist-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.playlist-item {
+    display: flex;;
+    align-items: center;
+    border-radius: 6px;
+    padding: 0.6rem 0 0.6rem 0;
+    cursor: pointer;
+    transition: background 0.15s ease, transform 0.05s;
+    gap: 0.6rem;
+}
+
+.playlist-item:hover {
+    background: rgba(255, 255, 255, 0.04);
+}
+
+.playlist-item--active {
+    background: rgba(214, 213, 168, 0.16);
+    transform: translateX(2px);
+}
+
+.playlist-item-icon {
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    overflow: hidden;
+    background: #11131a;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.playlist-item-thumb {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.playlist-disc {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    border: 2px solid #999;
+    box-shadow: 0 0 0 2px #222;
+}
+
+.playlist-item-text {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.playlist-item-name {
+    font-size: 0.95rem;
+    font-weight: 500;
+    display: flex;
+    align-items: baseline;
+    overflow: hidden;
+    flex: 1;
+    min-width: 0;
+}
+
+.playlist-item-name-main {
+    white-space: nowrap;
+    display: inline-block;
+    position: relative;
+}
+
+/* Animation de défilement au survol */
+.playlist-item:hover .playlist-item-name-main {
+    animation: scroll-text-rtl 4s linear infinite;
+}
+
+@keyframes scroll-text-rtl {
+    0% {
+        transform: translateX(0);
+    }
+    50% {
+        transform: translateX(calc(-100% + 120px));
+    }
+    100% {
+        transform: translateX(0);
+    }
+}
+
+.playlist-item-meta {
+    font-size: 0.8rem;
+    color: #8b90a0;
+    white-space: nowrap;
+}
+
+@media (max-width: 900px) {
+    .playlist-sidebar {
+        display: none;
+    }
+
+}
