@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { use, useState, useEffect } from "react";
 import MenuNavigation from "../../components/MenuNavigation";
 import "./CreationAlbum.css";
 import imageDefault from "../../assets/ImagePlaylistDefaut.png"
@@ -23,11 +23,30 @@ export default function CreerAlbum() {
   }
 ];
 
-  const [fichierImage, setfichierImage] = useState(null);
+  const [dureeMusique, setDureeMusique] = useState(null);
+
+  const [fichierMusique, setFichierMusique] = useState(null)
+
   const [lienImage, setLienImage] = useState(imageDefault);
   const [estChange, setEstChange] = useState(false);
   const [typeAlbum, setTypeAlbum] = useState("select");
+  const [anneeAlbum, setAnneeAlbum] = useState("")
   const [listeMusique, setListeMusique] = useState(mockListe);
+  const [titreAlbum, setTitreAlbum] = useState("");
+  const [listeArtistes, setListeArtistes] = useState([]);
+  const [titreMusique, setTitreMusique] = useState("");
+  const [artisteMusique, setArtisteMusique] = useState("");
+  const [anneeMusique, setAnneeMusique] = useState("");
+  const [paroleMusique, setParoleMusique] = useState("");
+  const [cheminFichierMusique, setCheminFichierMusique] = useState(null);
+
+  const [erreurTitreAlbum, setErreurTitreAlbum] = useState("");
+  const [erreurAnneeAlbum, setErreurAnneeAlbum] = useState("");
+
+  const [erreurArtisteMusique, setErreurArtisteMusique] = useState("");
+  const [erreurTitreMusique, setErreurTitreMusique] = useState("");
+  const [erreurAnneeMusique, setErreurAnneeMusique] = useState("");
+  const [erreurFichierMusique, setErreurFichierMusique] = useState("");
 
   function modifierFichierImage() {
     const fichier = event.target.files[0];
@@ -38,6 +57,79 @@ export default function CreerAlbum() {
       setEstChange(true);
     }
   }
+
+  function retirerChanson(index) {
+    setListeMusique(prev => prev.filter((_, i) => i !== index));
+  }
+
+  function ajouterChanson(nouvelleChanson) {
+    setListeMusique(prev => [...prev, nouvelleChanson]);
+  }
+
+
+  function ajouterMusiqueAlbum() {
+    if (erreurTitreMusique || erreurAnneeMusique || erreurFichierMusique) return;
+    const chanson = {
+        titre: titreMusique,
+        artiste: "TODO",
+        paroles: paroleMusique,
+        duree: dureeMusique,
+        cheminMusique: cheminFichierMusique 
+    };
+    ajouterChanson(chanson);
+  }
+
+  function handleFichierMusique(e) {
+    const fichier = e.target.files[0];
+    if (fichier) {
+        const urlTemp = URL.createObjectURL(fichier);
+        setFichierMusique(fichier);
+        setCheminFichierMusique(urlTemp);
+        setErreurFichierMusique("");
+        const audio = new Audio(urlTemp);
+        audio.addEventListener("loadedmetadata", () => {
+            setDureeMusique(Math.floor(audio.duration)); 
+        });
+    } else {
+        setErreurFichierMusique("Veuillez fournir un fichier audio valide")
+    }
+  }
+
+  function validerAnnee(valeur) {
+    console.log(listeArtistes)
+    if (!valeur) return "L'année est obligatoire."
+    const annee = Number(valeur);
+    const anneeActuelle = new Date().getFullYear();
+    if (!valeur.trim()) return "L'année est obligatoire.";
+    if (isNaN(annee)) return "Veuillez entrer un nombre.";
+    if (!Number.isInteger(annee)) return "L'année doit être un entier.";
+    if (annee > anneeActuelle) return `L'année ne peut être supérieur à ${anneeActuelle}.`;
+    return "";
+  } 
+
+  function validerChampsPlein(valeur) {
+    if (!valeur || !valeur.trim()) return "Le champs est obligatoire."
+  }
+
+  function validerArtiste(artiste) {
+    const a = artiste.toLowerCase().trim();
+    if (listeArtistes.includes(a)) return "";
+    return "L'artiste n'est pas connu de notre système";
+  }
+
+
+  useEffect(() => {
+    // Fetch l`ensemble des artistes pour la vérification
+    fetch("http://localhost:8000/artiste/obtenir_tous/")
+      .then((resultat) => {
+        if (!resultat.ok) throw new Error("Erreur lors de la récupération");
+        return resultat.json();
+      })
+      .then((donnees) => setListeArtistes(donnees.artistes))
+      .catch((err) => console.error(err));
+  }, [])
+
+
   return (
     <div className="creation-album-page flex-column">
       <MenuNavigation />
@@ -47,14 +139,30 @@ export default function CreerAlbum() {
             <div className="d-flex flex-column align-items-center gap-2">
               <h2 className="fs-2 gris">Cr&eacute;er un nouvel album</h2>
             </div>
-            <h2 className="fs-4 gris">Information général</h2>
+            <h2 className="fs-4 gris">Information générale</h2>
             <div className="d-flex flex-column m-2 justify-content-center container-form-item">
               <label className="gris text-start" htmlFor="identifiant">Titre de l'album</label>
-              <input className="form-control rounded" type="text" id="identifiant" />
+              <input className={`form-control rounded ${(titreAlbum === "") ? "" : erreurTitreAlbum ? "is-invalid" : "is-valid"}`} type="text" id="identifiant" onChange={(e) => {
+                    setTitreAlbum(e.target.value);
+                    setErreurTitreAlbum(validerChampsPlein(e.target.value));
+                }} />
+              {erreurTitreAlbum && (
+                <div className="invalid-feedback">{erreurTitreAlbum}</div>
+              )}
+            </div>
+            <div className="d-flex flex-column m-2 justify-content-center container-form-item">
+              <label className="gris text-start" htmlFor="anneeAlbum">Année publication de l'album</label>
+              <input className={`form-control rounded ${(anneeAlbum === "") ? "" : erreurAnneeAlbum ? "is-invalid" : "is-valid"}`} type="text" id="anneeAlbum" onChange={(e) => {
+                        setAnneeAlbum(e.target.value);
+                        setErreurAnneeAlbum(validerAnnee(e.target.value));
+              }}/>
+              {erreurAnneeAlbum && (
+                <div className="invalid-feedback">{erreurAnneeAlbum}</div>
+              )}
             </div>
             <div className="d-flex flex-column container-form-item">
               <fieldset className="d-flex">
-                <select id="visibilite" className="form-select" defaultValue={"select"} value={typeAlbum} onChange={(e) => setTypeAlbum(e.target.value)}>
+                <select id="visibilite" className="form-select" value={typeAlbum} onChange={(e) => setTypeAlbum(e.target.value)}>
                   <option value="select"> S&eacute;lectionner un type d'album</option>
                   <option value="single">Single</option>
                   <option value="microalbum">Microalbum</option>
@@ -81,7 +189,7 @@ export default function CreerAlbum() {
             <div className="container-form-item">
               <h2 className="fs-4 gris">Contenu de l'album</h2>
               <div className="d-flex">
-                <div className="text-align-center bouton-ajouter-chanson d-flex flex-row align-items-center gap-2">
+                <div className="text-align-center bouton-ajouter-chanson d-flex flex-row align-items-center gap-2" data-bs-toggle="modal" data-bs-target="#staticBackdrop">
                   <i className="bi bi-plus" style={{fontSize: "2rem", color: "#C0C0C5"}}></i>
                   <div className="gris fw-bolder">Ajouter une chanson</div>
                 </div>
@@ -89,8 +197,8 @@ export default function CreerAlbum() {
             </div>
             <div className="container-form-item">
               <ul className="tracks-list list-unstyled .container-form-item">
-                {listeMusique.length > 0 ? listeMusique.map(m => 
-                <li className="track-item d-flex justify-content-between p-2 rounded mb-2">
+                {listeMusique.length > 0 ? listeMusique.map((m, index) => 
+                <li key={index} className="track-item d-flex justify-content-between p-2 rounded mb-2">
                   <div className="d-flex flex-row align-items-center">
                     <span className="track-title">{m.titre}</span>
                     <span className="track-artist gris"> • {m.artiste}</span>
@@ -98,8 +206,8 @@ export default function CreerAlbum() {
                   <div className="d-flex flex-row align-items-center gap-3">
                   <span className="track-duration"> {Math.floor(m.duree / 60)}:{(m.duree % 60) >= 10 ? m.duree % 60 : "0" + m.duree % 60 }</span>
                     <div className="text-align-center bouton-retirer-chanson d-flex flex-row align-items-center gap-2">
-                      <i className="bi bi-plus" style={{fontSize: "1.5rem", color: "#C0C0C5"}}></i>
-                      <div className="gris fw-bolder">Retirer la chanson</div>
+                      <i className="bi bi-dash" style={{fontSize: "1.5rem", color: "#C0C0C5"}}></i>
+                      <div className="gris fw-bolder" onClick={() => retirerChanson(index)}>Retirer la chanson</div>
                     </div>
                   </div>
                 </li>
@@ -112,6 +220,68 @@ export default function CreerAlbum() {
             </div>
           </div>
         </div>
+    <div className="modal fade" id="staticBackdrop" data-bs-backdrop="static" data-bs-keyboard="false" tabIndex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
+      <div className="modal-dialog">
+        <div className="modal-content">
+          <div className="modal-header">
+            <h5 className="modal-title" id="staticBackdropLabel">Ajouter un morceau</h5>
+          </div>
+          <div className="modal-body">
+            <div className="d-flex flex-column gap-2">
+              <div>
+                <label className="gris d-flex text-start" htmlFor="titre-morceau">Titre du morceau</label>
+                <input className={`form-control rounded ${(titreMusique === "") ? "" : erreurTitreMusique ? "is-invalid" : "is-valid"}`} type="text" id="titre-morceau" onChange={(e) => {
+                    setTitreMusique(e.target.value);
+                    setErreurTitreMusique(validerChampsPlein(e.target.value));
+                }} />
+                {erreurTitreMusique && (
+                    <div className="invalid-feedback">{erreurTitreMusique}</div>
+                )}
+              </div>
+              <div>
+                <label className="gris d-flex text-start" htmlFor="artiste-morceau">Artiste</label>
+                <input className={`form-control rounded ${(artisteMusique === "") ? "" : erreurArtisteMusique ? "is-invalid" : "is-valid"}`} type="text" id="artiste-morceau" onBlur={(e) => {
+                    setArtisteMusique(e.target.value);
+                    setErreurArtisteMusique(validerArtiste(e.target.value));
+                }} />
+                {erreurArtisteMusique && (
+                    <div className="invalid-feedback">{erreurArtisteMusique}</div>
+                )}
+              </div>              
+              <div>
+                <label className="gris d-flex text-start" htmlFor="annee">Année de publication</label>
+                <input className={`form-control rounded ${(anneeMusique === "") ? "" : erreurAnneeMusique ? "is-invalid" : "is-valid"}`} type="text" id="annee" onChange={(e) => {
+                        setAnneeMusique(e.target.value);
+                        setErreurAnneeMusique(validerAnnee(e.target.value));
+                }}/>
+                {erreurAnneeMusique && (
+                    <div className="invalid-feedback">{erreurAnneeMusique}</div>
+                )}
+              </div>
+              <div>
+                <label className="gris d-flex text-start" htmlFor="parole">Paroles</label>
+                <textarea className="form-control rounded" id="parole" onChange={(e) => setParoleMusique(e.target.value)}/>
+              </div>
+              <div>
+                <input
+                  type="file"
+                  accept="audio/*"
+                  onChange={(e) => {
+                    handleFichierMusique(e);
+                  }}
+                  className="form-control rounded"
+                />
+                <div className="invalid-feedback">{erreurFichierMusique}</div>
+              </div>
+            </div>
+          </div>
+            <div className="modal-footer">
+              <button type="button" className="btn btn-danger" data-bs-dismiss="modal">Annuler</button>
+              <button type="button" className="btn" data-bs-dismiss="modal" onClick={ajouterMusiqueAlbum} disabled={!dureeMusique}>Ajouter la chanson</button>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
   );
 }

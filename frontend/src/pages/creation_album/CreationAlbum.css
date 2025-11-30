@@ -80,23 +80,30 @@
 }
 
 .bouton-ajouter-chanson {
-  background-color: green;
-  border: solid black 1px;
+  border: 0;
   border-radius: 16px;
   padding: 0px 8px;
   transition: 250ms;
+  color: #C0C0C5;
+  background: rgba(62, 39, 82, 1);
+  display: flex;
+  transition: 0.2s;
+  align-items: center;
+  font-weight: bold;
+  cursor: pointer;
 }
 
 .bouton-ajouter-chanson:hover {
-  background-color: rgb(4, 107, 4);
+  background: rgb(83, 53, 110);
 }
 
 .bouton-retirer-chanson {
-  background-color: red;
+  background-color: rgba(62, 39, 82, 1);;
   border: solid black 1px;
   border-radius: 16px;
   padding: 0px 8px;
   transition: 250ms;
+  cursor: pointer;
 }
 
 .bouton-retirer-chanson:hover {
