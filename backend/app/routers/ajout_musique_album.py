@@ -1,14 +1,14 @@
 from fastapi import FastAPI, Request, Form, UploadFile, HTTPException, APIRouter
 import os
 import sqlite3
+from mutagen.mp3 import MP3
 
 
 router = APIRouter()
 
-os.makedirs("static/musiques", exist_ok=True)
+os.makedirs("/home/mint/Desktop/School/INF6150/inf6150-projet/ressources_bd/fichiers_mp3", exist_ok=True)
 
-EXTENSIONS_PERMISES = {".mp3", ".wav", ".flac", ".aac", ".ogg", ".m4a"}     # Grosse sécurité
-
+EXTENSIONS_PERMISES = {".mp3"}     # Grosse sécurité
 
 @router.post("/ajouter-musique")
 async def ajouter_musique(
@@ -16,14 +16,12 @@ async def ajouter_musique(
     id_artiste: int = Form(...),
     id_album: int = Form(...),
     titre: str = Form(...),
-    duree: int = Form(...),
     date_publication: str = Form(...),
     paroles: str = Form(None),
-    genres: str = Form(""),        
+    genres: str = Form(""),
     fichier: UploadFile = Form(...)
 ):
     try:
-        
         # on check l'extension
         ext = os.path.splitext(fichier.filename)[1].lower()
         if ext not in EXTENSIONS_PERMISES:
@@ -33,6 +31,13 @@ async def ajouter_musique(
         with open(file_path, "wb") as f:
             f.write(await fichier.read())
 
+        # extraction duree
+        try:
+            audio = MP3(file_path)
+            duree = int(audio.info.length)
+        except Exception:
+            raise HTTPException(status_code=400, detail="Erreur lors de la lecture de la durée du fichier MP3")
+        
         conn = request.app.state.bd
         cursor = conn.cursor()
 
@@ -50,7 +55,6 @@ async def ajouter_musique(
         """, (id_artiste, titre))
         id_musique = cursor.fetchone()[0]
 
-        # ajoute la liason album musique
         cursor.execute("""
             INSERT INTO albums_musiques(id_album, id_musique)
             VALUES (?, ?)
@@ -81,7 +85,12 @@ async def ajouter_musique(
 
         conn.commit()
 
-        return {"ok": True, "id_musique": id_musique, "message": "Musique ajoutée"}
+        return {
+            "ok": True,
+            "id_musique": id_musique,
+            "duree_detectee": duree,
+            "message": "Musique ajoutée"
+        }
 
     except Exception as e:
         raise HTTPException(status_code=500, detail=f"Erreur interne: {e}")

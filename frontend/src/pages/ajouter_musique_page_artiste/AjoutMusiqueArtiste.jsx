@@ -8,6 +8,9 @@ export default function AjoutMusiqueArtiste() {
   const [albumsDisponibles, setAlbumsDisponibles] = useState([]);
   const [fichier, setFichier] = useState(null);
   const [message, setMessage] = useState(null);
+  const [erreur, setErreur] = useState(null);
+
+
 
   useEffect(() => {
     async function fetchAlbums() {
@@ -51,7 +54,6 @@ export default function AjoutMusiqueArtiste() {
       formulaireData.append("id_artiste", 1);
       formulaireData.append("id_album", album);
       formulaireData.append("titre", titre);
-      formulaireData.append("duree", 100);
       formulaireData.append("date_publication", `${annee}-01-01`);
       formulaireData.append("paroles", "");
       formulaireData.append("genres", "");
@@ -68,7 +70,6 @@ export default function AjoutMusiqueArtiste() {
       setTitre("");
       setAlbum("");
       setAnnee("");
-      setDuree("");
       setFichier(null);
     } catch (error) {
       setErreur(error.message);
