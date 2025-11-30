@@ -1,6 +1,6 @@
 import "./BarreRecherche.css";
 
-export default function BarreRecherche() {
+export default function BarreRecherche({ setVueActuelle }) {
 
     return <>
 
@@ -13,7 +13,8 @@ export default function BarreRecherche() {
                 type="search" 
                 name="barre-recherche" 
                 placeholder="Cherchez-vous quelque chose ?" 
-                aria-label="Search" 
+                aria-label="Search"
+                onChange={() => setVueActuelle("search")}
             />
         </div>
 
