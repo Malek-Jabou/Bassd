@@ -1,6 +1,14 @@
+import "./PlaylistSidebar.css";
+import LogoBassd from "../../components/LogoBassd";
+
 export default function PlaylistSidebar({ playlists, selectedPlaylistId, onSelectPlaylist }) {
     return (
         <aside className="playlist-sidebar">
+
+            <LogoBassd />
+
+            <hr class="playlist-sidebar-divider" />
+            
             <h2 className="playlist-sidebar-title">Vos playlists</h2>
             <ul className="playlist-list">
                 {playlists.map(pl => (

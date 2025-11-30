@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import MenuNavigation from "../../components/MenuNavigation";
+import NavigationDashBoard from "./NavigationDashboard";
 import Joueur_musique from "../../components/controles/Joueur_musique";
 import "./Playlists.css";
 
@@ -152,53 +152,65 @@ export default function Playlist() {
     }
 
     return (
-        <div className="playlist-page">
-            <MenuNavigation />
+        <div className="dashboard">
 
-            <div className="playlist-layout">
+            <div className="dashboard-top-part">
+                <div className="dashboard-sidebar">
+                    <PlaylistSidebar
+                        playlists={playlists}
+                        selectedPlaylistId={selectedPlaylistId}
+                        onSelectPlaylist={handleSelectPlaylist}
+                    />
+                </div>
 
-                <PlaylistSidebar
-                    playlists={playlists}
-                    selectedPlaylistId={selectedPlaylistId}
-                    onSelectPlaylist={handleSelectPlaylist}
-                />
+                <div className="dashboard-main-content">
 
-                <PlaylistContent
-                    playlists={playlists}
-                    selectedPlaylist={selectedPlaylist}
-                    selectedTrackId={selectedTrackId}
-                    isPlaying={isPlaying}
-                    handlePlayPlaylist={handlePlayPlaylist}
-                    handleSort={handleSort}
-                    isShuffled={isShuffled}
-                    handleShuffle={handleShuffle}
-                    sortBy={sortBy}
-                    sortOrder={sortOrder}
-                    displayedTracks={getSortedTracks(selectedPlaylist?.musiques)}
-                    handlePlayTrack={handlePlayTrack}
-                    queue={queue}
-                    setQueue={setQueue}
-                    setSelectedTrackId={setSelectedTrackId}
-                    setMusicListIndex={setMusicListIndex}
-                />
+                    <div className="dashboard-nav">
+                        <NavigationDashBoard />
+                    </div>
+
+                    <div className="dashboard-appearing-component">
+                        <PlaylistContent
+                            playlists={playlists}
+                            selectedPlaylist={selectedPlaylist}
+                            selectedTrackId={selectedTrackId}
+                            isPlaying={isPlaying}
+                            handlePlayPlaylist={handlePlayPlaylist}
+                            handleSort={handleSort}
+                            isShuffled={isShuffled}
+                            handleShuffle={handleShuffle}
+                            sortBy={sortBy}
+                            sortOrder={sortOrder}
+                            displayedTracks={getSortedTracks(selectedPlaylist?.musiques)}
+                            handlePlayTrack={handlePlayTrack}
+                            queue={queue}
+                            setQueue={setQueue}
+                            setSelectedTrackId={setSelectedTrackId}
+                            setMusicListIndex={setMusicListIndex}
+                        />
+                    </div>
+                </div>
             </div>
-
-            {selectedPlaylist && (
-                <Joueur_musique
-                    listeEcoutee={queue}
-                    indiceChansonJouee={0}
-                    isShuffled={isShuffled}
-                    handleShuffle={handleShuffle}
-                    onNextTrack={(id, idx) => {
-                        setSelectedTrackId(id);
-                        setMusicListIndex(idx);
-                    }}
-                    onPrevTrack={(id, idx) => {
-                        setSelectedTrackId(id);
-                        setMusicListIndex(idx);
-                    }}
-                />
-            )}
+            
+            <div className="dashboard-bottom-part">
+                {selectedPlaylist && (
+                    <Joueur_musique
+                        listeEcoutee={queue}
+                        indiceChansonJouee={0}
+                        isShuffled={isShuffled}
+                        handleShuffle={handleShuffle}
+                        onNextTrack={(id, idx) => {
+                            setSelectedTrackId(id);
+                            setMusicListIndex(idx);
+                        }}
+                        onPrevTrack={(id, idx) => {
+                            setSelectedTrackId(id);
+                            setMusicListIndex(idx);
+                        }}
+                    />
+                )}
+            </div>
+  
         </div>
     );
 }

@@ -4,7 +4,7 @@
     --accent: #d6d5a8;
 }
 
-.playlist-page {
+.dashboard {
     min-height: 100vh;
     background: #0b0c12;
     color: var(--text-light);
@@ -13,223 +13,32 @@
     position: relative;
 }
 
-/* Mise en page principale */
-.playlist-layout {
+.dashboard-top-part {
     display: flex;
-    flex: 1;
-    box-sizing: border-box;
-    gap: 0;
-    align-items: stretch;
-    min-height: calc(100vh - 70px);
+    flex-direction: row;
 }
 
-/* ===== BARRE LATÉRALE (SIDEBAR) ===== */
+.dashboard-main-content {
+    width: 100%;
+}
 
-.playlist-sidebar {
+
+.dashboard-sidebar {
     width: 260px;
     flex-shrink: 0;
     border-right: 1px solid #1a1f2a;
-    padding: 3rem 1.5rem 1rem 1rem;
+    padding: 0rem 1.5rem 1rem 1rem;
     display: flex;
     flex-direction: column;
     justify-content: flex-start;
+    align-items: left;
     align-self: stretch;
     background: #05060a;
     position: relative;
 }
 
-.playlist-sidebar-title {
-    font-size: 0.9rem;
-    font-weight: 600;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: #9ea3b3;
-    margin-bottom: 1rem;
-    padding-left: 0.5rem;
-}
 
-.playlist-list {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-}
 
-/* Pousser le bloc utilisateur en bas de la colonne */
-.playlist-user {
-    margin-top: auto;
-    padding-top: 1rem;
-    border-top: 1px solid #191d26;
-    display: flex;
-    align-items: center;
-    gap: 0.8rem;
-    margin-left: -1.5rem;
-}
-
-.playlist-item {
-    display: flex;
-    align-items: center;
-    padding: 1rem 1rem;
-    border-radius: 999px;
-    cursor: pointer;
-    transition: background 0.15s ease, transform 0.05s;
-    gap: 0.6rem;
-}
-
-.playlist-item:hover {
-    background: rgba(255, 255, 255, 0.04);
-}
-
-.playlist-item--active {
-    background: rgba(214, 213, 168, 0.16);
-    transform: translateX(2px);
-}
-
-.playlist-item-icon {
-    width: 32px;
-    height: 32px;
-    border-radius: 8px;
-    overflow: hidden;
-    background: #11131a;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-.playlist-item-thumb {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
-}
-
-.playlist-disc {
-    width: 18px;
-    height: 18px;
-    border-radius: 50%;
-    border: 2px solid #999;
-    box-shadow: 0 0 0 2px #222;
-}
-
-.playlist-item-text {
-    display: flex;
-    flex-direction: column;
-    min-width: 0;
-}
-
-.playlist-item-name {
-    font-size: 0.95rem;
-    font-weight: 500;
-    display: flex;
-    align-items: baseline;
-    overflow: hidden;
-    flex: 1;
-    min-width: 0;
-}
-
-.playlist-item-name-main {
-    white-space: nowrap;
-    display: inline-block;
-    position: relative;
-}
-
-/* Animation de défilement au survol */
-.playlist-item:hover .playlist-item-name-main {
-    animation: scroll-text-rtl 4s linear infinite;
-}
-
-@keyframes scroll-text-rtl {
-    0% {
-        transform: translateX(0);
-    }
-    50% {
-        transform: translateX(calc(-100% + 120px));
-    }
-    100% {
-        transform: translateX(0);
-    }
-}
-
-.playlist-item-meta {
-    font-size: 0.8rem;
-    color: #8b90a0;
-    white-space: nowrap;
-}
-
-.playlist-user {
-    position: fixed;
-    bottom: 0;
-    left: 0;
-    width: 260px;
-    padding: 0.75rem 1rem 0.75rem 3rem;
-    border-top: 1px solid #191d26;
-    background: #05060a;
-    display: flex;
-    align-items: center;
-    gap: 0.8rem;
-    height: 70px;
-    box-sizing: border-box;
-    z-index: 41;
-}
-
-.playlist-user-left {
-    display: flex;
-    align-items: center;
-    gap: 0.8rem;
-    flex: 1;
-    min-width: 0;
-
-}
-
-.playlist-user-settings {
-    width: 32px;
-    height: 32px;
-    border: none;
-    background: transparent;
-    color: #9ea3b3;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border-radius: 50%;
-    transition: all 0.2s ease;
-    font-size: 1.2rem;
-}
-
-.playlist-user-settings:hover {
-    background: rgba(255, 255, 255, 0.06);
-    color: #f2f2f2;
-}
-
-.playlist-user-avatar {
-    width: 34px;
-    height: 34px;
-    border-radius: 999px;
-    background: linear-gradient(135deg, #232734, #10131a);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-weight: 700;
-    font-size: 0.95rem;
-}
-
-.playlist-user-info {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    text-align: left;
-}
-
-.playlist-user-name {
-    font-size: 0.9rem;
-    font-weight: 500;
-    text-align: left;
-}
-
-.playlist-user-role {
-    font-size: 0.75rem;
-    color: #8b90a0;
-    text-align: left;
-}
 
 /* ===== CONTENU PRINCIPAL ===== */
 
