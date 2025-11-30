@@ -165,30 +165,26 @@ export default function Playlist() {
 
                 <div className="dashboard-main-content">
 
-                    <div className="dashboard-nav">
-                        <NavigationDashBoard />
-                    </div>
+                    <NavigationDashBoard />
 
-                    <div className="dashboard-appearing-component">
-                        <PlaylistContent
-                            playlists={playlists}
-                            selectedPlaylist={selectedPlaylist}
-                            selectedTrackId={selectedTrackId}
-                            isPlaying={isPlaying}
-                            handlePlayPlaylist={handlePlayPlaylist}
-                            handleSort={handleSort}
-                            isShuffled={isShuffled}
-                            handleShuffle={handleShuffle}
-                            sortBy={sortBy}
-                            sortOrder={sortOrder}
-                            displayedTracks={getSortedTracks(selectedPlaylist?.musiques)}
-                            handlePlayTrack={handlePlayTrack}
-                            queue={queue}
-                            setQueue={setQueue}
-                            setSelectedTrackId={setSelectedTrackId}
-                            setMusicListIndex={setMusicListIndex}
-                        />
-                    </div>
+                    <PlaylistContent
+                        playlists={playlists}
+                        selectedPlaylist={selectedPlaylist}
+                        selectedTrackId={selectedTrackId}
+                        isPlaying={isPlaying}
+                        handlePlayPlaylist={handlePlayPlaylist}
+                        handleSort={handleSort}
+                        isShuffled={isShuffled}
+                        handleShuffle={handleShuffle}
+                        sortBy={sortBy}
+                        sortOrder={sortOrder}
+                        displayedTracks={getSortedTracks(selectedPlaylist?.musiques)}
+                        handlePlayTrack={handlePlayTrack}
+                        queue={queue}
+                        setQueue={setQueue}
+                        setSelectedTrackId={setSelectedTrackId}
+                        setMusicListIndex={setMusicListIndex}
+                    />
                 </div>
             </div>
             
