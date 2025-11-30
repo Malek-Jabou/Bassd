@@ -1,5 +1,4 @@
 import { use, useState, useEffect } from "react";
-import { Modal } from "bootstrap";
 import MenuNavigation from "../../components/MenuNavigation";
 import "./CreationAlbum.css";
 import imageDefault from "../../assets/ImagePlaylistDefaut.png"
@@ -78,11 +77,7 @@ export default function CreerAlbum() {
         duree: dureeMusique,
         cheminMusique: cheminFichierMusique 
     };
-    const modalEl = document.getElementById("staticBackdrop");
-    const modal = Modal.getInstance(modalEl);
-    console.log(modal)
-    if (modal) modal.hide();
-    // ajouterChanson(chanson);
+     ajouterChanson(chanson);
   }
 
   function handleFichierMusique(e) {
@@ -284,7 +279,15 @@ export default function CreerAlbum() {
           </div>
             <div className="modal-footer">
               <button type="button" className="btn btn-danger" data-bs-dismiss="modal">Annuler</button>
-              <button type="button" className="btn"  onClick={ajouterMusiqueAlbum} disabled={!dureeMusique}>Ajouter la chanson</button>
+              <button type="button" className="btn" data-bs-dismiss="modal" onClick={ajouterMusiqueAlbum} disabled={
+                !titreMusique ||            
+                !!erreurTitreMusique ||     
+                !anneeMusique ||            
+                !!erreurAnneeMusique ||     
+                !fichierMusique ||          
+                !!erreurFichierMusique ||   
+                !dureeMusique               
+               }>Ajouter la chanson</button>
             </div>
           </div>
         </div>
