@@ -6,9 +6,10 @@ import BoutonBoucler from "./BoutonBoucler";
 import BoutonTelecharger from "./BoutonTelecharger";
 import BoutonSuivant from "./BoutonSuivant";
 import BoutonPrecedent from "./BoutonPrecendent";
+import BoutonShuffle from "./BoutonShuffle";
 import "./Joueur_musique.css";
 
-export default function Joueur_musique({ listeEcoutee, indiceChansonJouee, onNextTrack }) {
+export default function Joueur_musique({ listeEcoutee, indiceChansonJouee, onNextTrack, onPrevTrack, isShuffled, handleShuffle }) {
 
   const ModesBouclage = ["desactive", "liste", "musique"];
 
@@ -160,6 +161,7 @@ export default function Joueur_musique({ listeEcoutee, indiceChansonJouee, onNex
 
 
         <div className="haut-barre-progression">
+          <BoutonShuffle isShuffled={isShuffled} handleShuffle={handleShuffle}/>
           <BoutonPrecedent onClick={handlePrev} />
           <Boutton_play_pause isPlaying={isPlaying} setIsPlaying={setIsPlaying} />
           <BoutonSuivant onClick={handleNext} />
@@ -173,7 +175,7 @@ export default function Joueur_musique({ listeEcoutee, indiceChansonJouee, onNex
       <div className="conteneur-droite-lecteur">
 
         <Controles_vitesse speed={speed} setSpeed={setSpeed} />
-        <BoutonTelecharger id_musique={listeEcoutee[0].id_musique}></BoutonTelecharger>
+        <BoutonTelecharger id_musique={1}></BoutonTelecharger>
 
       </div>
 

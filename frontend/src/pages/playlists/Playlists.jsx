@@ -634,7 +634,7 @@ export default function Playlist() {
 
             {selectedPlaylist && musicListIndex != null &&
                 <Joueur_musique listeEcoutee={queue}
-                    indiceChansonJouee={musicListIndex}
+                    indiceChansonJouee={0}
                     onNextTrack={(nextTrackId, nextIndex) => {
                         setSelectedTrackId(nextTrackId);
                         setMusicListIndex(nextIndex);
@@ -645,17 +645,18 @@ export default function Playlist() {
                             return [current, ...rest];
                         });
                     }}
+                    onPrevTrack={(prevTrackId, prevIndex) => {
+                        setSelectedTrackId(prevTrackId);
+                        setMusicListIndex(prevIndex);
 
-        onPrevTrack={(prevTrackId, prevIndex) => {
-            setSelectedTrackId(prevTrackId);
-            setMusicListIndex(prevIndex);
-
-            setQueue(prev => {
-                const current = prev.find(t => t.id_musique === prevTrackId);
-                const rest = prev.filter(t => t.id_musique !== prevTrackId);
-                return [current, ...rest];
-            });
-        }}
+                        setQueue(prev => {
+                            const current = prev.find(t => t.id_musique === prevTrackId);
+                            const rest = prev.filter(t => t.id_musique !== prevTrackId);
+                            return [current, ...rest];
+                        });
+                    }}
+                    isShuffled={isShuffled}
+                    handleShuffle={handleShuffle}
                 />
             }
 
