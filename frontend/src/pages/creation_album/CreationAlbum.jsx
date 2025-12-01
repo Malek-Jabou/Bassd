@@ -1,15 +1,18 @@
-import { use, useState, useEffect } from "react";
+import { use, useState, useEffect, useRef } from "react";
+import { useNavigate } from 'react-router-dom';
 import MenuNavigation from "../../components/MenuNavigation";
 import "./CreationAlbum.css";
 import imageDefault from "../../assets/ImagePlaylistDefaut.png"
 
 export default function CreerAlbum() {
 
-
+  const inputFileRef = useRef(null);
+  const [idArtiste, setIdArtiste] = useState(0);
   const [artisteCourant, setArtisteCourant] = useState("");
   const [dureeMusique, setDureeMusique] = useState(null);
   const [fichierMusique, setFichierMusique] = useState(null)
   const [fichierImage, setfichierImage] = useState(null);
+
 
   const [lienImage, setLienImage] = useState(imageDefault);
   const [estChange, setEstChange] = useState(false);
@@ -35,6 +38,7 @@ export default function CreerAlbum() {
   const [erreurCreationAlbum, setErreurCreationAlbum] = useState("");
   const [confCreationAlbum, setConfCreationAlbum] = useState("");
 
+  const navigate = useNavigate();
 
   function modifierFichierImage() {
     const fichier = event.target.files[0];
@@ -54,18 +58,37 @@ export default function CreerAlbum() {
     setListeMusique(prev => [...prev, nouvelleChanson]);
   }
 
+async function obtenirIdArtiste(nomArtiste) {
+  try {
+    const res = await fetch(`http://localhost:8000/artiste/id/${nomArtiste}`);
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const data = await res.json();
+    return data.artiste; 
+    } catch (err) {
+    console.error("Erreur:", err);
+    return undefined; 
+  }
+}
 
-  function ajouterMusiqueListe() {
+  async function ajouterMusiqueListe() {
     if (erreurTitreMusique || erreurAnneeMusique || erreurFichierMusique) return;
     if (!titreMusique || !anneeMusique) return;
+    
     const chanson = {
         titre: titreMusique,
         artiste: artisteMusique,
         paroles: paroleMusique,
+        annee: anneeMusique,
         duree: dureeMusique,
-        cheminMusique: cheminFichierMusique 
+        genres: "",
+        fichier: fichierMusique 
     };
     ajouterChanson(chanson);
+    setTitreMusique("");
+    setArtisteMusique("");
+    setAnneeMusique("");
+    setParoleMusique("");
+    inputFileRef.current.value = "";
   }
 
   function handleFichierMusique(e) {
@@ -92,6 +115,7 @@ export default function CreerAlbum() {
     if (isNaN(annee)) return "Veuillez entrer un nombre.";
     if (!Number.isInteger(annee)) return "L'année doit être un entier.";
     if (annee > anneeActuelle) return `L'année ne peut être supérieur à ${anneeActuelle}.`;
+    if (annee < 1700) return `L'année ne peut être inférieur à 1700.`;
     return "";
   } 
 
@@ -121,23 +145,44 @@ export default function CreerAlbum() {
     } else {
         const data = await reponse.json();
         setErreurCreationAlbum("")
-        return data["id_album"];
+        return data.id_album;
     }
   }
 
-  function ajouterMusiqueAlbum(musique, id) {
+  async function ajouterMusiqueAlbum(musique, id) {
+    try {  
+      const aMusique = await obtenirIdArtiste(encodeURIComponent(musique.artiste));
+      const formulaireData = new FormData();
+      formulaireData.append("id_artiste", aMusique);
+      formulaireData.append("id_album", id);
+      formulaireData.append("titre", musique.titre);
+      formulaireData.append("date_publication", `${musique.annee}-01-01`);
+      formulaireData.append("paroles", musique.paroles);
+      formulaireData.append("genres", musique.genres);
+      formulaireData.append("fichier", musique.fichier);
 
+      const res = await fetch("http://localhost:8000/ajouter-musique", {
+        method: "POST",
+        body: formulaireData,
+      });
+      if (!res.ok) throw new Error("");
+    } catch (error) {
+      setErreurCreationAlbum("Erreur lors de l'insertion d'une chanson dans l'album")
+    }
   }
 
-  function ajouterAlbum() {
+ async function ajouterAlbum() {
     if (!titreAlbum || !anneeAlbum || !typeAlbum) return;
-    const id_album = creerNouvelAlbum();
-    console.log(id_album);
+    const id_album = await creerNouvelAlbum();
     listeMusique.forEach(musique => {
         ajouterMusiqueAlbum(musique, id_album);        
     });
     setConfCreationAlbum("La création de l'album a bien été effectué")
-
+    setTimeout(() => {
+      setConfCreationAlbum("");
+      setErreurCreationAlbum("");
+      navigate(`/album/${id_album}`);
+    }, 2000);
   }
 
   useEffect(() => {
@@ -161,6 +206,7 @@ export default function CreerAlbum() {
       })
       .then(data => {
         setArtisteCourant(data.nom_utilisateur);
+        setIdArtiste(data.id_utilisateur);
       })
       .catch(err => {
         console.error("Erreur:", err);
@@ -274,7 +320,7 @@ export default function CreerAlbum() {
             <div className="d-flex flex-column gap-2">
               <div>
                 <label className="gris d-flex text-start" htmlFor="titre-morceau">Titre du morceau</label>
-                <input className={`form-control rounded ${(titreMusique === "") ? "" : erreurTitreMusique ? "is-invalid" : "is-valid"}`} type="text" id="titre-morceau" onChange={(e) => {
+                <input className={`form-control rounded ${(titreMusique === "") ? "" : erreurTitreMusique ? "is-invalid" : "is-valid"}`} type="text" id="titre-morceau" value={titreMusique} onChange={(e) => {
                     setTitreMusique(e.target.value);
                     setErreurTitreMusique(validerChampsPlein(e.target.value));
                 }} />
@@ -284,7 +330,7 @@ export default function CreerAlbum() {
               </div>
               <div>
                 <label className="gris d-flex text-start" htmlFor="artiste-morceau">Artiste</label>
-                <input className={`form-control rounded ${(artisteMusique === "") ? "" : erreurArtisteMusique ? "is-invalid" : "is-valid"}`} type="text" id="artiste-morceau" onBlur={(e) => {
+                <input className={`form-control rounded ${(artisteMusique === "") ? "" : erreurArtisteMusique ? "is-invalid" : "is-valid"}`} type="text" id="artiste-morceau" value={artisteMusique} onChange={(e) => {
                     setArtisteMusique(e.target.value);
                     setErreurArtisteMusique(validerArtiste(e.target.value));
                 }} />
@@ -294,7 +340,7 @@ export default function CreerAlbum() {
               </div>              
               <div>
                 <label className="gris d-flex text-start" htmlFor="annee">Année de publication</label>
-                <input className={`form-control rounded ${(anneeMusique === "") ? "" : erreurAnneeMusique ? "is-invalid" : "is-valid"}`} type="text" id="annee" onChange={(e) => {
+                <input className={`form-control rounded ${(anneeMusique === "") ? "" : erreurAnneeMusique ? "is-invalid" : "is-valid"}`} type="text" id="annee" value={anneeMusique} onChange={(e) => {
                         setAnneeMusique(e.target.value);
                         setErreurAnneeMusique(validerAnnee(e.target.value));
                 }}/>
@@ -304,10 +350,11 @@ export default function CreerAlbum() {
               </div>
               <div>
                 <label className="gris d-flex text-start" htmlFor="parole">Paroles</label>
-                <textarea className="form-control rounded" id="parole" onChange={(e) => setParoleMusique(e.target.value)}/>
+                <textarea className="form-control rounded" id="parole" value={paroleMusique} onChange={(e) => setParoleMusique(e.target.value)}/>
               </div>
               <div>
                 <input
+                  ref={inputFileRef}
                   type="file"
                   accept="audio/*"
                   onChange={(e) => {
