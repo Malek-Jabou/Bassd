@@ -1,9 +1,10 @@
-import { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
 import "./MenuNavigation.css";
 import Spinner from "./Spinner";
 import MiniMenuProfil from "./MiniMenuProfil";
-import BassClef from "../assets/bass_clef.svg?react";
+import LogoBassd from "./LogoBassd";
+
+import { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
 import { recupererProfilUtilisateur } from "../api/utilisateur";
 
@@ -38,10 +39,7 @@ export default function MenuNavigation() {
     return (
         <>
             <nav className="menu-nav">
-                <Link to="/" className="brand text-decoration-none">
-                    <span>Bass'd</span>
-                    <BassClef className="clef" />
-                </Link>
+                <LogoBassd />
 
                 <ul className="menu-items">
                     <li><Link to="/apropos">À propos</Link></li>

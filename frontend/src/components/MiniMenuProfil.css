@@ -3,8 +3,8 @@
     border-radius: 50%;
 }
 
-.dropdown-menu {
-    background: rgb(21, 21, 27) !important; /* force override */
+.dropdown-menu.menu-profil {
+    background: rgb(21, 21, 27); /* force override */
     color: white; /* optional: text color */
 }
 

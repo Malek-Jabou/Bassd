@@ -13,6 +13,10 @@ router = APIRouter(
 NOM_REP_RESSOURCES = "ressources_bd"
 NOM_REP_IMAGES = "fichiers_png"
 
+NOM_LISTE_PAR_DEFAUT = "Liste de lecture"
+DESCRIPTION_LISTE_PAR_DEFAUT = "Ma nouvelle liste"
+VISIBILITE_PAR_DEFAUT = False
+
 @router.post("/creer_liste/")
 async def creer_liste(request: Request):
     user_id = request.cookies.get("user_id")
@@ -20,14 +24,6 @@ async def creer_liste(request: Request):
     if not user_id:
         raise HTTPException(status_code=401, detail="Utilisateur non authentifié")
     
-    donnees = await request.json()       
-    nom = donnees.get("nom")
-    description = donnees.get("description")
-    publique = donnees.get("publique")
-
-    if not nom or nom.strip() == "" or not description or description.strip() == "" or publique is None:
-        raise HTTPException(status_code=400, detail="Des données invalides ont été envoyées lors de la création")
-
     connexion = None
     try:
         connexion = request.app.state.bd
@@ -46,11 +42,12 @@ async def creer_liste(request: Request):
                                 nom_createur, date_creation, est_publique, chemin_image)
                             VALUES(?, ?, ?, ?, ?, ?, ?)
                             
-                            """, (user_id, nom, description, nom_utilisateur, date, publique, None))
+                            """, (user_id, NOM_LISTE_PAR_DEFAUT, DESCRIPTION_LISTE_PAR_DEFAUT, 
+                                  nom_utilisateur, date, VISIBILITE_PAR_DEFAUT, None))
         if curseur.rowcount == 0:
             raise HTTPException(status_code=404, detail="Liste non trouvée ou accès refusé")
         connexion.commit()
-        return {"ok": True, "message": "Changements sauvegardés."}
+        return {"id_liste": curseur.lastrowid }
     
     except Exception:
         raise HTTPException(status_code=500, detail="Erreur interne du serveur")
@@ -129,8 +126,7 @@ async def modifier_liste(request: Request):
         connexion.commit()
         return {"ok": True, "message": "Changements sauvegardés."}
     
-    except Exception as e:
-        print(e)
+    except Exception:
         raise HTTPException(status_code=500, detail="Erreur interne du serveur")
 
 @router.post("/modifier_image/")
@@ -187,37 +183,35 @@ async def modifier_liste(
     except Exception:
         raise HTTPException(status_code=500, detail="Erreur interne du serveur")
 
-@router.post("/supprimer_liste/")
-async def supprimer_liste(request: Request):
+@router.post("/supprimer_liste/{id_liste}")
+async def supprimer_liste(id_liste: int, request: Request):
     user_id = request.cookies.get("user_id")
     
     if not user_id:
         raise HTTPException(status_code=401, detail="Utilisateur non authentifié")
-
-    donnees = await request.json()
-    identifiant = donnees.get("id")
-    if not id:
-        raise HTTPException(status_code=400, detail="Aucune liste demandée")
 
     connexion = None
     try:
         # Obtenir le chemin du fichier actuel -> Le retirer avant de retirer le tout de la bd
         connexion = request.app.state.bd
         curseur = connexion.cursor()
-        curseur.execute("SELECT chemin_image from listes_lecture WHERE id_liste_lecture = ? AND id_utilisateur = ?;", (identifiant, user_id,))
+        curseur.execute("SELECT chemin_image from listes_lecture WHERE id_liste_lecture = ? AND id_utilisateur = ?;", (id_liste, user_id,))
         resultat = curseur.fetchone()
         if not resultat:
             raise HTTPException(status_code=404, detail="Liste non trouvée ou accès refusé")
         __retirer_fichier(resultat[0])
 
-        curseur.execute(" DELETE from listes_lecture WHERE id_liste_lecture = ? AND id_utilisateur = ?; ", (identifiant, user_id,))
-        curseur.execute(""" DELETE FROM listes_musiques WHERE id_liste_lecture NOT IN (SELECT id_liste_lecture FROM listes_lecture)""")
-        connexion.commit()
+        curseur.execute(" DELETE from listes_lecture WHERE id_liste_lecture = ? AND id_utilisateur = ?; ", (id_liste, user_id,))
+
         if curseur.rowcount == 0:
             raise HTTPException(status_code=404, detail="Liste non trouvée ou accès refusé")
+
+        curseur.execute(""" DELETE FROM listes_musiques WHERE id_liste_lecture NOT IN (SELECT id_liste_lecture FROM listes_lecture)""")
+        connexion.commit()
         return {"ok": True, "message": "La liste a bien été supprimé."}
     
-    except Exception:
+    except Exception as e:
+        print(e)
         raise HTTPException(status_code=500, detail="Erreur interne du serveur")
 
 

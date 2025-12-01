@@ -3,13 +3,12 @@ import Controles_vitesse from "./Controles_vitesse";
 import Barre_progression from "./Barre_progression";
 import Boutton_play_pause from "./Boutton_play_pause";
 import BoutonBoucler from "./BoutonBoucler";
-import BoutonTelecharger from "./BoutonTelecharger";
 import BoutonSuivant from "./BoutonSuivant";
 import BoutonPrecedent from "./BoutonPrecendent";
 import BoutonShuffle from "./BoutonShuffle";
 import "./Joueur_musique.css";
 
-export default function Joueur_musique({ listeEcoutee, indiceChansonJouee, onNextTrack, onPrevTrack, isShuffled, handleShuffle }) {
+export default function Joueur_musique({ listeEcoutee, setQueue, queueComplete,  indiceChansonJouee, onNextTrack, onPrevTrack, isShuffled, handleShuffle }) {
 
   const ModesBouclage = ["desactive", "liste", "musique"];
 
@@ -42,38 +41,39 @@ export default function Joueur_musique({ listeEcoutee, indiceChansonJouee, onNex
     else audioRef.current.pause();
   }, [isPlaying, speed]);
 
+  const buildLoopQueueFromComplete = (trackId) => {
+    if (!queueComplete || queueComplete.length === 0) return [];
 
-  const gererFinChanson = () => {
-    let prochain = null;
+    const full = [...queueComplete];
+    const idx = full.findIndex(m => m.id_musique === trackId);
 
-    if (typeBouclage === "liste") {
-      prochain = (indexCourant + 1) % listeEcoutee.length;
-    } else if (typeBouclage === "desactive" && indexCourant < listeEcoutee.length - 1) {
-      prochain = indexCourant + 1;
-    } else if (typeBouclage === "desactive") {
-      setIsPlaying(false);
-      setIndexCourant(0);
-      audioRef.current.currentTime = 0;
-      audioRef.current.src = listeEcoutee[0].chemin_fichier;
-      return;
-    } else if (typeBouclage === "musique") {
-      audioRef.current.currentTime = 0;
-      audioRef.current.play();
-      return;
-    }
+    if (idx === -1) return full;
 
-    setIndexCourant(prochain);
-    audioRef.current.currentTime = 0;
-    audioRef.current.src = listeEcoutee[prochain].chemin_fichier;
-    audioRef.current.play();
-
-    if (onNextTrack) onNextTrack(listeEcoutee[prochain].id_musique, prochain);
+    return [...full.slice(idx), ...full.slice(0, idx)];
   };
 
   const changerModeBouclage = () => {
-    let indexMode = ModesBouclage.indexOf(typeBouclage);
-    setTypeBouclage(ModesBouclage[(indexMode + 1) % ModesBouclage.length]);
-  }
+   const currentModeIndex = ModesBouclage.indexOf(typeBouclage);
+   const newMode = ModesBouclage[(currentModeIndex + 1) % ModesBouclage.length];
+
+   const currentTrack = listeEcoutee?.[0] ?? null;
+
+   setTypeBouclage(newMode);
+
+   if (newMode === "liste") {
+     if (!currentTrack) return;
+
+     const newQueue = buildLoopQueueFromComplete(currentTrack.id_musique);
+     setQueue(newQueue);
+
+
+     const currentTime = audioRef.current?.currentTime ?? 0;
+     audioRef.current.src = newQueue[0].chemin_fichier;
+     audioRef.current.currentTime = currentTime;
+
+     if (isPlaying) audioRef.current.play();
+   }
+  };
 
   // Update slider as song plays
   const handleTimeUpdate = () => {
@@ -90,59 +90,67 @@ export default function Joueur_musique({ listeEcoutee, indiceChansonJouee, onNex
     }
   };
 
-  const handleNext = () => {
-    let suivant = null;
+  const applyQueueTransition = (action) => {
+    if (!listeEcoutee || listeEcoutee.length === 0) return;
 
-    // différents cas de type de boucle
-    if (typeBouclage === "liste") {
-        suivant = (indexCourant + 1) % listeEcoutee.length;
-    } else if (typeBouclage === "desactive" && indexCourant < listeEcoutee.length - 1) {
-        suivant = indexCourant + 1;
-    } else if (typeBouclage === "desactive") {
-        return;
-    } else if (typeBouclage === "musique") {
+    let newQueue = [...listeEcoutee];
+
+    switch (typeBouclage) {
+
+      case "musique":
         audioRef.current.currentTime = 0;
         audioRef.current.play();
         return;
+
+      case "liste":
+        if (action === "next" || action === "fin") {
+              const first = newQueue.shift();
+              newQueue.push(first);
+          } else if (action === "prev") {
+              const last = newQueue.pop();
+              newQueue.unshift(last);
+          }
+          break;
+
+      case "desactive":
+          if (action === "next" || action === "fin") {
+              newQueue.shift();
+          } else if (action === "prev") {
+              return; //dans cette implementation, on ne peut pas reculer si le bouclage est désactivé
+          }
+          if (newQueue.length === 0) {
+              setIsPlaying(false);
+              return;
+          }
+          break;
     }
 
-    // si il y a un suivant on passe au suivant
-    if (suivant !== null) {
-        setIndexCourant(suivant);
-        audioRef.current.src = listeEcoutee[suivant].chemin_fichier;
-        audioRef.current.play();
+    setQueue(newQueue);
+
+    audioRef.current.src = newQueue[0].chemin_fichier;
+    audioRef.current.play();
+
+    if (onNextTrack && (action === "next" || action === "fin")) {
+        onNextTrack(newQueue[0].id_musique, 0);
+    } else if (onPrevTrack && action === "prev") {
+        onPrevTrack(newQueue[0].id_musique, 0);
     }
-};
+  };
 
-
- const handlePrev = () => {
-    let precedent = null;
-
-    // different cas de type de boucle
-    if (typeBouclage === "liste") {
-        precedent = (indexCourant - 1 + listeEcoutee.length) % listeEcoutee.length;
-    } else if (typeBouclage === "desactive" && indexCourant > 0) {
-        precedent = indexCourant - 1;
-    } else if (typeBouclage === "desactive") {
-        return;
-    } else if (typeBouclage === "musique") {
-        audioRef.current.currentTime = 0;
-        audioRef.current.play();
-        return;
-    }
-
-    // si il ya un précédent on passe au précédent
-    if (precedent !== null) {
-        setIndexCourant(precedent);
-        audioRef.current.src = listeEcoutee[precedent].chemin_fichier;
-        audioRef.current.play();
-    }
-};
+  const handleNext = () => applyQueueTransition("next");
+  const handlePrev = () => applyQueueTransition("prev");
+  const gererFinChanson = () => applyQueueTransition("fin");
 
   return (
     <div className="conteneur-lecteur">
       <div className="conteneur-gauche-lecteur">
-        <span>Détails chanson</span>
+        {listeEcoutee && listeEcoutee.length > 0 ? (
+          <span className="titre-musique">
+            {listeEcoutee[0].titre}
+          </span>
+        ) : (
+          <span className="titre-musique">Aucune musique</span>
+        )}
       </div>
 
       <div className="conteneur-centre-lecteur">
@@ -175,7 +183,6 @@ export default function Joueur_musique({ listeEcoutee, indiceChansonJouee, onNex
       <div className="conteneur-droite-lecteur">
 
         <Controles_vitesse speed={speed} setSpeed={setSpeed} />
-        <BoutonTelecharger id_musique={1}></BoutonTelecharger>
 
       </div>
 

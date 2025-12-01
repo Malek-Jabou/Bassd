@@ -1,10 +1,15 @@
-from fastapi import FastAPI, Request, Form, UploadFile, HTTPException, APIRouter
+from fastapi import FastAPI, Request, Form, File, UploadFile, HTTPException, APIRouter
 import os
 import sqlite3
 from mutagen.mp3 import MP3
+import uuid
+
 
 
 router = APIRouter()
+
+NOM_REP_RESSOURCES = "ressources_bd"
+NOM_REP_AUDIO = "fichiers_png"
 
 EXTENSIONS_PERMISES = {".mp3"}     # Grosse sécurité
 
@@ -15,9 +20,9 @@ async def ajouter_musique(
     id_album: int = Form(...),
     titre: str = Form(...),
     date_publication: str = Form(...),
-    paroles: str = Form(None),
-    genres: str = Form(""),
-    fichier: UploadFile = Form(...)
+    paroles: str = Form(...),
+    genres: str = Form(...),
+    fichier: UploadFile = File(...)
 ):
     try:
         # on check l'extension
@@ -25,7 +30,9 @@ async def ajouter_musique(
         if ext not in EXTENSIONS_PERMISES:
             raise HTTPException(status_code=400, detail="Extension de fichier non autorisée")
 
-        file_path = f"static/musiques/{fichier.filename}"
+        nouveau_nom_fichier = f"{uuid.uuid4()}.png"
+        chemin_rep_ressources = os.path.join(os.path.dirname(os.getcwd()), NOM_REP_RESSOURCES)
+        file_path = os.path.join(chemin_rep_ressources, NOM_REP_AUDIO, nouveau_nom_fichier)
         with open(file_path, "wb") as f:
             f.write(await fichier.read())
 
@@ -91,4 +98,5 @@ async def ajouter_musique(
         }
 
     except Exception as e:
+        print(e)
         raise HTTPException(status_code=500, detail=f"Erreur interne: {e}")

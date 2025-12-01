@@ -129,7 +129,7 @@ export default function AjoutMusiqueArtiste() {
           </select>
         </div>
 
-        {/* Importation d e la musique */}
+        {/* Importation de la musique */}
         <div>
           <label>Fichier audio</label>
           <input

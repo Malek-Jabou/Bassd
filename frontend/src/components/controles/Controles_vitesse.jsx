@@ -11,7 +11,7 @@ export default function Controles_vitesse({ speed, setSpeed }) {
         data-bs-toggle="dropdown" aria-expanded="false"
       />
 
-    <ul className="dropdown-menu">
+    <ul className="dropdown-menu options-vitesse">
       <li>
         <button 
           type="button" 
