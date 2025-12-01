@@ -6,7 +6,6 @@ import Authentification from './pages/authentification/Authentification';
 import Adhesion from './pages/adhesion/Adhesion';
 import Profil from "./pages/profil/Profil";
 import ModifierProfilWrapper from "./pages/modifier_profil/ModifierProfilWrapper.jsx";
-import CreerListeLecture from "./pages/creer_liste_lecture/CreerListeLecture.jsx";
 import ModifierProfil from "./pages/modifier_profil/ModifierProfil.jsx";
 import ModifierInfoListe from "./pages/modifier_info_liste/ModifierInfoListe";
 import AjoutMusiqueArtiste from "./pages/ajouter_musique_page_artiste/AjoutMusiqueArtiste.jsx";
