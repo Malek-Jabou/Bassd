@@ -63,7 +63,7 @@ def obtenir_album(id_album: int, request: Request):
             "titre": album[0],
             "type": album[1],
             "date_publication": album[2],
-            "chemin_image": album[3],
+            "chemin_image": __securiser_chemin_image(album[3]),
             "musiques": [m.convertir_vers_dictionnaire() for m in musiques]
         }
 
@@ -105,9 +105,7 @@ async def modifier_liste(
         shutil.copyfileobj(pochette.file, buffer)
 
     # Validation champs album
-    print(titre)
-    print(typeAlbum)
-    print(anneeAlbum)
+    annee = int(anneeAlbum)
     if (not titre or typeAlbum not in ["single", "microalbum", "album", "compilation"] or not anneeAlbum):
         raise HTTPException(status_code=400, detail="Information de l'album invalide")
 
@@ -140,3 +138,12 @@ def __verifier_role_utilisateur(request, id):
         return False
     except Exception as e:
         print(e)
+
+def __securiser_chemin_image(chemin):
+    if chemin is None:
+        return ""
+    pos = chemin.find("fichiers_png/")
+    if pos != -1:
+        return "http://localhost:8000/fichiers_png/" + chemin[pos + len("fichiers_png/"):] 
+    else:
+        return chemin
