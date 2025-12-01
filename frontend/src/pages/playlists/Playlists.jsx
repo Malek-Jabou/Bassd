@@ -535,8 +535,17 @@ export default function Playlist() {
                                                 {track.titre}
                                             </span>
                                             <span className="tracks-col-artist">
-                                                {track.nom_artiste}
-                                            </span>
+  {console.log("artist link path:", `/artiste/${track.id_artiste}`, "id_artiste:", track.id_artiste)}
+                                                <Link
+                                                    to={`/artiste/${track.id_artiste}`}
+                                                    className="tracks-col-artist-link"
+                                                    onClick={(e) => e.stopPropagation()}
+                                                >
+    {track.nom_artiste}
+  </Link>
+</span>
+
+
                                             <span className="tracks-col-album">
                                                 <Link
                                                     to={`/album/${track.id_album}`}
