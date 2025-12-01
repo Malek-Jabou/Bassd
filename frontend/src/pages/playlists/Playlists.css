@@ -39,6 +39,34 @@
     position: relative;
 }
 
+.dashboard-container {
+    position: relative; 
+    width: 100%;
+}
+
+.dashboard-sidebar-right {
+    position: absolute; 
+    top: 0;
+    right: 0;
+    width: 300px; 
+    height: 100%;
+    padding: 0 1rem;
+    flex-direction: column;
+    background: transparent; 
+    opacity: 0;             
+    pointer-events: none;    
+    transition: opacity 0.3s ease; 
+    z-index: 100;             
+}
+
+.dashboard-container.sidebar-visible .dashboard-sidebar-right {
+    opacity: 1;               
+    pointer-events: auto;    
+    display: flex;            
+}
+
+
+
 /* ===== Responsive / Adaptatif ===== */
 
 @media (max-width: 900px) {
