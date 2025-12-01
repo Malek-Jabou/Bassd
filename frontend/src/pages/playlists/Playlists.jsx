@@ -12,6 +12,8 @@ import "./Playlists.css";
 
 export default function Playlist() {
 
+    const [resultatsRecherche, setResultatsRecherche] = useState([]);
+
     const mockMode = false;
 
     const [selectedPlaylistId, setSelectedPlaylistId] = useState(null);
@@ -178,7 +180,7 @@ export default function Playlist() {
                 setMusicListIndex={setMusicListIndex}
             />,
         search: 
-            <ResultatsRecherche />,
+            <ResultatsRecherche resultatsRecherche={resultatsRecherche}/>,
     };
 
     return (
@@ -197,7 +199,7 @@ export default function Playlist() {
 
                 <div className="dashboard-main-content">
 
-                    <NavigationDashBoard setVueActuelle={setVueActuelle}/>
+                    <NavigationDashBoard setVueActuelle={setVueActuelle} setResultatsRecherche={setResultatsRecherche}/>
 
                     {composantesVuePrincipale[vueActuelle]}
                 </div>
