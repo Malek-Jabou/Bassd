@@ -27,12 +27,15 @@ export default function ModifierProfil() {
 
     function appliquerTheme(theme) {
         const body = document.body;
-        if (theme === "clair") {
-            body.classList.add("theme-clair");
-            body.classList.remove("theme-sombre");
+
+        const isLight = theme === "clair" || theme === "light";
+
+        if (isLight) {
+            body.classList.add("theme-light");
+            body.classList.remove("theme-dark");
         } else {
-            body.classList.add("theme-sombre");
-            body.classList.remove("theme-clair");
+            body.classList.add("theme-dark");
+            body.classList.remove("theme-light");
         }
     }
 
@@ -113,8 +116,7 @@ export default function ModifierProfil() {
                     courriel: donneesForm.courriel,
                     mot_de_passe: donneesForm.mot_de_passe,
                     bio: donneesForm.bio,
-                    // role ignoré côté backend maintenant
-                    theme: donneesForm.theme,   // 👈 on envoie clair / sombre
+                    theme: donneesForm.theme,
                 })
             });
 
