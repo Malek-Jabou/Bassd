@@ -1,6 +1,12 @@
-from fastapi import APIRouter, Request, HTTPException
+from fastapi import APIRouter, Request, HTTPException, UploadFile, File, Form
 from app.services import musique as m
+import os
+import uuid
 import sqlite3
+import shutil
+
+NOM_REP_RESSOURCES = "ressources_bd"
+NOM_REP_IMAGES = "fichiers_png"
 
 router = APIRouter(prefix="/album")
 
@@ -64,3 +70,73 @@ def obtenir_album(id_album: int, request: Request):
     except Exception as e:
         print(e)
         raise HTTPException(status_code=500, detail="Erreur interne du serveur")
+    
+
+@router.post("/nouveau/")
+async def modifier_liste(
+    request: Request,
+    pochette: UploadFile | None = File(None),
+    titre: str = Form(...),
+    anneeAlbum: str = Form(...),
+    typeAlbum: str = Form(...)
+):
+    # Validation cookie
+    user_id = request.cookies.get("user_id")
+    if not user_id:
+        raise HTTPException(status_code=401, detail="Utilisateur non authentifié")
+
+    if not __verifier_role_utilisateur(request, user_id):
+        raise HTTPException(status_code=403, detail="Utilisateur n'a pas les permissions")
+    
+    # Validation fichier
+    chemin_image = ""
+    if pochette is not None:
+        extension_permises = {"jpeg", "jpg", "png", "svg"}
+        extension_fichier = pochette.filename.rsplit(".", 1)[-1].lower()
+        if extension_fichier not in extension_permises or pochette.content_type not in ["image/png", "image/jpeg", "image/svg+xml"]:
+            raise HTTPException(status_code=400, detail="Type image non autorisé")
+        # Créer le chemin du fichier
+        nouveau_nom_fichier = f"{uuid.uuid4()}.{extension_fichier}"
+        chemin_rep_ressources = os.path.join(os.path.dirname(os.getcwd()), NOM_REP_RESSOURCES)
+        chemin_image = os.path.join(chemin_rep_ressources, NOM_REP_IMAGES, nouveau_nom_fichier)
+   
+    # Copie le fichier dans le chemin donné
+    with open(chemin_image, "wb") as buffer:
+        shutil.copyfileobj(pochette.file, buffer)
+
+    # Validation champs album
+    print(titre)
+    print(typeAlbum)
+    print(anneeAlbum)
+    if (not titre or typeAlbum not in ["single", "microalbum", "album", "compilation"] or not anneeAlbum):
+        raise HTTPException(status_code=400, detail="Information de l'album invalide")
+
+    # Ajouter l'album a la base de données
+    try:
+        connexion = request.app.state.bd
+        curseur = connexion.cursor()
+        curseur.execute("""
+            INSERT INTO albums(id_artiste, titre, type, date_publication, chemin_image)
+            VALUES(?, ?, ?, ?, ?) ON CONFLICT(id_artiste, titre, type) DO NOTHING
+        """,(user_id, titre, typeAlbum, anneeAlbum, chemin_image))
+        connexion.commit() 
+        nouvel_id = curseur.lastrowid
+        return {"ok": True, "id_album": nouvel_id}
+        
+    except Exception as e:
+        print(e)
+
+def __verifier_role_utilisateur(request, id):
+    try:
+        connexion = request.app.state.bd
+        curseur = connexion.cursor()
+        curseur.execute("""
+            SELECT nom_utilisateur FROM utilisateurs
+            WHERE id_utilisateur = ? AND role = 'artiste'
+        """, (id,))
+        resultat = curseur.fetchone()
+        if resultat:
+            return True
+        return False
+    except Exception as e:
+        print(e)
