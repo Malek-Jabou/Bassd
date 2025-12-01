@@ -19,6 +19,7 @@ export default function Playlist() {
     const [selectedPlaylistId, setSelectedPlaylistId] = useState(null);
     const [selectedTrackId, setSelectedTrackId] = useState(null);
     const [queue, setQueue] = useState([]);
+    const [currentlyPlayingQueue, setCurrentlyPlayingQueue] = useState([]);
 
     const [isShuffled, setIsShuffled] = useState(false);
     const [sortBy, setSortBy] = useState("custom");
@@ -27,7 +28,7 @@ export default function Playlist() {
 
     const [musicListIndex, setMusicListIndex] = useState(0);
     const [lastPlayedPlaylistId, setLastPlayedPlaylistId] = useState(null);
-const [lyricsVisible, setLyricsVisible] = useState(false);
+    const [lyricsVisible, setLyricsVisible] = useState(false);
 
 
     function getMockPlaylist(id) {
@@ -127,6 +128,7 @@ const [lyricsVisible, setLyricsVisible] = useState(false);
 
         if (selectedPlaylist.id_liste !== lastPlayedPlaylistId) {
             setQueue(tracks);
+            setCurrentlyPlayingQueue(tracks);
             setSelectedTrackId(tracks[0]?.id_musique);
             setLastPlayedPlaylistId(selectedPlaylist.id_liste);
             setIsPlaying(true);
@@ -150,6 +152,7 @@ const [lyricsVisible, setLyricsVisible] = useState(false);
         ];
 
         setQueue(rotatedQueue);
+        setCurrentlyPlayingQueue(rotatedQueue);
         setSelectedTrackId(trackId);
         setMusicListIndex(0);
         setIsPlaying(true);
@@ -222,6 +225,8 @@ const [lyricsVisible, setLyricsVisible] = useState(false);
                 {selectedPlaylist && (
                     <Joueur_musique
                         listeEcoutee={queue}
+                        setQueue={setQueue}
+                        queueComplete={currentlyPlayingQueue}
                         indiceChansonJouee={0}
                         isShuffled={isShuffled}
                         handleShuffle={handleShuffle}
