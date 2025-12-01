@@ -115,3 +115,15 @@
   height: 4.2rem;
   width: 100%;
 }
+
+.erreur-creation-album {
+  color: rgb(129, 15, 15);
+  font-weight: bold;
+  font-size: large;
+}
+
+.conf-creation-album {
+  color: rgb(16, 82, 36);
+  font-weight: bold;
+  font-size: large;
+}

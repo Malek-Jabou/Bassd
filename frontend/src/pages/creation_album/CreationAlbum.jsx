@@ -5,33 +5,17 @@ import imageDefault from "../../assets/ImagePlaylistDefaut.png"
 
 export default function CreerAlbum() {
 
-  const mockListe = [
-    {
-    titre: "Titre1",
-    artiste: "Artiste1",
-    duree: "123"
-  },
-    {
-    titre: "Titre1",
-    artiste: "Artiste1",
-    duree: "115"
-  },
-    {
-    titre: "Titre1",
-    artiste: "Artiste1",
-    duree: "1009"
-  }
-];
 
+  const [artisteCourant, setArtisteCourant] = useState("");
   const [dureeMusique, setDureeMusique] = useState(null);
-
   const [fichierMusique, setFichierMusique] = useState(null)
+  const [fichierImage, setfichierImage] = useState(null);
 
   const [lienImage, setLienImage] = useState(imageDefault);
   const [estChange, setEstChange] = useState(false);
   const [typeAlbum, setTypeAlbum] = useState("select");
   const [anneeAlbum, setAnneeAlbum] = useState("")
-  const [listeMusique, setListeMusique] = useState(mockListe);
+  const [listeMusique, setListeMusique] = useState([]);
   const [titreAlbum, setTitreAlbum] = useState("");
   const [listeArtistes, setListeArtistes] = useState([]);
   const [titreMusique, setTitreMusique] = useState("");
@@ -47,6 +31,10 @@ export default function CreerAlbum() {
   const [erreurTitreMusique, setErreurTitreMusique] = useState("");
   const [erreurAnneeMusique, setErreurAnneeMusique] = useState("");
   const [erreurFichierMusique, setErreurFichierMusique] = useState("");
+
+  const [erreurCreationAlbum, setErreurCreationAlbum] = useState("");
+  const [confCreationAlbum, setConfCreationAlbum] = useState("");
+
 
   function modifierFichierImage() {
     const fichier = event.target.files[0];
@@ -67,17 +55,17 @@ export default function CreerAlbum() {
   }
 
 
-  function ajouterMusiqueAlbum() {
+  function ajouterMusiqueListe() {
     if (erreurTitreMusique || erreurAnneeMusique || erreurFichierMusique) return;
     if (!titreMusique || !anneeMusique) return;
     const chanson = {
         titre: titreMusique,
-        artiste: "TODO",
+        artiste: artisteMusique,
         paroles: paroleMusique,
         duree: dureeMusique,
         cheminMusique: cheminFichierMusique 
     };
-     ajouterChanson(chanson);
+    ajouterChanson(chanson);
   }
 
   function handleFichierMusique(e) {
@@ -97,7 +85,6 @@ export default function CreerAlbum() {
   }
 
   function validerAnnee(valeur) {
-    console.log(listeArtistes)
     if (!valeur) return "L'année est obligatoire."
     const annee = Number(valeur);
     const anneeActuelle = new Date().getFullYear();
@@ -118,6 +105,40 @@ export default function CreerAlbum() {
     return "L'artiste n'est pas connu de notre système";
   }
 
+  async function creerNouvelAlbum() {
+    const donneesAlbum = new FormData();
+    donneesAlbum.append("pochette", fichierImage);
+    donneesAlbum.append("titre", titreAlbum);
+    donneesAlbum.append("anneeAlbum", anneeAlbum);
+    donneesAlbum.append("typeAlbum", typeAlbum);
+    const reponse = await fetch("http://localhost:8000/album/nouveau/", {
+      method: "POST",
+      credentials: "include",
+      body: donneesAlbum,
+    });
+    if (!reponse.ok) {
+        setErreurCreationAlbum("Erreur lors de la création de l'album")
+    } else {
+        const data = await reponse.json();
+        setErreurCreationAlbum("")
+        return data["id_album"];
+    }
+  }
+
+  function ajouterMusiqueAlbum(musique, id) {
+
+  }
+
+  function ajouterAlbum() {
+    if (!titreAlbum || !anneeAlbum || !typeAlbum) return;
+    const id_album = creerNouvelAlbum();
+    console.log(id_album);
+    listeMusique.forEach(musique => {
+        ajouterMusiqueAlbum(musique, id_album);        
+    });
+    setConfCreationAlbum("La création de l'album a bien été effectué")
+
+  }
 
   useEffect(() => {
     // Fetch l`ensemble des artistes pour la vérification
@@ -130,6 +151,21 @@ export default function CreerAlbum() {
       .catch((err) => console.error(err));
   }, [])
 
+  useEffect(() => {
+    fetch("http://localhost:8000/utilisateur_courant/", {
+      credentials: "include" 
+    })
+      .then(res => {
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        return res.json();
+      })
+      .then(data => {
+        setArtisteCourant(data.nom_utilisateur);
+      })
+      .catch(err => {
+        console.error("Erreur:", err);
+      });
+  }, [])
 
   return (
     <div className="creation-album-page flex-column">
@@ -141,6 +177,8 @@ export default function CreerAlbum() {
               <h2 className="fs-2 gris">Cr&eacute;er un nouvel album</h2>
             </div>
             <h2 className="fs-4 gris">Information générale</h2>
+            {erreurCreationAlbum ? <div className="erreur-creation-album">{erreurCreationAlbum}</div>: ""}
+            {confCreationAlbum ? <div className="conf-creation-album">{confCreationAlbum}</div>: ""}
             <div className="d-flex flex-column m-2 justify-content-center container-form-item">
               <label className="gris text-start" htmlFor="identifiant">Titre de l'album</label>
               <input className={`form-control rounded ${(titreAlbum === "") ? "" : erreurTitreAlbum ? "is-invalid" : "is-valid"}`} type="text" id="identifiant" onChange={(e) => {
@@ -189,10 +227,14 @@ export default function CreerAlbum() {
             
             <div className="container-form-item">
               <h2 className="fs-4 gris">Contenu de l'album</h2>
-              <div className="d-flex">
-                <div className="text-align-center bouton-ajouter-chanson d-flex flex-row align-items-center gap-2" data-bs-toggle="modal" data-bs-target="#staticBackdrop">
+              <div className="d-flex flex-row justify-content-between">
+                <div className="text-align-center bouton-ajouter-chanson d-flex flex-row align-items-center" data-bs-toggle="modal" data-bs-target="#staticBackdrop">
                   <i className="bi bi-plus" style={{fontSize: "2rem", color: "#C0C0C5"}}></i>
                   <div className="gris fw-bolder">Ajouter une chanson</div>
+                </div>
+                <div className="text-align-center bouton-ajouter-chanson d-flex flex-row align-items-center gap-2" onClick={ajouterAlbum}>
+                  <div className="gris fw-bolder">Créer l'album</div>
+                  <i className="bi bi-disc" style={{fontSize: "1.5rem", color: "#C0C0C5"}}></i>
                 </div>
               </div>
             </div>
@@ -279,7 +321,7 @@ export default function CreerAlbum() {
           </div>
             <div className="modal-footer">
               <button type="button" className="btn btn-danger" data-bs-dismiss="modal">Annuler</button>
-              <button type="button" className="btn" data-bs-dismiss="modal" onClick={ajouterMusiqueAlbum} disabled={
+              <button type="button" className="btn" data-bs-dismiss="modal" onClick={ajouterMusiqueListe} disabled={
                 !titreMusique ||            
                 !!erreurTitreMusique ||     
                 !anneeMusique ||            
