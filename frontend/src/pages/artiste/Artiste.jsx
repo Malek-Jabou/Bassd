@@ -16,21 +16,36 @@ export default function Artiste({ idArtiste, estProprietaire, utilisateurCourant
         courriel: "",
         mot_de_passe: "",
         bio: "",
-        role: "artiste",
+        theme: "dark",
     });
+
     const [erreur, setErreur] = useState("");
     const [toast, setToast] = useState("");
 
-    // Quand on a les données, on initialise le formulaire pour le propriétaire
+    function appliquerTheme(theme) {
+        const body = document.body;
+        if (theme === "light") {
+            body.classList.add("theme-light");
+            body.classList.remove("theme-dark");
+        } else {
+            body.classList.add("theme-dark");
+            body.classList.remove("theme-light");
+        }
+    }
+
     useEffect(() => {
         if (estProprietaire && utilisateurCourant && artiste) {
+            const theme = utilisateurCourant.theme || "dark";
+
             setFormData({
                 nom: utilisateurCourant.nom_utilisateur || artiste.nom_utilisateur || "",
                 courriel: utilisateurCourant.courriel || "",
                 mot_de_passe: "",
                 bio: utilisateurCourant.bio || artiste.biographie || "",
-                role: utilisateurCourant.role || "artiste",
+                theme: theme,
             });
+
+            appliquerTheme(theme);
         }
     }, [estProprietaire, utilisateurCourant, artiste]);
 
@@ -39,7 +54,6 @@ export default function Artiste({ idArtiste, estProprietaire, utilisateurCourant
 
     const { nom_utilisateur, biographie, pays, albums = [] } = artiste;
 
-    // image principale de l'artiste : 1er album ou image par défaut
     const coverImage =
         albums.length > 0 && albums[0].chemin_image?.trim()
             ? albums[0].chemin_image
@@ -68,16 +82,21 @@ export default function Artiste({ idArtiste, estProprietaire, utilisateurCourant
         navigate(`/album/${albumId}`);
     };
 
-    // Gestion formulaire édition
     function handleChange(e) {
         const { name, value } = e.target;
         setFormData((prev) => ({ ...prev, [name]: value }));
+        setFormData(prev => ({ ...prev, [name]: value }));
+
+        if (name === "theme") {
+            appliquerTheme(value);
+        }
     }
 
     function validerForm(data) {
         const errors = [];
-        if (!data.nom.trim() || !data.courriel.trim() || !data.mot_de_passe.trim()) {
-            errors.push("Veuillez remplir le nom, le courriel et le mot de passe.");
+
+        if (!data.nom.trim() || !data.courriel.trim()) {
+            errors.push("Veuillez remplir au minimum le nom et le courriel.");
         }
 
         const regexEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -109,7 +128,7 @@ export default function Artiste({ idArtiste, estProprietaire, utilisateurCourant
                     courriel: formData.courriel,
                     mot_de_passe: formData.mot_de_passe,
                     bio: formData.bio,
-                    role: formData.role,
+                    theme: formData.theme,
                 }),
             });
 
@@ -120,7 +139,8 @@ export default function Artiste({ idArtiste, estProprietaire, utilisateurCourant
             }
 
             setToast("Profil mis à jour avec succès !");
-            setTimeout(() => setToast(""), 2500);
+            setTimeout(() => setToast(""), 2000);
+            setTimeout(() => navigate("/profil"), 1000);
 
         } catch (err) {
             console.error("Erreur modification profil artiste:", err);
@@ -134,7 +154,6 @@ export default function Artiste({ idArtiste, estProprietaire, utilisateurCourant
 
             <div className="container-fluid">
                 <div className="artist-container container p-5 background-form rounded border border-dark">
-                    {/* ===== HEADER ARTISTE ===== */}
                     <div className="artist-header d-flex flex-column flex-md-row align-items-center gap-4 mb-4">
                         <div className="artist-cover-wrapper">
                             <img
@@ -175,7 +194,6 @@ export default function Artiste({ idArtiste, estProprietaire, utilisateurCourant
                                 <p className="artist-bio gris">{displayBio}</p>
                             )}
 
-                            {/* Champs supplémentaires visibles UNIQUEMENT pour l’artiste */}
                             {estProprietaire && (
                                 <form
                                     className="artist-edit-form d-flex flex-column gap-2 mt-3"
@@ -197,15 +215,15 @@ export default function Artiste({ idArtiste, estProprietaire, utilisateurCourant
 
                                         <div>
                                             <label className="form-label violet">
-                                                Rôle
+                                                Thème
                                                 <select
-                                                    name="role"
+                                                    name="theme"
                                                     className="form-select"
-                                                    value={formData.role}
+                                                    value={formData.theme}
                                                     onChange={handleChange}
                                                 >
-                                                    <option value="auditeur">Auditeur</option>
-                                                    <option value="artiste">Artiste</option>
+                                                    <option value="light">Mode clair</option>
+                                                    <option value="dark">Mode sombre</option>
                                                 </select>
                                             </label>
                                         </div>
@@ -247,12 +265,10 @@ export default function Artiste({ idArtiste, estProprietaire, utilisateurCourant
                         </div>
                     </div>
 
-                    {/* ===== SECTION ALBUMS ===== */}
                     <div className="artist-section">
                         <div className="d-flex justify-content-between align-items-center mb-3">
                             <h2 className="fs-4 violet mb-0">Albums</h2>
 
-                            {/* On pourra brancher ici un vrai formulaire d’ajout plus tard */}
                             {estProprietaire && (
                                 <button
                                     type="button"
