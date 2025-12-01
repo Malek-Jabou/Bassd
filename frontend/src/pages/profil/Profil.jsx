@@ -57,21 +57,11 @@ export default function Profil() {
                             </div>
 
                             <div className="bouton">
-                                {data.role === "artiste" ? (
-                                    // si artiste : aller direct à sa page artiste
-                                    <Link to={`/artiste/${data.id_utilisateur}`} className="lien">
-                                        Modifier
-                                    </Link>
-                                ) : (
-                                    // sinon : page de modification classique
-                                    <Link to="/modifier_profil" className="lien">
-                                        Modifier
-                                    </Link>
-                                )}
+                                <Link to="/modifier_profil" className="lien">
+                                    Modifier
+                                </Link>
                                 <button onClick={gererDeconnexion}>Déconnexion</button>
                             </div>
-
-
                         </div>
                     )
                 )}
