@@ -132,6 +132,8 @@ export default function Joueur_musique({ listeEcoutee, setQueue, queueComplete, 
 
     if (onNextTrack && (action === "next" || action === "fin")) {
         onNextTrack(newQueue[0].id_musique, 0);
+    } else if (onPrevTrack && action === "prev") {
+        onPrevTrack(newQueue[0].id_musique, 0);
     }
   };
 
