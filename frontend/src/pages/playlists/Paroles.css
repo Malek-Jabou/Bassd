@@ -1,0 +1,63 @@
+.lyrics-panel-container {
+    position: fixed;
+    top: 0;
+    right: 0;
+    height: 100%;
+    display: flex;
+    z-index: 100;
+}
+
+.lyrics-panel {
+    width: 300px;
+    height: 100%;
+    background: #05060a;
+    color: white;
+    border-left: 1px solid #1a1f2a;
+    padding: 1rem;
+    box-shadow: -2px 0 10px rgba(0, 0, 0, 0.5);
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.3s ease, opacity 0.3s ease;
+    transform: translateX(100%);
+    opacity: 0;
+    pointer-events: none;
+}
+
+.lyrics-panel.visible {
+    transform: translateX(0);
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.lyrics-tab {
+    position: absolute;
+    top: 18%;
+    right: 0;
+    transform: translateY(-50%);
+    width: 30px;
+    height: 100px;
+    background: #1a1f2a;
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    border-radius: 5px 0 0 5px;
+    writing-mode: vertical-rl;
+    font-weight: bold;
+    user-select: none;
+    transition: right 0.3s ease;
+    z-index: 10;
+}
+
+
+.lyrics-panel.visible+.lyrics-tab {
+    right: 300px;
+}
+
+
+.lyrics-content {
+    overflow-y: auto;
+    word-wrap: break-word;
+    padding-right: 2px;
+}
