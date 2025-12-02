@@ -2,9 +2,7 @@ from app.services import constructeur_chemin as cc
 
 class Musique:
 
-    URL_FICHIER_MP3 = "http://localhost:8000/fichiers_mp3/"
-
-    def __init__(self, id_musique=-1, nom_artiste="", titre="", duree=1, date_publication="", paroles="", chemin_fichier="", id_album=0, nom_album="", id_artiste=None,):
+    def __init__(self, id_musique=-1, nom_artiste="", titre="", duree=1, date_publication="", paroles="", chemin_fichier="", id_album=0, nom_album="", id_artiste=None, chemin_image=""):
         self.__identifiant = id_musique
         self.__titre = titre
         self.__duree = duree

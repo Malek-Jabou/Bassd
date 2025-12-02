@@ -4,8 +4,7 @@ import BoutonVoirPlus from "./BoutonVoirPlus";
 import ModalAjoutVersPlaylist from "./ModalAjoutVersPlaylist";
 import "./PlaylistContent.css";
 
-import { Link } from "react-router-dom";
-import { useState } from "react";
+import { Link, useNavigate } from "react-router-dom";
 
 export default function PlaylistContent({
     playlists,
@@ -32,7 +31,7 @@ export default function PlaylistContent({
     setMusiqueAjout
 }) {
 
-    
+    const navigate = useNavigate();
 
 
     if (!selectedPlaylist) {
@@ -138,6 +137,16 @@ export default function PlaylistContent({
                                 setSelectedTrackId={setSelectedTrackId}
                                 setIndiceChansonJouee={setMusicListIndex}
                             />
+
+                            <button 
+                                type="button"
+                                className="playlist-action-btn"
+                                onClick={() => {navigate(`/modifier_info_liste/${selectedPlaylist.id_liste}`)}}
+                            >
+                                <i className="bi bi-pencil-fill"></i>
+                            </button>
+
+
                         </div>
                     </div>
                 </div>
