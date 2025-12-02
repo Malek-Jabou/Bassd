@@ -1,13 +1,23 @@
 import Dropdown from "../../components/Dropdown";
+import ModalAjoutVersPlaylist from "./ModalAjoutVersPlaylist";
 
 import "./ResultatsRecherche.css";
 
-export default function ResultatsRecherche({ resultatsRecherche }) {
+export default function ResultatsRecherche({ 
+    resultatsRecherche,
+    estModalOuvert,
+    setEstModalOuvert, 
+    playlists, 
+    idListe,
+    setIdListe,
+    musiqueAjout,
+    setMusiqueAjout
+}) {
 
-    const optionsChanson = [
-        { titre: "Ajouter à une playlist", onClick: () => {}, classeIcone: "bi bi-plus-circle" },
-    ]
-
+    const gererAjoutMusique = (idMusique) => {
+        setEstModalOuvert(true);
+        setMusiqueAjout(idMusique);
+    }
 
     return <>
 
@@ -51,6 +61,12 @@ export default function ResultatsRecherche({ resultatsRecherche }) {
                         <div className="conteneur-ligne-chansons overflow-y-auto">
 
                             {resultatsRecherche["chansons"].map((chanson, index) => {
+
+                                const optionsChanson = [
+                                    { titre: "Ajouter à une playlist", onClick: () => {gererAjoutMusique(chanson.id_musique)}, classeIcone: "bi bi-plus-circle" },
+                                ]
+
+
                                 return (
                                     <div key={index} className="ligne-resultat">
                                         <img className="image-resultat" src={chanson.chemin_image} alt={chanson.titre} />
@@ -103,5 +119,9 @@ export default function ResultatsRecherche({ resultatsRecherche }) {
 
             </div>
         }
+
+
+        {estModalOuvert && <ModalAjoutVersPlaylist setEstModalOuvert={setEstModalOuvert} playlists={playlists}
+                                            idListe={idListe} setIdListe={setIdListe} musiqueAjout={musiqueAjout}/> }
     </>
 }

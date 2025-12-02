@@ -82,7 +82,8 @@ async def obtenir_liste(request: Request):
         }
         return donnees_liste
     
-    except Exception:
+    except Exception as e:
+        print(e)
         raise HTTPException(status_code=500, detail="Erreur interne du serveur")
 
 

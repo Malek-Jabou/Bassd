@@ -2,6 +2,7 @@ import './ModifierInfoListe.css'
 import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { useParams } from "react-router-dom";
+import { supprimerListeLecture } from '../../api/liste_lecture';
 
 import imageDefaut from '../../assets/ImagePlaylistDefaut.png'
 import 'bootstrap/dist/css/bootstrap.min.css';
@@ -217,7 +218,7 @@ export default function ModifierProfil() {
                       </div>
                       <div className="modal-footer">
                         <button type="button" className="btn btn-secondary" data-bs-dismiss="modal">Annuler</button>
-                        <button onClick={supprimerListe} type="button" className="btn btn-danger" data-bs-dismiss="modal">Supprimer la liste</button>
+                        <button onClick={() => supprimerListeLecture(idListe)} type="button" className="btn btn-danger" data-bs-dismiss="modal">Supprimer la liste</button>
                       </div>
                     </div>
                   </div>
