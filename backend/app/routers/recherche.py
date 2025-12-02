@@ -1,11 +1,13 @@
 from fastapi import APIRouter, HTTPException, Request
 from app.services import musique as m
+from app.services import artiste as a
+from app.services import resultat_recherche as rr
 
 router = APIRouter()
 
 @router.get("/recherche")
 def effectuer_recherche_vide():
-    return []
+    return {}
 
 @router.get("/recherche/{motif}")
 def effectuer_recherche(motif: str, request: Request):
@@ -33,9 +35,25 @@ def effectuer_recherche(motif: str, request: Request):
             )
             for musique in resultats
         ]
+
+        curseur.execute("""
+            SELECT id_utilisateur, nom_utilisateur FROM utilisateurs
+            WHERE role = 'artiste' AND nom_utilisateur like lower(?);""", (f'%{motif}%',))
+        
+        resultats = curseur.fetchall()
+
+        artistes = [
+            a.Artiste(
+                id_artiste=artiste[0],
+                nom_artiste=artiste[1]
+            )
+            for artiste in resultats
+        ]
+
+        resultat_recherche = rr.ResultatRecherche(musiques, artistes)
+
+        return resultat_recherche.convertir_vers_dictionnaire()
         
     except Exception as e:
         print(e)
         raise HTTPException(status_code=500, detail="Erreur interne du serveur")
-
-    return [m.convertir_vers_dictionnaire() for m in musiques]

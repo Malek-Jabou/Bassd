@@ -28,7 +28,7 @@ async def creer_liste(request: Request):
     try:
         connexion = request.app.state.bd
         curseur = connexion.cursor()
-        curseur.execute(""" SELECT nom_utilisateur FROM utilisateurs WHERE id_utilisateur = ?""", user_id)
+        curseur.execute(""" SELECT nom_utilisateur FROM utilisateurs WHERE id_utilisateur = ?""", (user_id,))
 
         colonne_nom_utilisateur = curseur.fetchone()
 
@@ -49,7 +49,8 @@ async def creer_liste(request: Request):
         connexion.commit()
         return {"id_liste": curseur.lastrowid }
     
-    except Exception:
+    except Exception as e:
+        print(e)
         raise HTTPException(status_code=500, detail="Erreur interne du serveur")
 
 @router.post("/obtenir_liste/")

@@ -39,7 +39,7 @@ export default function PlaylistSidebar({ playlists, selectedPlaylistId, setSele
 
             <LogoBassd />
 
-            <hr class="playlist-sidebar-divider" />
+            <hr className="playlist-sidebar-divider" />
 
 
             <div className="sidebar-header">

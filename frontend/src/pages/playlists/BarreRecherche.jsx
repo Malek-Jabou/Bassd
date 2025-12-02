@@ -31,7 +31,7 @@ export default function BarreRecherche({ setVueActuelle, setResultatsRecherche }
 
         <div className="wrapper-barre-recherche">
 
-            <i class="bi bi-search icone-recherche"></i>
+            <i className="bi bi-search icone-recherche"></i>
 
             <input 
                 className="barre-recherche" 

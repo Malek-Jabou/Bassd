@@ -11,7 +11,7 @@ export default function ResultatsRecherche({ resultatsRecherche }) {
 
     return <>
 
-        {resultatsRecherche.length === 0 ? 
+        {Object.keys(resultatsRecherche).length === 0 ? 
             <div className="conteneur-resultats">
                 <span className="resultats-vide">Aucun résultat n'a été trouvé</span>
             </div>    
@@ -26,10 +26,9 @@ export default function ResultatsRecherche({ resultatsRecherche }) {
                         <span className="header-section">Meilleur résultat</span>
 
                         <div className="meilleur-resultat">
-                            <img className="image-meilleur-resultat" src={resultatsRecherche[0].chemin_image} alt={resultatsRecherche[0].titre} />
-                            <span className="titre-meilleur-resultat">{resultatsRecherche[0].titre}</span>
+                            <img className="image-meilleur-resultat" src={resultatsRecherche["chansons"][0].chemin_image} alt={resultatsRecherche["chansons"][0].titre} />
+                            <div className="titre-meilleur-resultat">{resultatsRecherche["chansons"][0].titre}</div>
                             <span className="type-resultat">Chanson</span>
-
                         </div>
 
                     </div>
@@ -38,29 +37,54 @@ export default function ResultatsRecherche({ resultatsRecherche }) {
 
                         <span className="header-section">Chansons</span>
 
-                        {resultatsRecherche.map((resultat, index) => {
-                            return (
-                                <div key={index} className="ligne-resultat">
-                                    <img className="image-resultat" src={resultat.chemin_image} alt={resultat.titre} />
 
-                                    <div className="conteneur-titre-artiste">
-                                        <span className="nom-chanson">{resultat.titre}</span>
-                                        <span className="nom-artiste">{resultat.nom_artiste}</span>
+                        <div className="conteneur-ligne-chansons overflow-y-auto">
+
+                            {resultatsRecherche["chansons"].map((chanson, index) => {
+                                return (
+                                    <div key={index} className="ligne-resultat">
+                                        <img className="image-resultat" src={chanson.chemin_image} alt={chanson.titre} />
+
+                                        <div className="conteneur-titre-artiste">
+                                            <div className="nom-chanson">{chanson.titre}</div>
+                                            <div className="nom-artiste">{chanson.nom_artiste}</div>
+                                        </div>
+
+                                        <span className="duree-chanson">{Math.floor(chanson.duree / 60)}: 
+                                            {Math.floor(chanson.duree % 60).toString().padStart(2, "0")}</span>
+
+
+                                        <Dropdown itemsMenu={optionsChanson} classeIcone={"bi bi-three-dots"}/>
                                     </div>
-
-                                    <span className="duree-chanson">{Math.floor(resultat.duree / 60)}: 
-                                        {Math.floor(resultat.duree % 60).toString().padStart(2, "0")}</span>
-
-
-                                    <Dropdown itemsMenu={optionsChanson} classeIcone={"bi bi-three-dots"}/>
-                                </div>
-                            )
-                        })}
+                                )
+                            })}
+                        </div>
 
                     </div>
                 </div>
 
                 <div className="conteneur-bas-resultats">
+
+                    <div className="conteneur-resultats-artistes">
+                        {resultatsRecherche["artistes"].map((artiste, index) => {
+                            return (
+
+                                <div key={index} className="artiste">
+                                    <img 
+                                        className="image-artiste" 
+                                        src="/default_profile_picture.jpg" 
+                                        alt="image-artiste"
+                                    ></img>
+
+                                    <span className="nom-artiste">{artiste.nom_artiste}</span>
+                                </div>
+
+                            )
+                        })}
+
+
+                    </div>
+                    
 
                 </div>
 

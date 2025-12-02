@@ -12,7 +12,7 @@ import "./Playlists.css";
 
 export default function Playlist() {
 
-    const [resultatsRecherche, setResultatsRecherche] = useState([]);
+    const [resultatsRecherche, setResultatsRecherche] = useState({});
 
     const mockMode = false;
 
