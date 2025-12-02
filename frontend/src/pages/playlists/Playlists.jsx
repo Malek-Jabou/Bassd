@@ -210,14 +210,11 @@ export default function Playlist() {
                         {composantesVuePrincipale[vueActuelle]}
                     </div>
 
-                    <div className="dashboard-sidebar-right">
-                        <Paroles
-                            trackId={selectedTrackId}
-                            visible={lyricsVisible}
-                            onToggle={() => setLyricsVisible(v => !v)}
-                        />
-
-                    </div>
+                    <Paroles
+                        trackId={selectedTrackId}
+                        visible={lyricsVisible}
+                        onToggle={() => setLyricsVisible(v => !v)}
+                    />
                 </div>
             </div>
 

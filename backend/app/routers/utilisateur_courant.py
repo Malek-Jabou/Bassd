@@ -41,7 +41,7 @@ async def utilisateur_courant(request: Request):
         ) = utilisateur
 
         result = {
-            "id_utilisateur": id_utilisateur,  # 👈 important pour ton wrapper
+            "id_utilisateur": id_utilisateur,  
             "nom_utilisateur": nom_utilisateur,
             "courriel": courriel,
             "role": role,
