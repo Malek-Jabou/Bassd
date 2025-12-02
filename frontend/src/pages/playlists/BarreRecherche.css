@@ -1,0 +1,42 @@
+.wrapper-barre-recherche {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 1rem;
+    width: 50%;
+    padding: 0.3rem 1rem 0.3rem 1rem;
+    border: 1px solid rgb(57, 57, 65);
+    border-radius: 30px;
+    background-color: var(--card-bg);
+    transition: border-color 0.2s ease-in;
+}
+
+.icone-recherche {
+    flex: 0 0 5%;
+    color: var(--muted-text);
+}
+
+.barre-recherche {
+    flex: 0 0 95%;
+    padding-right: 1rem;
+    color: var(--text-color);
+    border: none;
+    background: none;
+}
+
+.barre-recherche:focus {
+    color: var(--text-color);
+    outline: none;
+}
+
+.barre-recherche::placeholder {
+    color: var(--muted-text);
+}
+
+.wrapper-barre-recherche:focus-within {
+    border-color: var(--accent-color);
+}
+
+.wrapper-barre-recherche:focus-within .icone-recherche {
+    color: var(--accent-color);
+}

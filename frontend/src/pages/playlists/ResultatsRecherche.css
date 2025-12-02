@@ -1,0 +1,190 @@
+.conteneur-resultats {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 2rem;
+    color: var(--text-color);
+}
+
+.conteneur-haut-resultats {
+    width: 100%;
+    display: flex;
+    flex-direction: row;
+    gap: 2%;
+    margin-bottom: 2rem;
+}
+
+.conteneur-meilleur-resultat {
+    flex: 0 0 39%;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    min-width: 0;
+}
+
+/* ===== MEILLEUR RÉSULTAT ===== */
+
+.meilleur-resultat {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    background-color: var(--card-bg);   /* theme-based */
+    padding: 1rem;
+    border-radius: 5px;
+    min-width: 0;
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.18);
+}
+
+body.theme-light .meilleur-resultat {
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.06);
+}
+
+.image-meilleur-resultat {
+    aspect-ratio: 1 / 1;
+    width: 80px;
+    border-radius: 5px;
+}
+
+.titre-meilleur-resultat {
+    width: 100%;
+    padding-top: 0.5rem;
+    font-weight: bold;
+    font-size: 1.5rem;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    overflow: hidden;
+    text-align: left;
+}
+
+.type-resultat {
+    color: var(--muted-text);
+}
+
+/* ===== LISTE DES CHANSONS ===== */
+
+.conteneur-resultats-chansons {
+    width: 100%;
+    flex: 0 0 59%;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.header-section {
+    font-weight: bold;
+    font-size: 1.2rem;
+    padding-bottom: 0.5rem;
+    text-align: left;
+    width: 100%;
+}
+
+.conteneur-ligne-chansons {
+    width: 100%;
+    max-height: 35vh;
+}
+
+.ligne-resultat {
+    width: 95%;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    border-radius: 10px;
+    transition: background-color 0.15s ease;
+}
+
+/* Hover colors adapt to theme */
+body.theme-dark .ligne-resultat:hover {
+    background-color: rgb(48, 52, 62);
+}
+
+body.theme-light .ligne-resultat:hover {
+    background-color: rgba(0, 0, 0, 0.04);
+}
+
+.image-resultat {
+    flex: 0 0 12%;
+    aspect-ratio: 1 / 1;
+    width: 30px;
+    padding: 0.5rem;
+    border-radius: 2px;
+}
+
+.conteneur-titre-artiste {
+    flex: 0 0 63%;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+}
+
+/* ===== LIENS ARTISTES ===== */
+
+.nom-artiste {
+    text-decoration: none;
+    font-size: 0.9rem;
+    color: var(--muted-text);
+}
+
+.nom-artiste:hover {
+    cursor: pointer;
+    text-decoration: underline;
+}
+
+/* meilleur résultat artiste */
+.blanc-artiste {
+    font-size: 1rem;
+    color: var(--text-color);
+}
+
+/* durée */
+.duree-chanson {
+    flex: 0 0 18%;
+    color: var(--muted-text);
+}
+
+/* (semble inutilisée, mais je la laisse) */
+.ligne-resultat.bouton-toggle-custom {
+    color: white;
+    background: white;
+}
+
+/* ===== SECTION DU BAS : ARTISTES ===== */
+
+.conteneur-bas-resultats {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.conteneur-resultats-artistes {
+    width: 100%;
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 1rem 5%;
+    justify-content: center;
+    max-height: 30vh;
+    padding-top: 1rem;
+}
+
+.artiste {
+    flex: 0 0 15%;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.image-artiste {
+    aspect-ratio: 1 / 1;
+    width: 6rem;
+    border-radius: 50%;
+}
+
+/* message "Aucun résultat" */
+.resultats-vide {
+    color: var(--muted-text);
+}

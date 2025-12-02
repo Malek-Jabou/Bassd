@@ -1,62 +1,85 @@
-.custom-range-darkgrey {
-  -webkit-appearance: none; /* Chrome, Safari */
-  -moz-appearance: none;    /* Firefox */
-  appearance: none; 
-  flex-grow: 1;
-  height: 8px;
-  border-radius: 4px;
-  background-color: #222;
-  margin: 0 8px;
-  cursor: pointer;
+.wrapper-barre-progression {
+  position: relative;
+  width: 100%;
+  height: 0.3rem;
 }
 
-/* Chrome / Safari */
-.custom-range-darkgrey::-webkit-slider-runnable-track {
-  height: 8px;
-  border-radius: 3px;
-  background: linear-gradient(
-    to right,
-    #777 0%,
-    #777 var(--progress, 0%),
-    #333 var(--progress, 0%),
-    #333 100%
-  );
+.barre-complete {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  border-radius: 10px;
+  background-color: rgb(66, 66, 66);
+  height: 0.3rem;
+  z-index: 1;
 }
 
-.custom-range-darkgrey::-webkit-slider-thumb {
+.progression {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  border-radius: 10px;
+  background-color: rgb(255, 255, 255);
+  height: 0.3rem;
+  z-index: 2;
+}
+
+.wrapper-barre-progression:hover .progression {
+  background-color: rgb(247, 151, 250);
+}
+
+.manipulateur-progres {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 0.3rem;
+  z-index: 3;
+
+  -webkit-appearance: none; /* Pour Chrome, Safari et Edge */
+  -moz-appearance: none;    /* Pour Firefox */
+  appearance: none;
+  background: transparent;
+  border: none;
+}
+
+/* Style des éléments du range pour Chrome, Safari et Edge */
+.manipulateur-progres::-webkit-slider-thumb {
   -webkit-appearance: none;
+  appearance: none;
   width: 12px;
   height: 12px;
   border-radius: 50%;
-  background: #aaa;
-  border: 2px solid #888;
-  margin-top: -2px;
-  cursor: pointer;
-  transition: transform 0.2s;
+  background: none;
+  border: none;
+  box-shadow: none;
+  opacity: 0;
+  transition: opacity 0.15s, background-color 0.15s;
 }
 
-.custom-range-darkgrey::-webkit-slider-thumb:hover {
-  transform: scale(1.2);
+.wrapper-barre-progression:hover .manipulateur-progres::-webkit-slider-thumb {
+  opacity: 1;
+  background: white;
 }
 
-/* Firefox */
-.custom-range-darkgrey::-moz-range-track {
-  height: 12px;
-  border-radius: 6px;
-  background: #333;
-}
-
-.custom-range-darkgrey::-moz-range-progress {
-  background-color: #777;
-  height: 12px;
-  border-radius: 6px;
-}
-
-.custom-range-darkgrey::-moz-range-thumb {
+/* Style des éléments du range pour Firefox */
+.manipulateur-progres::-moz-range-thumb {
+  -webkit-appearance: none;
+  appearance: none;
   width: 12px;
   height: 12px;
-  background: #aaa;
   border-radius: 50%;
-  border: 2px solid #888;
-  cursor: pointer;
+  background: none;
+  border: none;
+  box-shadow: none;
+  opacity: 0;
+  transition: opacity 0.15s, background-color 0.15s;
+}
+
+/* Montre le bouton de slide en hover pour Firefox */
+.wrapper-barre-progression:hover .manipulateur-progres::-moz-range-thumb {
+  opacity: 1;
+  background: white;
 }

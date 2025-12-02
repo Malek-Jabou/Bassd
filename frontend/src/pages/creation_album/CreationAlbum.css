@@ -1,0 +1,303 @@
+/* ===========================
+   PAGE CRÉATION ALBUM
+   =========================== */
+
+.creation-album-page {
+    display: flex;
+    flex: 1;
+    box-sizing: border-box;
+    gap: 0;
+    justify-content: center;
+    align-items: flex-start;
+    min-height: 100vh;
+    width: 100vw;
+    background: transparent;
+    color: var(--text-color);
+}
+
+.fill-navbar {
+    height: 4.2rem;
+    width: 100%;
+}
+
+/* ===========================
+   CONTENEUR PRINCIPAL (CARTE)
+   =========================== */
+
+.container-creation-album {
+    width: 100%;
+    display: flex;
+    margin: 0;
+    padding: 20px 0 40px 0;
+    justify-content: center;
+    align-content: center;
+    flex-wrap: wrap;
+}
+
+.container-form {
+    width: 80%;
+    max-width: 1000px;
+    border-radius: 24px;
+    padding: 32px 40px 40px;
+    background-color: var(--card-bg);
+    box-shadow: 0 18px 45px rgba(0, 0, 0, 0.45);
+    border: 1px solid rgba(159, 107, 255, 0.35);
+}
+
+.container-form-item {
+    min-width: 100%;
+}
+
+.container-form h2.fs-2,
+.container-form h2.fs-4 {
+    color: var(--text-color);
+}
+
+/* ===========================
+   COULEURS UTILITAIRES
+   =========================== */
+
+.violet {
+    color: #9F6BFF;
+}
+
+.gris {
+    color: var(--muted-text);
+}
+
+.erreur-creation-album {
+    color: rgb(172, 38, 38);
+    font-weight: 600;
+    font-size: 0.95rem;
+}
+
+.conf-creation-album {
+    color: rgb(16, 122, 52);
+    font-weight: 600;
+    font-size: 0.95rem;
+}
+
+/* ===========================
+   CHAMPS & FORM CONTROLS
+   =========================== */
+
+.container-form-item label {
+    font-size: 0.9rem;
+}
+
+.form-control,
+.form-select {
+    background-color: #ffffff;
+    color: #111;
+}
+
+body.theme-dark .form-control,
+body.theme-dark .form-select {
+    background-color: #15151f;
+    color: var(--text-color);
+    border-color: #444;
+}
+
+body.theme-dark .form-control:focus,
+body.theme-dark .form-select:focus {
+    border-color: #b58fff;
+    box-shadow: 0 0 0 3px rgba(181, 143, 255, 0.35);
+}
+
+.invalid-feedback {
+    display: block;
+}
+
+/* ===========================
+   POCHETTE ALBUM
+   =========================== */
+
+.conteneur-creer-album-pochette {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+}
+
+.conteneur-image-playlist img {
+    width: 220px;
+    height: 220px;
+    object-fit: cover;
+    border-radius: 18px;
+    box-shadow: 0 0 14px rgba(159, 107, 255, 0.4);
+}
+
+.bouton-modifier-creation-album {
+    position: relative;
+    top: 0.25rem;
+    padding: 0.5rem 1.2rem;
+    border-radius: 999px;
+    border: none;
+    background: linear-gradient(90deg, #b26dff, #7d3cff);
+    color: #fff;
+    font-weight: 600;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.12s ease;
+    text-align: center;
+}
+
+.bouton-modifier-creation-album:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 10px 24px rgba(72, 21, 140, 0.45);
+    filter: brightness(1.04);
+}
+
+/* ===========================
+   BOUTONS “AJOUTER / CRÉER”
+   =========================== */
+
+.bouton-ajouter-chanson {
+    border: 0;
+    border-radius: 16px;
+    padding: 4px 12px;
+    color: #f5f5f5;
+    background: rgba(62, 39, 82, 1);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.bouton-ajouter-chanson:hover {
+    background: rgb(83, 53, 110);
+}
+
+body.theme-light .bouton-ajouter-chanson {
+    color: #212121;
+}
+
+/* bouton “Retirer chanson” */
+
+.bouton-retirer-chanson {
+    background-color: rgba(62, 39, 82, 1);
+    border: solid 1px #000;
+    border-radius: 16px;
+    padding: 0 8px;
+    transition: 0.2s;
+    cursor: pointer;
+}
+
+.bouton-retirer-chanson:hover {
+    background-color: rgb(138, 17, 17);
+    color: white;
+}
+
+/* ===========================
+   LISTE DES MORCEAUX
+   =========================== */
+
+.tracks-list {
+    margin-top: 0.75rem;
+}
+
+.track-item {
+    background: rgba(255, 255, 255, 0.94);
+    color: #111;
+    border-radius: 14px;
+    border: 1px solid rgba(159, 107, 255, 0.25);
+    transition: 0.18s;
+}
+
+.track-item + .track-item {
+    margin-top: 0.4rem;
+}
+
+.track-item:hover {
+    background: #f3ecff;
+    box-shadow: 0 0 10px rgba(159, 107, 255, 0.25);
+}
+
+body.theme-dark .track-item {
+    background: #17171f;
+    color: var(--text-color);
+}
+
+body.theme-dark .track-item:hover {
+    background: #1e1e2a;
+}
+
+.track-title {
+    font-weight: 600;
+}
+
+.track-artist {
+    font-size: 0.9rem;
+}
+
+.track-duration {
+    font-size: 0.9rem;
+}
+
+.aucun-morceau {
+    width: 100%;
+    text-align: center;
+}
+
+/* ===========================
+   MODAL (AJOUT CHANSON)
+   =========================== */
+
+.modal-content {
+    background-color: var(--card-bg);
+    color: var(--text-color);
+}
+
+.modal-header,
+.modal-footer {
+    border-color: rgba(255, 255, 255, 0.06);
+}
+
+.modal-title {
+    font-weight: 600;
+}
+
+.modal-footer .btn {
+    background: linear-gradient(90deg, #b26dff, #7d3cff);
+    color: #fff;
+    border: none;
+}
+
+.modal-footer .btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+body.theme-light .bouton-ajouter-chanson {
+    background-color: #f5f0ff; /* clair, un peu violacé */
+    color: #212121;
+    border: 1px solid rgba(159, 107, 255, 0.5);
+    box-shadow: 0 4px 12px rgba(159, 107, 255, 0.15);
+}
+
+body.theme-light .bouton-ajouter-chanson:hover {
+    background-color: #ebe0ff;
+}
+
+body.theme-light .bouton-ajouter-chanson i {
+    color: #7b3fe4 !important;
+}
+
+/* ===========================
+   RESPONSIVE
+   =========================== */
+
+@media (max-width: 768px) {
+    .container-form {
+        width: 92%;
+        padding: 24px 20px 28px;
+    }
+
+    .d-flex.flex-row.justify-content-between {
+        flex-direction: column;
+        gap: 0.75rem;
+    }
+}

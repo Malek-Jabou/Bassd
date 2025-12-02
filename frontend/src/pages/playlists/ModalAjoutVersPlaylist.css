@@ -1,0 +1,40 @@
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.7);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.modal-content {
+    background: var(--card-bg);
+    color: var(--text-color);
+
+    padding: 20px;
+    border-radius: 7px;
+    max-width: 400px;
+}
+
+.modal-content ul {
+    padding: 0;
+    margin: 15px 0;
+    list-style: none;
+}
+
+.modal-content input {
+    margin-right: 8px;
+    accent-color: var(--accent-color);
+}
+
+.modal-content button {
+    background: var(--accent-color);
+    color: #111;
+
+    border-radius: 5px;
+}
+
+.modal-content button:hover {
+    background: var(--accent-color);
+    filter: brightness(0.95);
+}

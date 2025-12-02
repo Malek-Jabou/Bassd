@@ -1,0 +1,17 @@
+.bouton-shuffle {
+    background: none;
+    border: none;
+    padding: 0;
+    color: rgba(255, 255, 255, 0.7); 
+    font-size: 1.4rem;
+    transition: transform 0.15s ease, color 0.05s ease;
+}
+
+.bouton-shuffle:hover {
+    transform: scale(1.03);
+
+}
+
+.bouton-shuffle-active {
+    color: rgb(247, 151, 250) !important;
+}

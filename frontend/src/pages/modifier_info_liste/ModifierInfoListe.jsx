@@ -2,6 +2,7 @@ import './ModifierInfoListe.css'
 import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { useParams } from "react-router-dom";
+import { supprimerListeLecture } from '../../api/liste_lecture';
 
 import imageDefaut from '../../assets/ImagePlaylistDefaut.png'
 import 'bootstrap/dist/css/bootstrap.min.css';
@@ -34,6 +35,7 @@ export default function ModifierProfil() {
     });
     if (!reponse.ok) throw new Error(`HTTP ${reponse.status}`);
     const donnees = await reponse.json();
+    if (donnees["cheminImage"] === null || donnees["cheminImage"] === '') donnees["cheminImage"] = imageDefaut;
     setDonneesListe({
         nom: donnees["nom"] || "",
         description: donnees["description"] || "",
@@ -51,34 +53,7 @@ export default function ModifierProfil() {
     return false;
   }
   
-  async function supprimerListe() {
-    const reponse = await fetch("http://localhost:8000/liste/supprimer_liste/",{
-      method: "POST",
-      credentials: "include",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({ 
-        id: idListe,
-      }),
-    });
-    const donnees = await reponse.json();
-    if (!donnees.ok) {
-        setMessageErreur(donnees.message);
-        return;
-    } else {
-        const conteneurMessage = document.getElementById('conteneur-erreur');
-        conteneurMessage.classList.remove('text-danger');
-        conteneurMessage.classList.add("text-success");
-        setMessageErreur(donnees.message);
-        
-        // TODO Naviguer à la pages des listes ou home
-        setTimeout(() => {
-          const url = "/playlists"
-          navigate(url);
-        }, 2000);
-    }
-  }
+  
 
   async function modifierInfoListe() {
     const reponse = await fetch("http://localhost:8000/liste/modifier_liste/",{
@@ -102,7 +77,7 @@ export default function ModifierProfil() {
         setMessageErreur(donnees.message);
         
         setTimeout(() => {
-          const url = "/playlists"
+          const url = "/dashboard"
           navigate(url);
         }, 2000);
     }
@@ -145,7 +120,7 @@ export default function ModifierProfil() {
         conteneurMessage.classList.add("text-success");
         setMessageErreur(donnees.message);
         setTimeout(() => {
-          const url = "/playlists"
+          const url = "/dashboard"
           navigate(url);
         }, 2000);
     }
@@ -243,7 +218,7 @@ export default function ModifierProfil() {
                       </div>
                       <div className="modal-footer">
                         <button type="button" className="btn btn-secondary" data-bs-dismiss="modal">Annuler</button>
-                        <button onClick={supprimerListe} type="button" className="btn btn-danger" data-bs-dismiss="modal">Supprimer la liste</button>
+                        <button onClick={() => supprimerListeLecture(idListe)} type="button" className="btn btn-danger" data-bs-dismiss="modal">Supprimer la liste</button>
                       </div>
                     </div>
                   </div>

@@ -1,24 +1,17 @@
-#wrapper-boucler-liste {
+.bouton-boucle {
     background: none;
     border: none;
+    padding: 0;
+    color: rgba(255, 255, 255, 0.7); 
+    font-size: 1.4rem;
+    transition: transform 0.15s ease, color 0.05s ease;
 }
 
-.boucle {
-    color: rgb(98, 98, 98);
-    width: 24px;
-    height: 24px;
+.bouton-boucle:hover {
+    transform: scale(1.03);
+
 }
 
-.boucle:hover {
-    transform: scale(1.1);
-}
-
-.boucle-liste {
-    color: rgb(190, 114, 231);
-}
-
-.boucle-musique {
-    color: rgb(190, 114, 231);
-    width: 28px;
-    height: 28px;
+.bouton-boucle-activee {
+    color: rgb(247, 151, 250) !important;
 }

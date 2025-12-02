@@ -2,25 +2,33 @@ import datetime
 import bcrypt
 
 def inserer_utilisateur(curseur, nom_utilisateur, courriel, role, mot_passe):
-    hachage_mot_passe = bcrypt.hashpw(mot_passe.encode("utf-8"), bcrypt.gensalt(12)).decode("utf-8")
+    role = (role or "auditeur").strip().lower()
+    if role not in ("auditeur", "artiste"):
+        role = "auditeur"
 
+    hachage_mot_passe = bcrypt.hashpw(
+        mot_passe.encode("utf-8"),
+        bcrypt.gensalt(12)
+    ).decode("utf-8")
 
     curseur.execute("""
-        INSERT INTO utilisateurs(nom_utilisateur, adresse_courriel, role, mot_passe, 
-                                est_profil_actif, date_limite_activation)
+        INSERT INTO utilisateurs(
+            nom_utilisateur, adresse_courriel, role, mot_passe,
+            est_profil_actif, date_limite_activation
+        )
         VALUES(?, ?, ?, ?, ?, ?) ON CONFLICT(nom_utilisateur) DO NOTHING
     """, (nom_utilisateur, courriel, role, hachage_mot_passe, False, datetime.date.today()))
 
     id_utilisateur = curseur.lastrowid
 
     curseur.execute("""
-        INSERT INTO profils(id_utilisateur, id_derniere_chanson_jouee, biographie, 
+        INSERT INTO profils(id_utilisateur, id_derniere_chanson_jouee, biographie,
                             pays, date_creation_compte)
         VALUES(?, ?, ?, ?, ?) ON CONFLICT(id_utilisateur) DO NOTHING
     """, (id_utilisateur, None, None, None, datetime.date.today()))
 
     curseur.execute("""
-        INSERT INTO preferences(id_utilisateur, volume_principal, 
+        INSERT INTO preferences(id_utilisateur, volume_principal,
                                 theme_application, langue_systeme)
         VALUES(?, ?, ?, ?) ON CONFLICT(id_utilisateur) DO NOTHING
     """, (id_utilisateur, 50, "sombre", "FR"))

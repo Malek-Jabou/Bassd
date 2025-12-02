@@ -1,13 +1,15 @@
 import "./Boutton_play_pause.css";
+import Jouer from "../../assets/jouer.svg?react";
+import Pause from "../../assets/pause.svg?react";
 
 export default function Boutton_play_pause({ isPlaying, setIsPlaying }) {
   return (
     <button
       type="button"
-      className="play-pause-btn-dark"
+      className="wrapper-bouton-lecture"
       onClick={() => setIsPlaying((p) => !p)}
     >
-      <i className={isPlaying ? "bi bi-pause-fill" : "bi bi-play-fill"}></i>
+      {isPlaying ? <Pause className="bouton-lecture"/> : <Jouer className="bouton-lecture"/>}
     </button>
   );
 }

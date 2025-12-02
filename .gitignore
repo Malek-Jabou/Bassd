@@ -4,3 +4,5 @@ ressources_bd/
 .env
 .vscode/
 .venv/
+backend/api/__pycache__/
+backend/modules/__pycache__/

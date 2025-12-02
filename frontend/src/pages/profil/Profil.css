@@ -1,54 +1,117 @@
 .page-profil {
-  display: flex;
-  justify-content: center;
+    display: flex;
+    justify-content: center;
 }
 
+/* big centered box */
 .container-profil {
-  margin-top: 5rem;
-  margin-bottom: 4rem;
-  width: 50rem;              
-  background: var(--blanc);
-  padding: 40px;
-  border-radius: 5px;
-  color: #707070;
-  text-align: center;
+    margin-top: 5rem;
+    margin-bottom: 4rem;
+    width: min(55rem, 95vw);
+    background: var(--card-bg);
+    padding: 40px;
+    border-radius: 16px;
+    color: var(--text-color);
+    box-shadow: 0 18px 45px rgba(0, 0, 0, 0.5);
+    text-align: center;
+}
+
+.container-profil h1 {
+    margin-top: 0;
+    margin-bottom: 32px;
+}
+
+.profil-header {
+    display: flex;
+    align-items: center;
+    gap: 36px;
+    justify-content: center;
+    margin-bottom: 24px;
 }
 
 .avatar {
-  width: 90px;
-  height: 90px;
-  border-radius: 50%;
-  background: #444; 
-  margin-bottom: 10px;
+    width: 130px;
+    height: 130px;
+    border-radius: 50%;
+    object-fit: cover;
+    background: #444;
+    flex-shrink: 0;
 }
 
-.infos-profil {
-  text-align: left;
-  margin: 20px 0;
+.profil-columns {
+    display: flex;
+
+    align-items: flex-start;
+    gap: 20px;
+    flex: 1.5;
+    font-size: 1rem;
+    text-align: left;
 }
 
-.bio {
-  border-radius: 5px;
-  border: 1px solid black;
-
+.profil-col-left{
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
 }
 
-.titre {
-  text-align: left;
+.profil-col-right {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    margin-left: 5rem;
 }
 
-.lien {
-  font-weight: bold;
-  text-decoration:none;
-  color: #F1F1F1;
+.profil-bio {
+    margin-top: 26px;
+    padding: 18px 20px;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    text-align: left;
 }
 
-.bouton button{
-  margin: 10px;
-  margin-top: 20px;
-  background: #3E2752;
-  border-radius: 4px;
-  color: #F1F1F1;
-  width: 150px;
+body.theme-light .profil-bio {
+    background: rgba(0, 0, 0, 0.05);
+    border-color: rgba(0, 0, 0, 0.08);
 }
 
+.bio-h2 {
+    margin: 10px 0 10px;
+    font-size: 1rem;
+    text-align: left;
+}
+
+.profil-bio p {
+    text-align: left;
+}
+
+.profil-actions {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    margin-top: 30px;
+}
+
+.btn-profil {
+    padding: 9px 24px;
+    border-radius: 6px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    border: 1px solid var(--accent-color);
+    text-decoration: none;
+}
+
+/* Modifier */
+.btn-profil-secondary {
+    background: transparent;
+    color: var(--accent-color);
+}
+
+/* Deconnexion */
+.btn-profil-primary {
+    background: var(--accent-color);
+    color: white;
+}
