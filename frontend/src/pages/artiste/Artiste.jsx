@@ -16,7 +16,8 @@ export default function Artiste({ idArtiste, estProprietaire, utilisateurCourant
         courriel: "",
         mot_de_passe: "",
         bio: "",
-        theme: "dark",
+        pays: "",
+        theme: "sombre",
     });
 
     const [erreur, setErreur] = useState("");
@@ -24,7 +25,10 @@ export default function Artiste({ idArtiste, estProprietaire, utilisateurCourant
 
     function appliquerTheme(theme) {
         const body = document.body;
-        if (theme === "light") {
+
+        const isLight = theme === "clair" || theme === "light";
+
+        if (isLight) {
             body.classList.add("theme-light");
             body.classList.remove("theme-dark");
         } else {
@@ -34,19 +38,22 @@ export default function Artiste({ idArtiste, estProprietaire, utilisateurCourant
     }
 
     useEffect(() => {
-        if (estProprietaire && utilisateurCourant && artiste) {
-            const theme = utilisateurCourant.theme || "dark";
+        if (!estProprietaire || !artiste || !utilisateurCourant) return;
 
-            setFormData({
-                nom: utilisateurCourant.nom_utilisateur || artiste.nom_utilisateur || "",
-                courriel: utilisateurCourant.courriel || "",
-                mot_de_passe: "",
-                bio: utilisateurCourant.bio || artiste.biographie || "",
-                theme: theme,
-            });
+        const rawTheme = (utilisateurCourant.theme || "sombre").toLowerCase();
+        const themeNormalise =
+            rawTheme === "clair" || rawTheme === "sombre" ? rawTheme : "sombre";
 
-            appliquerTheme(theme);
-        }
+        setFormData({
+            nom: utilisateurCourant.nom_utilisateur || artiste.nom_utilisateur || "",
+            courriel: utilisateurCourant.courriel || "",
+            mot_de_passe: "",
+            bio: utilisateurCourant.bio || artiste.biographie || "",
+            pays: utilisateurCourant.pays || artiste.pays || "",
+            theme: themeNormalise,
+        });
+
+        appliquerTheme(themeNormalise);
     }, [estProprietaire, utilisateurCourant, artiste]);
 
     if (loading) return <div className="loading">Chargement...</div>;
@@ -59,13 +66,17 @@ export default function Artiste({ idArtiste, estProprietaire, utilisateurCourant
             ? albums[0].chemin_image
             : defaultArtistImage;
 
-    const displayCountry =
-        pays && pays.trim() !== "" ? pays : "Pays inconnu";
+    const displayCountry = estProprietaire
+        ? (formData.pays && formData.pays.trim() !== "" ? formData.pays : "Pays inconnu")
+        : (pays && pays.trim() !== "" ? pays : "Pays inconnu");
 
-    const displayBio =
-        biographie && biographie.trim() !== ""
+    const displayBio = estProprietaire
+        ? (formData.bio && formData.bio.trim() !== ""
+            ? formData.bio
+            : "Aucune biographie n’est disponible pour cet artiste.")
+        : (biographie && biographie.trim() !== ""
             ? biographie
-            : "Aucune biographie n’est disponible pour cet artiste.";
+            : "Aucune biographie n’est disponible pour cet artiste.");
 
     const handleOpenAlbum = (album) => {
         const albumId =
@@ -82,9 +93,13 @@ export default function Artiste({ idArtiste, estProprietaire, utilisateurCourant
         navigate(`/album/${albumId}`);
     };
 
+    const handleAddAlbum = () => {
+        navigate("/album/nouveau");
+    };
+
     function handleChange(e) {
         const { name, value } = e.target;
-        setFormData(prev => ({ ...prev, [name]: value }));
+        setFormData((prev) => ({ ...prev, [name]: value }));
 
         if (name === "theme") {
             appliquerTheme(value);
@@ -100,7 +115,11 @@ export default function Artiste({ idArtiste, estProprietaire, utilisateurCourant
 
         const regexEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
         if (data.courriel && !regexEmail.test(data.courriel)) {
-            errors.push("Format de courriel invalide.");
+            errors.push("Format d'email invalide.");
+        }
+
+        if (data.theme && !["clair", "sombre"].includes(data.theme)) {
+            errors.push("Thème invalide.");
         }
 
         return errors;
@@ -109,6 +128,7 @@ export default function Artiste({ idArtiste, estProprietaire, utilisateurCourant
     async function handleSave(e) {
         e.preventDefault();
         setErreur("");
+
         const errors = validerForm(formData);
         if (errors.length > 0) {
             setErreur(errors.join(" "));
@@ -127,12 +147,14 @@ export default function Artiste({ idArtiste, estProprietaire, utilisateurCourant
                     courriel: formData.courriel,
                     mot_de_passe: formData.mot_de_passe,
                     bio: formData.bio,
+                    pays: formData.pays,
                     theme: formData.theme,
                 }),
             });
 
             const data = await res.json();
-            if (!res.ok) {
+
+            if (!res.ok || data.ok === false) {
                 setErreur(data.detail || data.message || "Erreur lors de la sauvegarde.");
                 return;
             }
@@ -140,9 +162,8 @@ export default function Artiste({ idArtiste, estProprietaire, utilisateurCourant
             setToast("Profil mis à jour avec succès !");
             setTimeout(() => setToast(""), 2000);
             setTimeout(() => navigate("/profil"), 1000);
-
         } catch (err) {
-            console.error("Erreur modification profil artiste:", err);
+            console.error("Erreur modification profil artiste :", err);
             setErreur("Erreur interne du serveur.");
         }
     }
@@ -172,162 +193,185 @@ export default function Artiste({ idArtiste, estProprietaire, utilisateurCourant
                                 <input
                                     type="text"
                                     name="nom"
-                                    className="fs-2 gris artist-name artist-name-input"
+                                    className="artist-name-input artist-input"
                                     value={formData.nom}
                                     onChange={handleChange}
+                                    placeholder="Nom d'artiste"
                                 />
                             ) : (
-                                <h1 className="fs-2 gris artist-name">{nom_utilisateur}</h1>
+                                <h1 className="artist-name gris">{nom_utilisateur}</h1>
                             )}
 
-                            <p className="artist-country violet">{displayCountry}</p>
-
                             {estProprietaire ? (
-                                <textarea
-                                    name="bio"
-                                    className="artist-bio gris artist-bio-textarea"
-                                    value={formData.bio}
-                                    onChange={handleChange}
-                                />
+                                <div className="d-flex flex-column">
+                                    <label className="form-label violet mb-1">Pays</label>
+                                    <input
+                                        type="text"
+                                        name="pays"
+                                        className="artist-input"
+                                        value={formData.pays}
+                                        onChange={handleChange}
+                                        placeholder="Indiquez votre pays"
+                                    />
+                                </div>
+                            ) : (
+                                <p className="artist-country violet">{displayCountry}</p>
+                            )}
+                            {estProprietaire ? (
+                                <div className="d-flex flex-column mt-2">
+                                    <label className="form-label violet mb-1">Biographie</label>
+                                    <textarea
+                                        name="bio"
+                                        className="artist-bio-textarea"
+                                        value={formData.bio}
+                                        onChange={handleChange}
+                                        rows={3}
+                                    />
+                                </div>
                             ) : (
                                 <p className="artist-bio gris">{displayBio}</p>
                             )}
+                        </div>
+                    </div>
 
-                            {estProprietaire && (
-                                <form
-                                    className="artist-edit-form d-flex flex-column gap-2 mt-3"
-                                    onSubmit={handleSave}
-                                >
-                                    <div className="d-flex flex-column flex-md-row gap-3">
-                                        <div className="flex-fill">
-                                            <label className="form-label violet">
-                                                Courriel
-                                                <input
-                                                    type="email"
-                                                    name="courriel"
-                                                    className="form-control"
-                                                    value={formData.courriel}
-                                                    onChange={handleChange}
-                                                />
-                                            </label>
-                                        </div>
+                    {estProprietaire && (
+                        <form
+                            className="artist-edit-form d-flex flex-column gap-3 mb-4"
+                            onSubmit={handleSave}
+                        >
+                            <div className="d-flex flex-column flex-md-row gap-3">
+                                <div className="flex-fill">
+                                    <label className="form-label violet">
+                                        Courriel
+                                    </label>
+                                    <input
+                                        type="email"
+                                        name="courriel"
+                                        className="artist-input"
+                                        value={formData.courriel}
+                                        onChange={handleChange}
+                                    />
+                                </div>
 
-                                        <div>
-                                            <label className="form-label violet">
-                                                Thème
-                                                <select
-                                                    name="theme"
-                                                    className="form-select"
-                                                    value={formData.theme}
-                                                    onChange={handleChange}
-                                                >
-                                                    <option value="light">Mode clair</option>
-                                                    <option value="dark">Mode sombre</option>
-                                                </select>
-                                            </label>
-                                        </div>
-                                    </div>
-
-                                    <div className="d-flex flex-column flex-md-row gap-3">
-                                        <div className="flex-fill">
-                                            <label className="form-label violet">
-                                                Mot de passe
-                                                <input
-                                                    type="password"
-                                                    name="mot_de_passe"
-                                                    className="form-control"
-                                                    value={formData.mot_de_passe}
-                                                    onChange={handleChange}
-                                                />
-                                            </label>
-                                        </div>
-                                    </div>
-
-                                    {erreur && (
-                                        <p className="text-danger small mt-1">{erreur}</p>
-                                    )}
-
-                                    <button
-                                        type="submit"
-                                        className="btn btn-outline-light btn-sm align-self-start mt-2"
+                                <div className="flex-fill">
+                                    <label className="form-label violet">
+                                        Thème
+                                    </label>
+                                    <select
+                                        name="theme"
+                                        className="artist-input"
+                                        value={formData.theme}
+                                        onChange={handleChange}
                                     >
-                                        Sauvegarder les changements
-                                    </button>
-                                </form>
+                                        <option value="clair">Mode clair</option>
+                                        <option value="sombre">Mode sombre</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div className="artist-password-group">
+                                <label className="form-label violet">
+                                    Mot de passe (laisser vide pour ne pas changer)
+                                </label>
+                                <input
+                                    type="password"
+                                    name="mot_de_passe"
+                                    className="artist-input"
+                                    value={formData.mot_de_passe}
+                                    onChange={handleChange}
+                                />
+                            </div>
+
+                            {erreur && (
+                                <p className="text-danger small mt-1">{erreur}</p>
                             )}
 
                             {toast && (
-                                <p className="text-success small mt-2">
-                                    {toast}
-                                </p>
+                                <p className="text-success small mt-1">{toast}</p>
                             )}
-                        </div>
-                    </div>
+                        </form>
+                    )}
 
                     <div className="artist-section">
-                        <div className="d-flex justify-content-between align-items-center mb-3">
-                            <h2 className="fs-4 violet mb-0">Albums</h2>
+                        <h2 className="fs-4 violet mb-3">Albums</h2>
+
+                        <div className="row g-3">
 
                             {estProprietaire && (
-                                <button
-                                    type="button"
-                                    className="btn btn-outline-light btn-sm d-flex align-items-center gap-2"
-                                    onClick={() => {
-                                        console.log("TODO: ouvrir un formulaire d’ajout d’album pour", idArtiste);
-                                    }}
-                                >
-                                    <i className="bi bi-plus-circle"></i>
-                                    <span>Ajouter un album</span>
-                                </button>
+                                <div className="col-6 col-md-4 col-lg-3">
+                                    <div
+                                        className="artist-album-card artist-add-album-card rounded p-3 h-100"
+                                        onClick={handleAddAlbum}
+                                    >
+                                        <div className="artist-add-icon">
+                                            <i className="bi bi-plus"></i>
+                                        </div>
+                                        <span className="album-title gris">
+                                            Ajouter un album
+                                        </span>
+                                    </div>
+                                </div>
                             )}
-                        </div>
 
-                        {albums.length === 0 ? (
-                            <p className="gris">Cet artiste n’a pas encore d’album.</p>
-                        ) : (
-                            <div className="row g-3">
-                                {albums.map((album) => {
-                                    const albumCover = album.chemin_image?.trim()
-                                        ? album.chemin_image
-                                        : defaultAlbumCover;
+                            {albums.map((album) => {
+                                const albumCover = album.chemin_image?.trim()
+                                    ? album.chemin_image
+                                    : defaultAlbumCover;
 
-                                    return (
+                                return (
+                                    <div
+                                        key={
+                                            album.id_album ??
+                                            album.id ??
+                                            album.idAlbum ??
+                                            album.identifiant
+                                        }
+                                        className="col-6 col-md-4 col-lg-3"
+                                    >
                                         <div
-                                            key={
-                                                album.id_album ??
-                                                album.id ??
-                                                album.idAlbum ??
-                                                album.identifiant
-                                            }
-                                            className="col-6 col-md-4 col-lg-3"
+                                            className="artist-album-card rounded p-2 h-100"
+                                            onClick={() => handleOpenAlbum(album)}
                                         >
-                                            <div
-                                                className="artist-album-card rounded p-2 h-100 artist-album-card--clickable"
-                                                onClick={() => handleOpenAlbum(album)}
-                                            >
-                                                <img
-                                                    src={albumCover}
-                                                    alt={album.titre}
-                                                    className="artist-album-cover rounded mb-2"
-                                                    onError={(e) => {
-                                                        e.currentTarget.src = defaultAlbumCover;
-                                                    }}
-                                                />
-                                                <div className="d-flex flex-column">
-                                                    <span className="album-title gris">
-                                                        {album.titre}
-                                                    </span>
-                                                    <span className="album-meta violet">
-                                                        {album.type} • {album.date_publication}
-                                                    </span>
-                                                </div>
+                                            <img
+                                                src={albumCover}
+                                                alt={album.titre}
+                                                className="artist-album-cover rounded mb-2"
+                                                onError={(e) => {
+                                                    e.currentTarget.src = defaultAlbumCover;
+                                                }}
+                                            />
+                                            <div className="d-flex flex-column">
+                                                <span className="album-title gris">
+                                                    {album.titre}
+                                                </span>
+                                                <span className="album-meta violet">
+                                                    {album.type} • {album.date_publication}
+                                                </span>
                                             </div>
                                         </div>
-                                    );
-                                })}
-                            </div>
+                                    </div>
+                                );
+                            })}
+                        </div>
+
+                        {!estProprietaire && albums.length === 0 && (
+                            <p className="artist-no-album gris mt-2">
+                                Cet artiste n’a pas encore d’album.
+                            </p>
                         )}
                     </div>
+
+                    {estProprietaire && (
+                        <div className="artist-footer-edit mt-4">
+                            <button
+                                type="button"
+                                className="artist-save-button"
+                                onClick={handleSave}
+                            >
+                                Sauvegarder les changements
+                            </button>
+                        </div>
+                    )}
                 </div>
             </div>
         </div>
