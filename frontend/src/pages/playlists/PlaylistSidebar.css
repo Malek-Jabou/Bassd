@@ -34,9 +34,9 @@
     background: #111422;
     color: #9ea3b3;
     padding: 0;
-    transition: 
-        transform 0.1s ease-in,
-        border-color 0.2s ease-in;
+    transition:
+            transform 0.1s ease-in,
+            border-color 0.2s ease-in;
 }
 
 .playlist-create-toggle i {
@@ -157,10 +157,55 @@
     position: relative;
 }
 
-/* Animation de défilement au survol */
 .playlist-item:hover .playlist-item-name-main {
     animation: scroll-text-rtl 4s linear infinite;
 }
+
+/* ===== LIGHT MODE SIDEBAR ===== */
+
+body.theme-light .playlist-sidebar-title {
+    color: #666666;
+}
+
+body.theme-light .playlist-create-toggle {
+    background: #f0f0f4;
+    color: #666666;
+    border: 1px solid #d4d4dc;
+}
+
+body.theme-light .playlist-create-toggle:hover {
+    border-color: #999999;
+}
+
+body.theme-light .dropdown-menu.playlist-create {
+    background: #ffffff;
+    border-color: #dddddd;
+}
+
+body.theme-light .dropdown-item.playlist-create-option {
+    color: #444444;
+}
+
+body.theme-light .playlist-item {
+    background: transparent;
+}
+
+body.theme-light .playlist-item:hover {
+    background: rgba(0, 0, 0, 0.04);
+}
+
+body.theme-light .playlist-item--active {
+    background: rgba(214, 213, 168, 0.45);
+}
+
+body.theme-light .playlist-sidebar svg,
+body.theme-light .playlist-sidebar .logo-bassd,
+body.theme-light .playlist-sidebar .logo-bassd-text {
+    color: #555555;
+    fill: #555555;
+}
+
+
 
 @keyframes scroll-text-rtl {
     0% {

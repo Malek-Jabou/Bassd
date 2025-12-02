@@ -10,8 +10,9 @@
 .lyrics-panel {
     width: 300px;
     height: 100%;
-    background: #05060a;
-    color: white;
+    background: var(--card-bg);
+    color: var(--text-color);
+
     border-left: 1px solid #1a1f2a;
     padding: 1rem;
     box-shadow: -2px 0 10px rgba(0, 0, 0, 0.5);
@@ -36,8 +37,9 @@
     transform: translateY(-50%);
     width: 30px;
     height: 100px;
-    background: #1a1f2a;
-    color: white;
+    background: var(--card-bg);
+    color: var(--text-color);
+
     display: flex;
     justify-content: center;
     align-items: center;
@@ -50,14 +52,22 @@
     z-index: 10;
 }
 
-
-.lyrics-panel.visible+.lyrics-tab {
+.lyrics-panel.visible + .lyrics-tab {
     right: 300px;
 }
-
 
 .lyrics-content {
     overflow-y: auto;
     word-wrap: break-word;
     padding-right: 2px;
+}
+
+body.theme-light .lyrics-tab {
+    background: #f0f0f4;
+    color: #444444;
+    border-left: 1px solid #d4d4dc;
+}
+
+body.theme-light .lyrics-panel {
+    border-left: 1px solid #e0e0e0;
 }

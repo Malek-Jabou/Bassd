@@ -184,8 +184,10 @@ export default function PlaylistContent({
                                 </Link>
                             </span>
                             <span className="tracks-col-duration">
-                                {Math.floor(track.duree / 60)}:{track.duree % 60}
+                                {Math.floor(track.duree / 60)}:
+                                {String(track.duree % 60).padStart(2, "0")}
                             </span>
+
 
                             <span className="tracks-col-more">
                                 <BoutonVoirPlus setEstModalOuvert={setEstModalOuvert} idListe={selectedPlaylist.id_liste} 
