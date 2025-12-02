@@ -2,39 +2,31 @@ from fastapi import APIRouter, Request, HTTPException
 
 router = APIRouter(prefix="/artiste")
 
+
 @router.get("/{id_artiste}/obtenir_artiste/")
 def obtenir_artiste(id_artiste: int, request: Request):
     try:
         connexion = request.app.state.bd
         curseur = connexion.cursor()
 
-        # 1) Infos de base sur l'artiste (utilisateurs + profils)
+        # Infos de base sur l'artiste
         curseur.execute("""
-            SELECT
-                u.nom_utilisateur,
-                p.biographie,
-                p.pays
+            SELECT u.nom_utilisateur, p.biographie, p.pays
             FROM utilisateurs u
             LEFT JOIN profils p ON p.id_utilisateur = u.id_utilisateur
             WHERE u.id_utilisateur = ? AND u.role = 'artiste'
         """, (id_artiste,))
         artiste = curseur.fetchone()
-
         if not artiste:
             raise HTTPException(status_code=404, detail="Artiste introuvable")
 
         nom_utilisateur = artiste[0]
-        biographie = artiste[1]
-        pays = artiste[2]
+        biographie     = artiste[1]
+        pays           = artiste[2]
 
-        # 2) Albums associés via la table artistes_albums
+        # Albums associés
         curseur.execute("""
-            SELECT
-                a.id_album,
-                a.titre,
-                a.type,
-                a.date_publication,
-                a.chemin_image
+            SELECT a.id_album, a.titre, a.type, a.date_publication, a.chemin_image
             FROM artistes_albums aa
             JOIN albums a ON aa.id_album = a.id_album
             WHERE aa.id_artiste = ?
@@ -61,16 +53,10 @@ def obtenir_artiste(id_artiste: int, request: Request):
             "albums": albums,
         }
 
-    except HTTPException:
-        raise
     except Exception as e:
         print("Erreur obtenir_artiste:", e)
         raise HTTPException(status_code=500, detail="Erreur interne du serveur")
-from fastapi import APIRouter, HTTPException, Request
 
-router = APIRouter(
-    prefix="/artiste"
-)
 
 @router.get("/id/{nom_artiste}")
 async def obtenir_id_artiste(nom_artiste: str, request: Request):
