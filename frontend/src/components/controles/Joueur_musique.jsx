@@ -1,4 +1,5 @@
 import { useState, useRef, useEffect } from "react";
+import { Link } from "react-router-dom";
 import Controles_vitesse from "./Controles_vitesse";
 import Barre_progression from "./Barre_progression";
 import Boutton_play_pause from "./Boutton_play_pause";
@@ -145,9 +146,18 @@ export default function Joueur_musique({ listeEcoutee, setQueue, queueComplete, 
     <div className="conteneur-lecteur">
       <div className="conteneur-gauche-lecteur">
         {listeEcoutee && listeEcoutee.length > 0 ? (
-          <span className="titre-musique">
-            {listeEcoutee[0].titre}
-          </span>
+
+          <>
+            <img className="image-musique" src={listeEcoutee[indexCourant].chemin_image} alt={listeEcoutee[indexCourant].titre} />
+          
+            <div className="conteneur-titre-artiste titre-lecteur">
+              <span className="titre-musique">{listeEcoutee[indexCourant].titre}</span>
+              <Link className="nom-artiste" to={`/artiste/${listeEcoutee[indexCourant].id_artiste}`}>
+                {listeEcoutee[indexCourant].nom_artiste}
+              </Link>
+            </div>
+          </>
+
         ) : (
           <span className="titre-musique">Aucune musique</span>
         )}

@@ -65,7 +65,7 @@ def obtenir_liste_complete(id_liste: int, request: Request):
         curseur.execute(
             """SELECT m.id_musique, m.id_artiste, u.nom_utilisateur AS nom_artiste, m.titre, m.duree, 
                       m.date_publication, m.paroles, m.chemin_mp3, 
-                      a.id_album, a.titre AS nom_album
+                      a.id_album, a.titre, a.chemin_image AS nom_album
                FROM musiques m
                JOIN listes_musiques lm ON m.id_musique = lm.id_musique
                JOIN utilisateurs u ON m.id_artiste = u.id_utilisateur
@@ -88,6 +88,7 @@ def obtenir_liste_complete(id_liste: int, request: Request):
                 chemin_fichier=musique[7],
                 id_album=musique[8],
                 nom_album=musique[9],
+                chemin_image=musique[10]
             )
             for musique in resultats
         ]
