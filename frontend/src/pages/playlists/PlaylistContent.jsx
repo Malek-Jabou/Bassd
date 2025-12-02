@@ -28,11 +28,25 @@ export default function PlaylistContent({
     idListe,
     setIdListe,
     musiqueAjout,
-    setMusiqueAjout
+    setMusiqueAjout,
+    setIsPlaying
 }) {
 
     const navigate = useNavigate();
 
+    const addToQueueNext = (track) => {
+        setQueue(prevQueue => {
+            if (prevQueue.length === 0) {
+                setSelectedTrackId(track.id_musique);
+                setIsPlaying(true);
+                return [track];
+            }
+
+            const currentTrack = prevQueue[0];
+            const filtered = prevQueue.filter(t => t.id_musique !== track.id_musique);
+            return [currentTrack, track, ...filtered.slice(1)];
+        });
+    }
 
     if (!selectedPlaylist) {
         return (
@@ -214,7 +228,7 @@ export default function PlaylistContent({
 
                             <span className="tracks-col-more">
                                 <BoutonVoirPlus setEstModalOuvert={setEstModalOuvert} idListe={selectedPlaylist.id_liste} 
-                                    idMusique={track.id_musique} setMusiqueAjout={setMusiqueAjout}/>
+                                    musique={track} setMusiqueAjout={setMusiqueAjout} addToQueueNext={addToQueueNext}/>
                             </span>
                         </li>
                     ))}

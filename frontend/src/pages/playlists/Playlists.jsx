@@ -197,6 +197,7 @@ export default function Playlist() {
                 setIdListe={setIdListe}
                 musiqueAjout={musiqueAjout}
                 setMusiqueAjout={setMusiqueAjout}
+                setIsPlaying={setIsPlaying}
 
             />,
         search: 
@@ -258,6 +259,8 @@ export default function Playlist() {
                         setSelectedTrackId(id);
                         setMusicListIndex(idx);
                     }}
+                    isPlaying={isPlaying}
+                    setIsPlaying={setIsPlaying}
                 />
             )}
 

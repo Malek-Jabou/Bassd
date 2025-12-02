@@ -9,14 +9,24 @@ import BoutonPrecedent from "./BoutonPrecendent";
 import BoutonShuffle from "./BoutonShuffle";
 import "./Joueur_musique.css";
 
-export default function Joueur_musique({ listeEcoutee, setQueue, queueComplete,  indiceChansonJouee, onNextTrack, onPrevTrack, isShuffled, handleShuffle }) {
+export default function Joueur_musique({ 
+  listeEcoutee, 
+  setQueue, 
+  queueComplete,  
+  indiceChansonJouee, 
+  onNextTrack,
+  onPrevTrack, 
+  isShuffled,
+  handleShuffle,
+  isPlaying,
+  setIsPlaying
+}) {
 
   const ModesBouclage = ["desactive", "liste", "musique"];
 
   const [indexCourant, setIndexCourant] = useState(0);
 
   const [typeBouclage, setTypeBouclage] = useState(ModesBouclage[0]);
-  const [isPlaying, setIsPlaying] = useState(false);
   const [speed, setSpeed] = useState(1);
   const [progress, setProgress] = useState(0);
 

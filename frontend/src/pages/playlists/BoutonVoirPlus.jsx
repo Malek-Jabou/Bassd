@@ -1,7 +1,7 @@
 import { telechargerMusique } from "../../api/musique";
 import Dropdown from "../../components/Dropdown"
 
-export default function BoutonVoirPlus({ setEstModalOuvert, idListe, idMusique, setMusiqueAjout }) {
+export default function BoutonVoirPlus({ setEstModalOuvert, idListe, musique, setMusiqueAjout, addToQueueNext }) {
 
     const retirerMusiqueAListe = async (idMusique) => {
         try {
@@ -23,14 +23,15 @@ export default function BoutonVoirPlus({ setEstModalOuvert, idListe, idMusique, 
 
     const gererAjoutMusique = () => {
         setEstModalOuvert(true);
-        setMusiqueAjout(idMusique);
+        setMusiqueAjout(musique.id_musique);
     }
 
     const itemsMenuOptionsPiste = [
         { titre: "Ajouter à une playlist", onClick: gererAjoutMusique, classeIcone: "bi bi-plus-circle" },
-        { titre: "Télécharger", onClick: () => telechargerMusique(idMusique), classeIcone: "bi bi-download" },
+        { titre: "Télécharger", onClick: () => telechargerMusique(musique.id_musique), classeIcone: "bi bi-download" },
+        { titre: "Mettre en file d'attente", onClick: () => addToQueueNext(musique), classeIcone: "bi bi-list" },
         { type: "divider" },
-        { titre: "Retirer de cette playlist", onClick: () => retirerMusiqueAListe(idMusique), 
+        { titre: "Retirer de cette playlist", onClick: () => retirerMusiqueAListe(musique.id_musique), 
             classeIcone: "bi bi-trash3", danger: true}
     ];
 
