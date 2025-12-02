@@ -21,15 +21,25 @@ export default function ResultatsRecherche({ resultatsRecherche }) {
             <div className="conteneur-resultats">
 
                 <div className="conteneur-haut-resultats">
-                    
+
+
                     <div className="conteneur-meilleur-resultat">
                         <span className="header-section">Meilleur résultat</span>
 
-                        <div className="meilleur-resultat">
-                            <img className="image-meilleur-resultat" src={resultatsRecherche["chansons"][0].chemin_image} alt={resultatsRecherche["chansons"][0].titre} />
-                            <div className="titre-meilleur-resultat">{resultatsRecherche["chansons"][0].titre}</div>
-                            <span className="type-resultat">Chanson</span>
-                        </div>
+                        {resultatsRecherche["chansons"].length === 0 ?
+                            <div className="meilleur-resultat"></div>
+                        
+                        :
+
+                            <div className="meilleur-resultat">
+                                <img className="image-meilleur-resultat" src={resultatsRecherche["chansons"][0].chemin_image} alt={resultatsRecherche["chansons"][0].titre} />
+                                <div className="titre-meilleur-resultat">{resultatsRecherche["chansons"][0].titre}</div>
+                                <span className="type-resultat">Chanson</span>
+                            </div>
+                    
+                        }
+
+                        
 
                     </div>
 
@@ -65,7 +75,10 @@ export default function ResultatsRecherche({ resultatsRecherche }) {
 
                 <div className="conteneur-bas-resultats">
 
-                    <div className="conteneur-resultats-artistes">
+                    <span className="header-section">Artistes</span>
+
+                    <div className="conteneur-resultats-artistes overflow-y-auto">
+
                         {resultatsRecherche["artistes"].map((artiste, index) => {
                             return (
 

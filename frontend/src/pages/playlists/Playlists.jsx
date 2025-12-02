@@ -204,25 +204,24 @@ export default function Playlist() {
                     {composantesVuePrincipale[vueActuelle]}
                 </div>
             </div>
-            
-            <div className="dashboard-bottom-part">
-                {selectedPlaylist && (
-                    <Joueur_musique
-                        listeEcoutee={queue}
-                        indiceChansonJouee={0}
-                        isShuffled={isShuffled}
-                        handleShuffle={handleShuffle}
-                        onNextTrack={(id, idx) => {
-                            setSelectedTrackId(id);
-                            setMusicListIndex(idx);
-                        }}
-                        onPrevTrack={(id, idx) => {
-                            setSelectedTrackId(id);
-                            setMusicListIndex(idx);
-                        }}
-                    />
-                )}
-            </div>
+           
+            {selectedPlaylist && (
+                <Joueur_musique
+                    listeEcoutee={queue}
+                    indiceChansonJouee={0}
+                    isShuffled={isShuffled}
+                    handleShuffle={handleShuffle}
+                    onNextTrack={(id, idx) => {
+                        setSelectedTrackId(id);
+                        setMusicListIndex(idx);
+                    }}
+                    onPrevTrack={(id, idx) => {
+                        setSelectedTrackId(id);
+                        setMusicListIndex(idx);
+                    }}
+                />
+            )}
+   
   
         </div>
     );
