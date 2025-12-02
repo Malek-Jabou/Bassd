@@ -1,6 +1,8 @@
 import './App.css'
-import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
-import { useParams } from 'react-router-dom';
+import { BrowserRouter as Router, Routes, Route, useParams } from 'react-router-dom';
+import { useEffect } from "react";
+import { useQuery } from "@tanstack/react-query";
+
 import Accueil from './pages/accueil/Accueil.jsx';
 import Authentification from './pages/authentification/Authentification';
 import Adhesion from './pages/adhesion/Adhesion';
@@ -17,12 +19,28 @@ import ArtistePageWrapper from "./pages/artiste/ArtistePageWrapper";
 import CreerAlbum from './pages/creation_album/CreationAlbum'
 import 'bootstrap-icons/font/bootstrap-icons.css';
 
+import { recupererProfilUtilisateur } from "./api/utilisateur";
+import { appliquerTheme } from "./utils/theme";
+
 function AlbumPageWrapper() {
     const { idAlbum } = useParams();
     return <Album idAlbum={parseInt(idAlbum, 10)} />;
 }
 
 function App() {
+    const { data } = useQuery({
+        queryKey: ["profil_utilisateur"],
+        queryFn: recupererProfilUtilisateur,
+        staleTime: Infinity,
+        cacheTime: Infinity,
+    });
+
+    useEffect(() => {
+        if (data?.theme) {
+            appliquerTheme(data.theme);
+        }
+    }, [data]);
+
     return (
         <Router>
             <Routes>

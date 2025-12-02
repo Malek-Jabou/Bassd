@@ -8,7 +8,11 @@
     -moz-osx-font-smoothing: grayscale;
     --blanc: #F1F1F1;
     --gris: #707070;
+    --bg-dark: #0e1319;
+    --text-light: #f2f2f2;
+    --accent: #d6d5a8;
 }
+
 
 .blanc {
     color: var(--blanc);

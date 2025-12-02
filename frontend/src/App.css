@@ -13,6 +13,8 @@ body {
     --bg-color: #050505;
     --text-color: #f5f5f5;
     --card-bg: #181818;
+    --muted-text: #b3b3b3;
+    --accent-color: #7b3fe4;
 
     background-color: var(--bg-color);
     color: var(--text-color);
@@ -23,6 +25,8 @@ body.theme-light {
     --bg-color: #f5f5f5;
     --text-color: #111111;
     --card-bg: #ffffff;
+    --muted-text: #555555;
+    --accent-color: #7b3fe4;
 }
 
 /* Dark mode */
@@ -30,6 +34,8 @@ body.theme-dark {
     --bg-color: #050505;
     --text-color: #f5f5f5;
     --card-bg: #181818;
+    --muted-text: #b3b3b3;
+    --accent-color: #7b3fe4;
 }
 
 .background-form {
@@ -38,8 +44,7 @@ body.theme-dark {
 
 .page-profil,
 .artist-page,
-.container-profil,
-.artist-container {
+.container-profil {
     background-color: transparent;
     color: var(--text-color);
 }
