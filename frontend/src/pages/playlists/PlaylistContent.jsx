@@ -64,7 +64,7 @@ export default function PlaylistContent({
                 <div className="playlist-header-texts">
                     <span className="playlist-header-label">Playlist</span>
                     <h1>{selectedPlaylist.nom_liste}</h1>
-                    <p>{selectedPlaylist.description_liste}</p>
+                    <p className="playlist-header-description">{selectedPlaylist.description}</p>
 
                     <div className="playlist-header-meta">
                         <button
@@ -75,7 +75,12 @@ export default function PlaylistContent({
                             <i className={isPlaying ? "bi bi-pause-fill" : "bi bi-play-fill"} />
                         </button>
 
-                        <span>Créée par {selectedPlaylist.nom_createur}</span>
+                        <div className="description-createur">
+                            <span>Créée par </span>
+                            <span className="nom-createur">{selectedPlaylist.nom_createur}</span>
+                        </div>
+
+                        
                         <span>• {selectedPlaylist.musiques.length} piste(s)</span>
 
                         <div className="playlist-header-actions">

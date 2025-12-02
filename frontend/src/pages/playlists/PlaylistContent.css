@@ -64,6 +64,15 @@
     text-align: left;
 }
 
+.description-createur {
+    font-size: 1rem;
+}
+
+.nom-createur {
+    font-weight: bold;
+    text-transform: capitalize;
+}
+
 .playlist-header-description {
     margin: 0.3rem 0 0.4rem;
     color: #c1c4d3;

@@ -47,7 +47,7 @@ def obtenir_liste_complete(id_liste: int, request: Request):
         curseur = connexion.cursor()
 
         curseur.execute(
-            """SELECT nom_liste, description_liste, chemin_image 
+            """SELECT nom_liste, nom_createur, description_liste, chemin_image 
                FROM listes_lecture 
                WHERE id_utilisateur = ? AND id_liste_lecture = ?""",
             (user_id, id_liste,)
@@ -57,8 +57,9 @@ def obtenir_liste_complete(id_liste: int, request: Request):
             return None
 
         nom_liste = resultat[0]
-        description_liste = resultat[1]
-        chemin_image = resultat[2]
+        nom_createur = resultat[1]
+        description_liste = resultat[2]
+        chemin_image = resultat[3]
 
 
         curseur.execute(
@@ -91,7 +92,7 @@ def obtenir_liste_complete(id_liste: int, request: Request):
             for musique in resultats
         ]
 
-        liste = ll.ListeLecture(id_liste, nom_liste, description_liste, chemin_image, musiques)
+        liste = ll.ListeLecture(id_liste, nom_liste, nom_createur, description_liste, chemin_image, musiques)
         return liste.convertir_vers_dictionnaire()
 
     except Exception as e:
