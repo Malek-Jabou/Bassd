@@ -102,15 +102,25 @@
     text-align: left;
 }
 
-.nom-artiste a {
+.nom-artiste {
     text-decoration: none;
     font-size: 0.9rem;
     color: rgb(172, 172, 172);
 }
 
-.nom-artiste a:hover {
+.nom-artiste:hover {
     cursor: pointer;
     text-decoration: underline;
+    color: rgb(172, 172, 172);
+}
+
+.blanc-artiste {
+    color: white;
+    font-size: 1rem;
+}
+
+.blanc-artiste:hover {
+    color: white;
 }
 
 .duree-chanson {

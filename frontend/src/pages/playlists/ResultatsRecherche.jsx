@@ -44,9 +44,17 @@ export default function ResultatsRecherche({
                         :
 
                             <div className="meilleur-resultat">
-                                <img className="image-meilleur-resultat" src={resultatsRecherche["chansons"][0].chemin_image} alt={resultatsRecherche["chansons"][0].titre} />
+                                <Link to={`/album/${resultatsRecherche["chansons"][0].id_album}`}>
+                                    <img className="image-meilleur-resultat" src={resultatsRecherche["chansons"][0].chemin_image} alt={resultatsRecherche["chansons"][0].titre} />
+                                </Link>
+                                
                                 <div className="titre-meilleur-resultat">{resultatsRecherche["chansons"][0].titre}</div>
-                                <span className="type-resultat">Chanson</span>
+                                <div>
+                                    <span className="type-resultat">Chanson • </span>
+                                    <Link className="nom-artiste blanc-artiste" to={`/artiste/${resultatsRecherche["chansons"][0].id_artiste}`}>{resultatsRecherche["chansons"][0].nom_artiste}</Link>
+                                </div>
+                                
+                                
                             </div>
                     
                         }
@@ -71,13 +79,12 @@ export default function ResultatsRecherche({
 
                                 return (
                                     <div key={index} className="ligne-resultat">
+                                        
                                         <img className="image-resultat" src={chanson.chemin_image} alt={chanson.titre} />
 
                                         <div className="conteneur-titre-artiste">
                                             <div className="nom-chanson">{chanson.titre}</div>
-                                            <div className="nom-artiste">
-                                                <Link to={`/artiste/${chanson.id_artiste}`}>{chanson.nom_artiste}</Link>
-                                            </div>
+                                                <Link className="nom-artiste" to={`/artiste/${chanson.id_artiste}`}>{chanson.nom_artiste}</Link>
                                         </div>
 
                                         <span className="duree-chanson">{Math.floor(chanson.duree / 60)}: 
@@ -109,9 +116,7 @@ export default function ResultatsRecherche({
                                         alt="image-artiste"
                                     ></img>
 
-                                    <div className="nom-artiste">
-                                        <Link to={`/artiste/${artiste.id_artiste}`}>{artiste.nom_artiste}</Link>
-                                    </div>
+                                        <Link className="nom-artiste" to={`/artiste/${artiste.id_artiste}`}>{artiste.nom_artiste}</Link>
                                 </div>
 
                             )
