@@ -184,8 +184,10 @@ export default function PlaylistContent({
 
                 <ul className="tracks-list">
                     {displayedTracks.map((track, idx) => (
+                        <div  className="fix-list-musique" key={track.id_musique}>
+                            <div className="fix-elem-list-musique">
                         <li
-                            key={track.id_musique}
+                            
                             className={
                                 "tracks-row" +
                                 (track.id_musique === selectedTrackId ? " tracks-row--current" : "")
@@ -225,12 +227,17 @@ export default function PlaylistContent({
                                 {String(track.duree % 60).padStart(2, "0")}
                             </span>
 
+                        </li>
+                            </div>
 
-                            <span className="tracks-col-more">
+                        <div className="fix-elem-list-musique-more">
+                                                       <span className="tracks-col-more">
                                 <BoutonVoirPlus setEstModalOuvert={setEstModalOuvert} idListe={selectedPlaylist.id_liste} 
                                     musique={track} setMusiqueAjout={setMusiqueAjout} addToQueueNext={addToQueueNext}/>
                             </span>
-                        </li>
+                        </div>
+
+                        </div>
                     ))}
                 </ul>
             </section>

@@ -391,3 +391,16 @@ body.theme-light .playlist-main .tracks-col-album-text {
     text-decoration: underline;
 }
 
+.fix-list-musique {
+    display: flex;
+    flex: 0 0 95%;
+    flex-direction: row;
+    width: 100%;
+    align-items: center;
+}
+
+.fix-elem-list-musique {
+    width: 100%;
+    flex-direction: column;
+    display: flex;
+}
