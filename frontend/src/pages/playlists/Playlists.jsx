@@ -8,6 +8,8 @@ import Joueur_musique from "../../components/controles/Joueur_musique";
 import PlaylistSidebar from "./PlaylistSidebar";
 import PlaylistContent from "./PlaylistContent";
 import ResultatsRecherche from "./ResultatsRecherche";
+import Paroles from "./Paroles";
+
 import "./Playlists.css";
 
 export default function Playlist() {
@@ -25,6 +27,7 @@ export default function Playlist() {
     const [selectedPlaylistId, setSelectedPlaylistId] = useState(null);
     const [selectedTrackId, setSelectedTrackId] = useState(null);
     const [queue, setQueue] = useState([]);
+    const [currentlyPlayingQueue, setCurrentlyPlayingQueue] = useState([]);
 
     const [isShuffled, setIsShuffled] = useState(false);
     const [sortBy, setSortBy] = useState("custom");
@@ -33,6 +36,8 @@ export default function Playlist() {
 
     const [musicListIndex, setMusicListIndex] = useState(0);
     const [lastPlayedPlaylistId, setLastPlayedPlaylistId] = useState(null);
+    const [lyricsVisible, setLyricsVisible] = useState(false);
+
 
     function getMockPlaylist(id) {
         if (id === 1) return MOCK_PLAYLIST_COMPLETE;
@@ -41,7 +46,7 @@ export default function Playlist() {
     }
 
     // Custom wrapper: mock or API
-    const useMockableQuery = (queryKey, apiFn, mockValue, enabled=true) => {
+    const useMockableQuery = (queryKey, apiFn, mockValue, enabled = true) => {
         const { data, error, isLoading } = useQuery({
             queryKey,
             queryFn: apiFn,
@@ -131,6 +136,7 @@ export default function Playlist() {
 
         if (selectedPlaylist.id_liste !== lastPlayedPlaylistId) {
             setQueue(tracks);
+            setCurrentlyPlayingQueue(tracks);
             setSelectedTrackId(tracks[0]?.id_musique);
             setLastPlayedPlaylistId(selectedPlaylist.id_liste);
             setIsPlaying(true);
@@ -154,6 +160,7 @@ export default function Playlist() {
         ];
 
         setQueue(rotatedQueue);
+        setCurrentlyPlayingQueue(rotatedQueue);
         setSelectedTrackId(trackId);
         setMusicListIndex(0);
         setIsPlaying(true);
@@ -166,7 +173,7 @@ export default function Playlist() {
     const [vueActuelle, setVueActuelle] = useState("playlist");
 
     const composantesVuePrincipale = {
-        playlist: 
+        playlist:
             <PlaylistContent
                 playlists={playlists}
                 selectedPlaylist={selectedPlaylist}
@@ -219,32 +226,44 @@ export default function Playlist() {
                     />
                 </div>
 
-                <div className="dashboard-main-content">
+                <div class="dashboard-container sidebar-visible">
+                    <div className="dashboard-main-content">
 
                     <NavigationDashBoard setVueActuelle={setVueActuelle} setResultatsRecherche={setResultatsRecherche}/>
 
-                    {composantesVuePrincipale[vueActuelle]}
+                        {composantesVuePrincipale[vueActuelle]}
+                    </div>
+
+                    <Paroles
+                        trackId={selectedTrackId}
+                        visible={lyricsVisible}
+                        onToggle={() => setLyricsVisible(v => !v)}
+                    />
                 </div>
             </div>
-           
-            {selectedPlaylist && (
-                <Joueur_musique
-                    listeEcoutee={queue}
-                    indiceChansonJouee={0}
-                    isShuffled={isShuffled}
-                    handleShuffle={handleShuffle}
-                    onNextTrack={(id, idx) => {
-                        setSelectedTrackId(id);
-                        setMusicListIndex(idx);
-                    }}
-                    onPrevTrack={(id, idx) => {
-                        setSelectedTrackId(id);
-                        setMusicListIndex(idx);
-                    }}
-                />
-            )}
-   
-  
-        </div>
+
+            <div className="dashboard-bottom-part">
+                {selectedPlaylist && (
+                    <Joueur_musique
+                        listeEcoutee={queue}
+                        setQueue={setQueue}
+                        queueComplete={currentlyPlayingQueue}
+                        indiceChansonJouee={0}
+                        isShuffled={isShuffled}
+                        handleShuffle={handleShuffle}
+                        onNextTrack={(id, idx) => {
+                            setSelectedTrackId(id);
+                            setMusicListIndex(idx);
+                        }}
+                        onPrevTrack={(id, idx) => {
+                            setSelectedTrackId(id);
+                            setMusicListIndex(idx);
+                        }}
+                    />
+                )}
+
+            </div>
+
+        </div >
     );
 }

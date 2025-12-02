@@ -169,7 +169,16 @@ export default function PlaylistContent({
                         >
                             <span className="tracks-col-number">{idx + 1}</span>
                             <span className="tracks-col-title">{track.titre}</span>
-                            <span className="tracks-col-artist">{track.nom_artiste}</span>
+                            <span className="tracks-col-artist">
+                                <Link
+                                    to={`/artiste/${track.id_artiste}`}
+                                    className="tracks-col-artist-text"
+                                    onClick={(e) => e.stopPropagation()}
+                                >
+                                    {track.nom_artiste}
+                                </Link>
+                            </span>
+
                             <span className="tracks-col-album">
                                 <Link 
                                     to={`/album/${track.id_album}`} 
@@ -179,8 +188,10 @@ export default function PlaylistContent({
                                 </Link>
                             </span>
                             <span className="tracks-col-duration">
-                                {Math.floor(track.duree / 60)}:{track.duree % 60}
+                                {Math.floor(track.duree / 60)}:
+                                {String(track.duree % 60).padStart(2, "0")}
                             </span>
+
 
                             <span className="tracks-col-more">
                                 <BoutonVoirPlus setEstModalOuvert={setEstModalOuvert} idListe={selectedPlaylist.id_liste} 

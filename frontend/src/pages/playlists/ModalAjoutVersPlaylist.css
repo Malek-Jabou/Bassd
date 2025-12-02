@@ -8,8 +8,9 @@
 }
 
 .modal-content {
-    background: #1a1a1a;
-    color: #fff;
+    background: var(--card-bg);
+    color: var(--text-color);
+
     padding: 20px;
     border-radius: 7px;
     max-width: 400px;
@@ -18,20 +19,22 @@
 .modal-content ul {
     padding: 0;
     margin: 15px 0;
-    list-style: none; 
+    list-style: none;
 }
 
 .modal-content input {
     margin-right: 8px;
-    accent-color: #6b2d91; 
+    accent-color: var(--accent-color);
 }
 
 .modal-content button {
-    background: #6b2d91;
-    color: #fff;
+    background: var(--accent-color);
+    color: #111;
+
     border-radius: 5px;
 }
 
 .modal-content button:hover {
-    background: #4e1f6d;
+    background: var(--accent-color);
+    filter: brightness(0.95);
 }

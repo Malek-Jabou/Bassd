@@ -13,23 +13,46 @@ async def utilisateur_courant(request: Request):
     cursor = conn.cursor()
 
     try:
+        # Infos de base + profil + préférences (thème)
         cursor.execute("""
-            SELECT u.nom_utilisateur, u.adresse_courriel, p.biographie, p.pays
+            SELECT
+                u.id_utilisateur,
+                u.nom_utilisateur,
+                u.adresse_courriel,
+                u.role,
+                IFNULL(p.biographie, ''),
+                IFNULL(p.pays, ''),
+                IFNULL(pr.theme_application, 'sombre')
             FROM utilisateurs u
-            JOIN profils p ON u.id_utilisateur = p.id_utilisateur
+            LEFT JOIN profils p ON u.id_utilisateur = p.id_utilisateur
+            LEFT JOIN preferences pr ON u.id_utilisateur = pr.id_utilisateur
             WHERE u.id_utilisateur = ?
         """, (user_id,))
         utilisateur = cursor.fetchone()
+
         if not utilisateur:
             raise HTTPException(status_code=404, detail="Utilisateur introuvable")
 
+        (
+            id_utilisateur,
+            nom_utilisateur,
+            courriel,
+            role,
+            bio,
+            pays,
+            theme,
+        ) = utilisateur
+
         return {
-            "nom_utilisateur": utilisateur[0],
-            "courriel": utilisateur[1],
-            "bio": utilisateur[2] or "",
-            "pays": utilisateur[3] or ""
+            "id_utilisateur": id_utilisateur,
+            "nom_utilisateur": nom_utilisateur,
+            "courriel": courriel,
+            "role": role,
+            "bio": bio,
+            "pays": pays,
+            "theme": theme,
         }
-    
-    except Exception:
-        raise HTTPException(status_code=500, detail="Erreur interne du serveur")
-        
+
+    except Exception as e:
+        print("Erreur utilisateur_courant:", e)
+        raise HTTPException(status_code=500, detail=f"Aie aie aie: {e}")

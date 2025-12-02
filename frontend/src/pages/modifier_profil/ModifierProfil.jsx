@@ -1,216 +1,254 @@
 import './ModifierProfil.css';
 import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
+import { useQueryClient } from "@tanstack/react-query";
 
 export default function ModifierProfil() {
-  const navigate = useNavigate();
-  const [toast, setToast] = useState("");
-  const [userId, setUserId] = useState(null);
+    const navigate = useNavigate();
+    const queryClient = useQueryClient();
 
-  const [donneesForm, setDonneesForm] = useState({
-    nom: "",
-    courriel: "",
-    mot_de_passe: "",
-    bio: "",
-  });
+    const [toast, setToast] = useState("");
 
-  const [erreurs, setErreurs] = useState({
-    courriel: "",
-    general: ""
-  });
+    const [donneesForm, setDonneesForm] = useState({
+        nom: "",
+        courriel: "",
+        mot_de_passe: "",
+        bio: "",
+        role: "auditeur",
+        theme: "sombre",
+    });
 
-  const [afficherMotDePasse, setAfficherMotDePasse] = useState(false);
+    const [erreurs, setErreurs] = useState({
+        courriel: "",
+        general: ""
+    });
 
+    const [afficherMotDePasse, setAfficherMotDePasse] = useState(false);
 
-  // prend les dknnées en fct de user connecté
-  useEffect(() => {
-    fetch("http://localhost:8000/utilisateur_courant/", {
-      credentials: "include" 
-    })
-      .then(res => {
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        return res.json();
-      })
-      .then(data => {
-        setDonneesForm({
-          nom: data.nom_utilisateur || "",
-          courriel: data.courriel || "",
-          mot_de_passe: "",
-          bio: data.bio || "",
-        });
-      })
-      .catch(err => {
-        console.error("Récupération Kaput:", err);
-      });
-  }, []);
+    function appliquerTheme(theme) {
+        const body = document.body;
 
+        const isLight = theme === "clair" || theme === "light";
 
-  // vérification lors de changements dans le formulaire
-  function changement(e) {
-    const { name, value } = e.target;
-
-    setDonneesForm(prev => ({ ...prev, [name]: value }));
-
-    if (name === "courriel") {
-      const regexEmail = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
-
-      setErreurs(prev => ({
-        ...prev,
-        courriel: regexEmail.test(value) ? "" : "Format de courriel invalide"
-      }));
-    }
-  }
-
-
-  // on revérifie avant d'envoyer les données que tout les champs sont appropriés 
-  function validerForm(data) {
-    const errors = {};
-    let aErreur = false;
-
-    if (!data.nom.trim() || !data.courriel.trim() || !data.mot_de_passe.trim()) {
-      errors.general = "Veuillez remplir tous les champs obligatoires.";
-      aErreur = true;
+        if (isLight) {
+            body.classList.add("theme-light");
+            body.classList.remove("theme-dark");
+        } else {
+            body.classList.add("theme-dark");
+            body.classList.remove("theme-light");
+        }
     }
 
-    const regexEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    if (data.courriel && !regexEmail.test(data.courriel)) {
-      errors.courriel = "Format d'email invalide.";
-      aErreur = true;
+    useEffect(() => {
+        fetch("http://localhost:8000/utilisateur_courant/", {
+            credentials: "include"
+        })
+            .then(res => {
+                if (!res.ok) throw new Error(`HTTP ${res.status}`);
+                return res.json();
+            })
+            .then(data => {
+                const theme = data.theme || "sombre";
+
+                setDonneesForm({
+                    nom: data.nom_utilisateur || "",
+                    courriel: data.courriel || "",
+                    mot_de_passe: "",
+                    bio: data.bio || "",
+                    role: data.role || "auditeur",
+                    theme: theme,
+                });
+
+                appliquerTheme(theme);
+            })
+            .catch(err => {
+                console.error("Récupération Kaput:", err);
+            });
+    }, []);
+
+    function changement(e) {
+        const { name, value } = e.target;
+
+        setDonneesForm(prev => ({ ...prev, [name]: value }));
+
+        if (name === "courriel") {
+            const regexEmail = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+
+            setErreurs(prev => ({
+                ...prev,
+                courriel: regexEmail.test(value) ? "" : "Format de courriel invalide"
+            }));
+        }
+
+        if (name === "theme") {
+            appliquerTheme(value);
+        }
     }
 
-    return { aErreur, errors };
-  }
+    function validerForm(data) {
+        const errors = {};
+        let aErreur = false;
 
-  // envoie les données vers le backend
-  async function envoyerDonnee(donneesForm) {
-    try {
-      //  TODO CHANGE 1 PAR CURRENT SESH
-      const resultat = await fetch(`http://localhost:8000/modification_profil/`, {
-        method: "PATCH",
-        credentials: "include",
-        headers: {
-          "Content-Type": "application/json"
-        },
-        body: JSON.stringify(donneesForm)
-      });
+        if (!data.nom.trim() || !data.courriel.trim() || !data.mot_de_passe.trim()) {
+            errors.general = "Veuillez remplir tous les champs obligatoires.";
+            aErreur = true;
+        }
 
-      const data = await resultat.json();
+        const regexEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (data.courriel && !regexEmail.test(data.courriel)) {
+            errors.courriel = "Format d'email invalide.";
+            aErreur = true;
+        }
 
-      if (resultat.ok) {
-        return { ok: true, message: data[0] || "Succès des modifications." };
-      } else {
-        return { ok: false, message: data[0] || "Erreur lors de la modification." };
-      }
-
-    } catch (err) {
-      console.error("Serveur kaput:", err);
-      return { ok: false, message: err.message };
-    }
-  }
-
-  // methode parent des vérifications et de l'envoie. S'assure de pas reload la 
-  // page si un problème survient
-  async function soumission(e) {
-    e.preventDefault();
-
-    const { aErreur, errors } = validerForm(donneesForm);
-    setErreurs(errors);
-
-    if (aErreur) return;
-
-    const resultat = await envoyerDonnee(donneesForm);
-
-    console.log("Réponse API:", resultat);
-    console.log("Données envoyées:", donneesForm);
-
-    if (resultat.ok) {
-
-      setToast("Modifications complétées avec succès!");
-
-      setTimeout(() => setToast(""), 2000);
-
-      setTimeout(() => navigate("/Profil"), 1000);
+        return { aErreur, errors };
     }
 
-  }
+    async function envoyerDonnee(donneesForm) {
+        try {
+            const resultat = await fetch(`http://localhost:8000/modification_profil/`, {
+                method: "PATCH",
+                credentials: "include",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    nom: donneesForm.nom,
+                    courriel: donneesForm.courriel,
+                    mot_de_passe: donneesForm.mot_de_passe,
+                    bio: donneesForm.bio,
+                    theme: donneesForm.theme,
+                })
+            });
 
+            const data = await resultat.json();
 
+            if (resultat.ok) {
+                return { ok: true, message: data.message || "Succès des modifications." };
+            } else {
+                return { ok: false, message: data.detail || data.message || "Erreur lors de la modification." };
+            }
 
-  /* DÉBUT DE LA PAGE HTML */
+        } catch (err) {
+            console.error("Serveur kaput:", err);
+            return { ok: false, message: err.message };
+        }
+    }
 
+    async function soumission(e) {
+        e.preventDefault();
 
+        const { aErreur, errors } = validerForm(donneesForm);
+        setErreurs(errors);
 
-  return (
-    <div>
-      <form className="formulaire" onSubmit={soumission}>
+        if (aErreur) return;
 
+        const resultat = await envoyerDonnee(donneesForm);
 
-        <h2>Modifier le Profil</h2>
+        console.log("Réponse API:", resultat);
+        console.log("Données envoyées:", donneesForm);
 
-        <p className="erreur-texte">
-          {erreurs.courriel || ""}
-        </p>
-        <p className="erreur-texte">
-          {erreurs.general || ""}
-        </p>
+        if (resultat.ok) {
+            setToast("Modifications complétées avec succès!");
 
+            queryClient.invalidateQueries(["profil_utilisateur"]);
 
-        <label>
-          Nom d'utilisateur
-          <input
-            name="nom"
-            value={donneesForm.nom}
-            onChange={changement}
-            type="text"
-          />
-        </label>
+            setTimeout(() => setToast(""), 2000);
+            setTimeout(() => navigate("/Profil"), 1000);
+        } else {
+            setErreurs(prev => ({ ...prev, general: resultat.message }));
+        }
+    }
 
-        <label>
-          Courriel
-          <input
-            name="courriel"
-            value={donneesForm.courriel}
-            onChange={changement}
-            type="email"
-            className={erreurs.courriel ? "input-erreur" : ""}
-          />
+    return (
+        <div>
+            <form className="formulaire" onSubmit={soumission}>
+                <h2>Modifier le Profil</h2>
 
-        </label>
+                <p className="erreur-texte">
+                    {erreurs.courriel || ""}
+                </p>
+                <p className="erreur-texte">
+                    {erreurs.general || ""}
+                </p>
 
-        <label>
-          Mot de passe
-          <div className="ligne-mot-de-passe">
-            <input
-              name="mot_de_passe"
-              value={donneesForm.mot_de_passe}
-              onChange={changement}
-              type={afficherMotDePasse ? "text" : "password"}
-            />
-            <button
-              type="button"
-              onClick={() => setAfficherMotDePasse(!afficherMotDePasse)}
-              className="btn-show-password"
-            >
-              {afficherMotDePasse ? "Masquer" : "Afficher"}
-            </button>
-          </div>
-        </label>
+                <label>
+                    Nom d'utilisateur
+                    <input
+                        name="nom"
+                        value={donneesForm.nom}
+                        onChange={changement}
+                        type="text"
+                    />
+                </label>
 
-        <label>
-          Bio
-          <textarea
-            name="bio"
-            value={donneesForm.bio}
-            onChange={changement}
-          />
-        </label>
+                <label>
+                    Courriel
+                    <input
+                        name="courriel"
+                        value={donneesForm.courriel}
+                        onChange={changement}
+                        type="email"
+                        className={erreurs.courriel ? "input-erreur" : ""}
+                    />
+                </label>
 
-        <button type="submit">Sauvegarder les changements</button>
-      </form>
+                <label>
+                    Rôle
+                    <input
+                        type="text"
+                        value={donneesForm.role}
+                        disabled
+                    />
+                </label>
 
-      {toast && <div style={{ fontSize: "0.9rem", color: "white", marginTop: "10px" }}>{toast}</div>}
+                <label>
+                    Thème
+                    <select
+                        name="theme"
+                        value={donneesForm.theme}
+                        onChange={changement}
+                    >
+                        <option value="clair">Mode clair</option>
+                        <option value="sombre">Mode sombre</option>
+                    </select>
+                </label>
 
-    </div>
+                <label>
+                    Mot de passe
+                    <div className="ligne-mot-de-passe">
+                        <input
+                            name="mot_de_passe"
+                            value={donneesForm.mot_de_passe}
+                            onChange={changement}
+                            type={afficherMotDePasse ? "text" : "password"}
+                        />
+                        <button
+                            type="button"
+                            onClick={() => setAfficherMotDePasse(!afficherMotDePasse)}
+                            className="btn-show-password"
+                        >
+                            {afficherMotDePasse ? "Masquer" : "Afficher"}
+                        </button>
+                    </div>
+                </label>
 
-  );
+                <label>
+                    Bio
+                    <textarea
+                        name="bio"
+                        value={donneesForm.bio}
+                        onChange={changement}
+                    />
+                </label>
+
+                <button type="submit">Sauvegarder les changements</button>
+            </form>
+
+            {toast && (
+                <div style={{ fontSize: "0.9rem", color: "white", marginTop: "10px" }}>
+                    {toast}
+                </div>
+            )}
+        </div>
+    );
 }

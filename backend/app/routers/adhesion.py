@@ -19,17 +19,19 @@ async def activerCompte(request: Request):
     donnees = await request.json()
     identifiant = donnees.get("id")
    
-    connexion = None
-    try: 
+    try:
         connexion = request.app.state.bd
         curseur = connexion.cursor()
-        curseur.execute("UPDATE utilisateurs SET est_profil_actif = 1 WHERE id_utilisateur = ?", (identifiant,))
+        curseur.execute(
+            "UPDATE utilisateurs SET est_profil_actif = 1 WHERE id_utilisateur = ?",
+            (identifiant,)
+        )
         connexion.commit()
         if curseur.rowcount == 0:
             return {"ok": False, "message": "Utilisateur introuvable ou déjà activé"}
         else:
             return {"ok": True, "message": "Compte activé avec succès"}
-    
+
     except Exception:
         raise HTTPException(status_code=500, detail="Erreur interne du serveur")
 
@@ -39,29 +41,39 @@ async def confirmer_adhesion(request: Request, background_tasks: BackgroundTasks
     email = donnees.get("courriel")
     nom_utilisateur = donnees.get("nom")
     mot_passe = donnees.get("motDePasse")
-    role = "auditeur"
-    
-    message_erreur_champs_manquant = "Erreur, un des champs est incorrect ou manquant"
-    message_succes_inscription = "Inscription réussie, veuillez vérifier vos courriels pour confirmer votre compte"
+    role = (donnees.get("role") or "auditeur").strip().lower()
 
+    message_erreur_champs_manquant = "Erreur, un des champs est incorrect ou manquant"
+    message_erreur_role_invalide = "Rôle invalide, veuillez choisir auditeur ou artiste."
+    message_succes_inscription = "Inscription réussie, veuillez vérifier vos courriels pour confirmer votre compte"
 
     if not __valider_champs(email, nom_utilisateur, mot_passe):
         return {"ok": False, "message": message_erreur_champs_manquant}
-            
-    connexion = None
-    
+
+    if role not in ("auditeur", "artiste"):
+        return {"ok": False, "message": message_erreur_role_invalide}
+
     try:
         connexion = request.app.state.bd
         curseur = connexion.cursor()
-        id = inserer_utilisateur(curseur, nom_utilisateur, email, role, mot_passe);
+
+        id = inserer_utilisateur(curseur, nom_utilisateur, email, role, mot_passe)
+
         lien_confirmation = f"http://localhost:5173/Adhesion/confirmer?token={id}"
-        background_tasks.add_task(__envoyer_courriel_confirmation, email, nom_utilisateur, lien_confirmation)
+        background_tasks.add_task(
+            __envoyer_courriel_confirmation,
+            email,
+            nom_utilisateur,
+            lien_confirmation
+        )
         connexion.commit()
         return {"ok": True, "message": message_succes_inscription}
 
-    except Exception:
+    except Exception as e:
+        print("Erreur confirmer_adhesion:", e)
         raise HTTPException(status_code=500, detail="Erreur interne du serveur")
-    
+
+
 def __valider_champs(email, nom_utilisateur, mot_passe):
     if not email or not nom_utilisateur or not mot_passe:
         return False
@@ -74,8 +86,8 @@ def __envoyer_courriel_confirmation(email_receveur, nom_utilisateur, lien_confir
         email_transmission = os.getenv("ADRESSE_EMAIL")
         email_motpasse = os.getenv("MOT_PASSE_EMAIL")
         adresse_smtp = os.getenv("ADRESSE_SMTP")
-        port_smtp = int(os.getenv("PORT_SMTP"))  
-        
+        port_smtp = int(os.getenv("PORT_SMTP"))
+
         if not all([email_transmission, email_motpasse, adresse_smtp, port_smtp]):
             print("Certaines variables d'environnement ne sont pas définies correctement dans le fichier .env")
             return
@@ -98,7 +110,7 @@ def __envoyer_courriel_confirmation(email_receveur, nom_utilisateur, lien_confir
         """
 
         html_mime = MIMEText(html, "html")
-   
+
         msg.attach(html_mime)
     
         # on crée la connexion
@@ -110,4 +122,3 @@ def __envoyer_courriel_confirmation(email_receveur, nom_utilisateur, lien_confir
             server.sendmail(email_transmission, email_receveur, msg.as_string())
     except Exception as e:
         print(e)
-

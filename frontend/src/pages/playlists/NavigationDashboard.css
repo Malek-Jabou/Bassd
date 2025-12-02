@@ -6,4 +6,5 @@
     align-items: center;
     padding-top: 1rem;
     gap: 1rem;
+    color: var(--text-color);
 }

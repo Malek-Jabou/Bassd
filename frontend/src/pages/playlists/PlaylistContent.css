@@ -116,7 +116,6 @@
     background: rgba(214, 213, 168, 0.1);
 }
 
-/* Menu déroulant de tri */
 .sort-menu {
     position: absolute;
     top: 100%;
@@ -244,7 +243,7 @@
 }
 
 .tracks-col-number {
-    flex: 0 0 5%;    /* or whatever percentage you want */
+    flex: 0 0 5%;
     text-align: right;
     color: #8b90a0;
     font-size: 0.85rem;
@@ -290,10 +289,87 @@
     color: #b2b6c6;
 }
 
-
-/* État vide */
 .playlist-empty-state {
     margin-top: 3rem;
     font-size: 0.95rem;
     color: #9ea3b3;
 }
+
+/* ===== LIGHT MODE TWEAKS ===== */
+
+body.theme-light .playlist-main {
+    background: #f8f8fb;
+}
+
+body.theme-light .playlist-header {
+    border-bottom: 1px solid #e0e0e0;
+}
+
+body.theme-light .playlist-header-label {
+    color: #888888;
+}
+
+body.theme-light .playlist-header-description {
+    color: #555555;
+}
+
+body.theme-light .playlist-header-meta {
+    color: #777777;
+}
+
+body.theme-light .tracks-header-row {
+    border-bottom: 1px solid #e0e0e0;
+    color: #777777;
+}
+
+body.theme-light .tracks-row:hover {
+    background: rgba(0, 0, 0, 0.04);
+}
+
+body.theme-light .tracks-row--current {
+    background: rgba(214, 213, 168, 0.35);
+}
+
+body.theme-light .tracks-col-number,
+body.theme-light .tracks-col-artist,
+body.theme-light .tracks-col-album,
+body.theme-light .tracks-col-duration {
+    color: #666666;
+}
+
+body.theme-light .tracks-col-album-text {
+    color: #555555;
+}
+
+body.theme-light .tracks-col-album-text:hover {
+    color: #111111;
+}
+
+/* ===== LINK COLORS INSIDE PLAYLIST (ARTISTE / ALBUM) ===== */
+
+.playlist-main a,
+.playlist-main .tracks-col-artist-text,
+.playlist-main .tracks-col-album-text {
+    text-decoration: none;
+}
+
+/* Dark mode: light accent */
+body.theme-dark .playlist-main a,
+body.theme-dark .playlist-main .tracks-col-artist-text,
+body.theme-dark .playlist-main .tracks-col-album-text {
+    color: var(--accent);
+}
+
+/* Light mode: darker, readable links */
+body.theme-light .playlist-main a,
+body.theme-light .playlist-main .tracks-col-artist-text,
+body.theme-light .playlist-main .tracks-col-album-text {
+    color: #3c3f52;
+}
+
+.playlist-main a:hover,
+.playlist-main .tracks-col-artist-text:hover,
+.playlist-main .tracks-col-album-text:hover {
+    text-decoration: underline;
+}
+

@@ -1,8 +1,91 @@
-.formulaire-adhesion {
-  margin: 4% 0% 4% 0%;
+/* full-page dark background similar to accueil/auth */
+.adhesion-page {
+    min-height: 100vh;
+    background: #0b0c12;
+    color: var(--text-light);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 3rem 1rem;
 }
 
+/* center the form card inside the page */
+.formulaire-adhesion {
+    margin-top: 3rem;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+}
+
+/* card size */
 .formulaire-adhesion-width {
-  width: 70vh !important;
-  min-height: 30vh !important;
+    width: min(520px, 95vw) !important;
+    min-height: 30vh !important;
+}
+
+/* glassy dark card */
+.adhesion-page .background-form {
+    background:
+            radial-gradient(
+                    circle at top left,
+                    rgba(214, 213, 168, 0.18),
+                    transparent 55%
+            ),
+            rgba(10, 12, 20, 0.96);
+    border-radius: 16px;
+    padding: 2.5rem 3rem;
+    box-shadow: 0 18px 45px rgba(0, 0, 0, 0.7);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+/* title + "déjà un compte" spacing */
+.redirection-adhesion {
+    font-size: 0.9rem;
+    margin-top: 0.4rem;
+}
+
+.redirection-adhesion a {
+    color: var(--accent);
+    text-decoration: underline;
+}
+
+/* error container: hide when empty */
+.conteneur-erreur:empty {
+    display: none;
+}
+
+/* nicer labels/inputs for dark bg */
+.adhesion-page .background-form label {
+    color: rgba(242, 242, 242, 0.85);
+    font-size: 0.9rem;
+}
+
+.adhesion-page .background-form input,
+.adhesion-page .background-form select,
+.adhesion-page .background-form textarea {
+    background: rgba(5, 6, 10, 0.9);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    color: var(--text-light);
+}
+
+/* reuse same button style as auth (or customize) */
+.adhesion-page .bouton-connexion {
+    background: linear-gradient(
+            135deg,
+            #3e2752 0%,
+            #6a3a82 45%,
+            #d6d5a8 100%
+    );
+    color: #0b0c12;
+    border: none;
+    border-radius: 999px;
+    padding: 0.6rem 1.8rem;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+    cursor: pointer;
+}
+
+.adhesion-page .bouton-connexion:hover {
+    filter: brightness(1.05);
 }
