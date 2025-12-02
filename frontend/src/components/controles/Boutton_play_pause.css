@@ -4,6 +4,10 @@
   padding: 0;
 }
 
+.wrapper-bouton-lecture:hover {
+  background: none;
+}
+
 .bouton-lecture {
   height: 2.5rem;
   width: 2.5rem;

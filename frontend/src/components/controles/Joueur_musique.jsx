@@ -148,7 +148,9 @@ export default function Joueur_musique({ listeEcoutee, setQueue, queueComplete, 
         {listeEcoutee && listeEcoutee.length > 0 ? (
 
           <>
-            <img className="image-musique" src={listeEcoutee[indexCourant].chemin_image} alt={listeEcoutee[indexCourant].titre} />
+            <Link to={`/album/${listeEcoutee[indexCourant].id_album}`}>
+              <img className="image-musique" src={listeEcoutee[indexCourant].chemin_image} alt={listeEcoutee[indexCourant].titre} />
+            </Link>            
           
             <div className="conteneur-titre-artiste titre-lecteur">
               <span className="titre-musique">{listeEcoutee[indexCourant].titre}</span>
@@ -172,8 +174,8 @@ export default function Joueur_musique({ listeEcoutee, setQueue, queueComplete, 
           </span>
           <Barre_progression progress={progress} onSeek={handleSeek} />
           <span>
-            {audioRef.current && (!isNaN(audioRef.current.duration) ? Math.floor(audioRef.current.duration / 60).toString() +
-              ":" + Math.floor(audioRef.current.duration % 60).toString().padStart(2, "0") : "0:00")}
+            {((listeEcoutee && listeEcoutee[indexCourant]) ? Math.floor(listeEcoutee[indexCourant].duree / 60).toString() +
+              ":" + Math.floor(listeEcoutee[indexCourant].duree % 60).toString().padStart(2, "0") : "0:00")}
           </span>
         </div>
 
