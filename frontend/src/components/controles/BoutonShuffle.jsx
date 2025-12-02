@@ -1,6 +1,6 @@
 import "./BoutonShuffle.css";
 
-export default function BoutonBoucler({isShuffled, handleShuffle}) {
+export default function BoutonShuffle({isShuffled, handleShuffle}) {
 
     return (
         <button 

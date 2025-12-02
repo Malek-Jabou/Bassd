@@ -117,7 +117,22 @@ export default function Playlist() {
     }
 
     function handleShuffle() {
+        if (queue.length === 0) return;
         setIsShuffled(prev => !prev);
+        if (!isShuffled) {
+            const first = queue[0];
+            queue.splice(0,1);
+            let tempshuffle = queue.sort(() => Math.random() - 0.5);
+            tempshuffle.splice(0,0,first);
+            setQueue(tempshuffle);
+            setCurrentlyPlayingQueue(tempshuffle);
+        } 
+        else {
+            let tempUnShuffle = selectedPlaylist.musiques;
+            setQueue(tempUnShuffle);
+            setCurrentlyPlayingQueue(tempUnShuffle);
+        }
+
     }
 
     function handleSort(field) {
