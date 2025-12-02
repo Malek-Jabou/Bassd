@@ -31,7 +31,7 @@ export default function Paroles({ trackId }) {
             try {
                 const response = await fetch(`http://localhost:8000/parole/${trackId}`);
                 const data = await response.json();
-                
+
                 setLyrics(data.lyrics || "Paroles non disponible.");
                 setTitle(data.titre || "Pas de chanson");
             } catch (e) {
@@ -52,7 +52,10 @@ export default function Paroles({ trackId }) {
             <div className={`lyrics-panel ${visible ? "visible" : ""}`}>
                 <h2>{title}</h2>
 
-                <p className="lyrics-content">{lyrics}</p>
+                <div className="lyrics-content">
+
+                    <p className="lyrics-content">{lyrics}</p>
+                </div>
             </div>
 
             {/* excroissance qui tire sur le gros rectangle */}
