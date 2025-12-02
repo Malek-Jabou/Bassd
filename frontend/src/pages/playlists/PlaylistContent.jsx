@@ -45,7 +45,7 @@ export default function PlaylistContent({
     }
 
     return (
-        <main className="playlist-main overflow-y-auto">
+        <main className="playlist-main overflow-y-auto container-fluid">
             <header className="playlist-header">
                 
                 <div className="playlist-cover-wrapper">
@@ -182,7 +182,12 @@ export default function PlaylistContent({
                             }}
                         >
                             <span className="tracks-col-number">{idx + 1}</span>
-                            <span className="tracks-col-title">{track.titre}</span>
+
+                            <div className="tracks-col-title">
+                                <img className="track-image" src={track.chemin_image} alt={track.titre} />
+                                <span className="titre-musique">{track.titre}</span>
+                            </div>
+
                             <span className="tracks-col-artist">
                                 <Link
                                     to={`/artiste/${track.id_artiste}`}

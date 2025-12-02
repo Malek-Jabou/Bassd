@@ -207,8 +207,8 @@
 }
 
 .tracks-header-row {
-    display: flex;
-    gap: 0.5rem;
+    display: grid;
+    grid-template-columns: 20px 1fr minmax(100px, 0.8fr) minmax(100px, 0.8fr) 60px 30px;
     padding: 0.4rem 0.6rem;
     text-transform: uppercase;
     letter-spacing: 0.12em;
@@ -232,15 +232,15 @@
 }
 
 .tracks-row {
-    display: flex;
+    display: grid;
+    grid-template-columns: 20px 1fr minmax(100px, 0.8fr) minmax(100px, 0.8fr) 60px 30px;
     padding: 0.5rem 0.6rem;
     align-items: center;
     font-size: 0.9rem;
-    gap: 0.5rem;
     border-radius: 999px;
     cursor: pointer;
     transition: background 0.12s ease, transform 0.05s;
-    position: relative;
+    min-width: 0;
 }
 
 .tracks-row:hover {
@@ -252,35 +252,44 @@
 }
 
 .tracks-col-number {
-    flex: 0 0 5%;
     text-align: right;
     color: #8b90a0;
     font-size: 0.85rem;
 }
 
 .tracks-col-title {
-    flex: 0 0 35%;
+    display: flex;
+    justify-content: left;
+    align-items: center;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
+    padding-left: 1rem;
+    gap: 1rem;
+}
+
+.track-image {
+    aspect-ratio: 1 / 1;
+    width: 40px;
+    border-radius: 2px;
 }
 
 .tracks-col-artist {
-    flex: 0 0 20%;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
     color: #b2b6c6;
     font-size: 0.85rem;
+    text-align: left;
 }
 
 .tracks-col-album {
-    flex: 0 0 20%;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
     color: #b2b6c6;
     font-size: 0.85rem;
+    text-align: left;
 }
 
 .tracks-col-album-text {
@@ -292,10 +301,10 @@
 }
 
 .tracks-col-duration {
-    flex: 0 0 10%;
     font-size: 0.85rem;
     text-align: right;
     color: #b2b6c6;
+    padding-right: 1rem;
 }
 
 .playlist-empty-state {
