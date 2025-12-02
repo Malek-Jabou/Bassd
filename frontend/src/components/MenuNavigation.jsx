@@ -43,7 +43,7 @@ export default function MenuNavigation() {
 
                 <ul className="menu-items">
                     <li><Link to="/apropos">À propos</Link></li>
-                    <li><Link to="/musiques">Musiques</Link></li>
+                    <li><Link to="/dashboard">Dashboard</Link></li>
                     <li><Link to="/studios">Studios</Link></li>
                     <li><Link to="/installations">Installations</Link></li>
                     <li><Link to="/communaute">Communauté</Link></li>

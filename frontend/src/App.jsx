@@ -52,7 +52,7 @@ function App() {
                 <Route path="/profil" element={<Profil />} />
                 <Route path="/modifier_profil" element={<ModifierProfilWrapper />} />
                 <Route path="/modifier_info_liste/:idListe" element={<ModifierInfoListe />} />
-                <Route path="/playlists" element={<Playlist />} />
+                <Route path="/dashboard" element={<Playlist />} />
                 <Route path="/album/:idAlbum" element={<AlbumPageWrapper />} />
                 <Route path="/ajout_musique_artiste" element={<AjoutMusiqueArtiste />} />
                 <Route path="/artiste/:idArtiste" element={<ArtistePageWrapper />} />

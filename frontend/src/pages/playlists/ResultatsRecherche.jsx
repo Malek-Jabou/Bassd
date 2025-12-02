@@ -1,3 +1,5 @@
+import { Link } from "react-router-dom";
+
 import Dropdown from "../../components/Dropdown";
 import ModalAjoutVersPlaylist from "./ModalAjoutVersPlaylist";
 
@@ -73,7 +75,9 @@ export default function ResultatsRecherche({
 
                                         <div className="conteneur-titre-artiste">
                                             <div className="nom-chanson">{chanson.titre}</div>
-                                            <div className="nom-artiste">{chanson.nom_artiste}</div>
+                                            <div className="nom-artiste">
+                                                <Link to={`/artiste/${chanson.id_artiste}`}>{chanson.nom_artiste}</Link>
+                                            </div>
                                         </div>
 
                                         <span className="duree-chanson">{Math.floor(chanson.duree / 60)}: 
@@ -105,7 +109,9 @@ export default function ResultatsRecherche({
                                         alt="image-artiste"
                                     ></img>
 
-                                    <span className="nom-artiste">{artiste.nom_artiste}</span>
+                                    <div className="nom-artiste">
+                                        <Link to={`/artiste/${artiste.id_artiste}`}>{artiste.nom_artiste}</Link>
+                                    </div>
                                 </div>
 
                             )

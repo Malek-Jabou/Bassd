@@ -77,7 +77,7 @@ export default function ModifierProfil() {
         setMessageErreur(donnees.message);
         
         setTimeout(() => {
-          const url = "/playlists"
+          const url = "/dashboard"
           navigate(url);
         }, 2000);
     }
@@ -120,7 +120,7 @@ export default function ModifierProfil() {
         conteneurMessage.classList.add("text-success");
         setMessageErreur(donnees.message);
         setTimeout(() => {
-          const url = "/playlists"
+          const url = "/dashboard"
           navigate(url);
         }, 2000);
     }

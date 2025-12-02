@@ -43,7 +43,7 @@ export default function Authentifier() {
 
                     if (donnees["ok"]) {
                         setTimeout(() => {
-                            navigate("/playlists");
+                            navigate("/dashboard");
                             navigate(0);
                         }, 1000);
                     }

@@ -17,7 +17,7 @@ def effectuer_recherche(motif: str, request: Request):
         curseur = connexion.cursor()
         curseur.execute("""
             SELECT m.id_musique, u.nom_utilisateur, m.titre,  
-                m.duree, a.chemin_image, a.id_album from musiques m 
+                m.duree, a.chemin_image, a.id_album, m.id_artiste from musiques m 
             JOIN utilisateurs u ON m.id_artiste = u.id_utilisateur 
             JOIN albums_musiques am ON am.id_musique = m.id_musique 
             JOIN albums a on am.id_album = a.id_album 
@@ -31,7 +31,8 @@ def effectuer_recherche(motif: str, request: Request):
                 titre=musique[2],
                 duree=musique[3],
                 chemin_image=musique[4],
-                id_album=musique[5]
+                id_album=musique[5],
+                id_artiste=musique[6]
             )
             for musique in resultats
         ]
