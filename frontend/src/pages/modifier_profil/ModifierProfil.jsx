@@ -8,7 +8,6 @@ export default function ModifierProfil() {
     const queryClient = useQueryClient();
 
     const [toast, setToast] = useState("");
-    const [userId, setUserId] = useState(null);
 
     const [donneesForm, setDonneesForm] = useState({
         nom: "",
@@ -16,6 +15,7 @@ export default function ModifierProfil() {
         mot_de_passe: "",
         bio: "",
         role: "auditeur",
+        theme: "sombre",
     });
 
     const [erreurs, setErreurs] = useState({
@@ -25,7 +25,20 @@ export default function ModifierProfil() {
 
     const [afficherMotDePasse, setAfficherMotDePasse] = useState(false);
 
-    // prend les données en fct de user connecté
+    function appliquerTheme(theme) {
+        const body = document.body;
+
+        const isLight = theme === "clair" || theme === "light";
+
+        if (isLight) {
+            body.classList.add("theme-light");
+            body.classList.remove("theme-dark");
+        } else {
+            body.classList.add("theme-dark");
+            body.classList.remove("theme-light");
+        }
+    }
+
     useEffect(() => {
         fetch("http://localhost:8000/utilisateur_courant/", {
             credentials: "include"
@@ -35,7 +48,7 @@ export default function ModifierProfil() {
                 return res.json();
             })
             .then(data => {
-                setUserId(data.id_utilisateur || null);
+                const theme = data.theme || "sombre";
 
                 setDonneesForm({
                     nom: data.nom_utilisateur || "",
@@ -43,14 +56,16 @@ export default function ModifierProfil() {
                     mot_de_passe: "",
                     bio: data.bio || "",
                     role: data.role || "auditeur",
+                    theme: theme,
                 });
+
+                appliquerTheme(theme);
             })
             .catch(err => {
                 console.error("Récupération Kaput:", err);
             });
     }, []);
 
-    // vérification lors de changements dans le formulaire
     function changement(e) {
         const { name, value } = e.target;
 
@@ -64,9 +79,12 @@ export default function ModifierProfil() {
                 courriel: regexEmail.test(value) ? "" : "Format de courriel invalide"
             }));
         }
+
+        if (name === "theme") {
+            appliquerTheme(value);
+        }
     }
 
-    // on revérifie avant d'envoyer les données que tout les champs sont appropriés
     function validerForm(data) {
         const errors = {};
         let aErreur = false;
@@ -85,7 +103,6 @@ export default function ModifierProfil() {
         return { aErreur, errors };
     }
 
-    // envoie les données vers le backend
     async function envoyerDonnee(donneesForm) {
         try {
             const resultat = await fetch(`http://localhost:8000/modification_profil/`, {
@@ -94,15 +111,21 @@ export default function ModifierProfil() {
                 headers: {
                     "Content-Type": "application/json"
                 },
-                body: JSON.stringify(donneesForm)
+                body: JSON.stringify({
+                    nom: donneesForm.nom,
+                    courriel: donneesForm.courriel,
+                    mot_de_passe: donneesForm.mot_de_passe,
+                    bio: donneesForm.bio,
+                    theme: donneesForm.theme,
+                })
             });
 
             const data = await resultat.json();
 
             if (resultat.ok) {
-                return { ok: true, message: data[0] || "Succès des modifications." };
+                return { ok: true, message: data.message || "Succès des modifications." };
             } else {
-                return { ok: false, message: data[0] || "Erreur lors de la modification." };
+                return { ok: false, message: data.detail || data.message || "Erreur lors de la modification." };
             }
 
         } catch (err) {
@@ -111,7 +134,6 @@ export default function ModifierProfil() {
         }
     }
 
-    // methode parent des vérifications et de l'envoie. S'assure de pas reload la page si un problème survient
     async function soumission(e) {
         e.preventDefault();
 
@@ -126,17 +148,16 @@ export default function ModifierProfil() {
         console.log("Données envoyées:", donneesForm);
 
         if (resultat.ok) {
-            // ✅ IMPORTANT : on invalide le cache du profil pour que le rôle soit mis à jour partout
-            queryClient.invalidateQueries({ queryKey: ["profil_utilisateur"] });
-
             setToast("Modifications complétées avec succès!");
 
+            queryClient.invalidateQueries(["profil_utilisateur"]);
+
             setTimeout(() => setToast(""), 2000);
-            setTimeout(() => navigate("/profil"), 1000);
+            setTimeout(() => navigate("/Profil"), 1000);
+        } else {
+            setErreurs(prev => ({ ...prev, general: resultat.message }));
         }
     }
-
-    /* DÉBUT DE LA PAGE HTML */
 
     return (
         <div>
@@ -173,13 +194,22 @@ export default function ModifierProfil() {
 
                 <label>
                     Rôle
-                    <select
-                        name="role"
+                    <input
+                        type="text"
                         value={donneesForm.role}
+                        disabled
+                    />
+                </label>
+
+                <label>
+                    Thème
+                    <select
+                        name="theme"
+                        value={donneesForm.theme}
                         onChange={changement}
                     >
-                        <option value="auditeur">Auditeur</option>
-                        <option value="artiste">Artiste</option>
+                        <option value="clair">Mode clair</option>
+                        <option value="sombre">Mode sombre</option>
                     </select>
                 </label>
 

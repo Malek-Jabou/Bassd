@@ -1,10 +1,7 @@
 from fastapi import APIRouter, Request, HTTPException
 import bcrypt
 
-router = APIRouter(
-    prefix="/modification_profil"
-)
-
+router = APIRouter(prefix="/modification_profil")
 
 @router.patch("/")
 async def modification_profil(request: Request):
@@ -17,16 +14,15 @@ async def modification_profil(request: Request):
     courriel = data.get("courriel")
     mot_de_passe = data.get("mot_de_passe")
     bio = data.get("bio")
-    role = data.get("role")
+    theme = (data.get("theme") or "").strip().lower()
 
     # Validations simples
     if not nom or not courriel or not mot_de_passe:
         raise HTTPException(status_code=400, detail="Champs manquants")
 
-    if role not in ("auditeur", "artiste"):
-        raise HTTPException(status_code=400, detail="Rôle invalide")
+    if theme and theme not in ("clair", "sombre"):
+        raise HTTPException(status_code=400, detail="Thème invalide")
 
-    # Hash du mot de passe
     mot_de_passe_hache = bcrypt.hashpw(
         mot_de_passe.encode("utf-8"),
         bcrypt.gensalt(12)
@@ -44,14 +40,14 @@ async def modification_profil(request: Request):
         if not cursor.fetchone():
             return {"ok": False, "message": "Utilisateur introuvable."}
 
-        # Mise à jour de l'utilisateur (+ rôle)
+        # Mise à jour des infos de base
         cursor.execute(
             """
             UPDATE utilisateurs
-            SET nom_utilisateur = ?, adresse_courriel = ?, mot_passe = ?, role = ?
+            SET nom_utilisateur = ?, adresse_courriel = ?, mot_passe = ?
             WHERE id_utilisateur = ?
             """,
-            (nom, courriel, mot_de_passe_hache, role, user_id)
+            (nom, courriel, mot_de_passe_hache, user_id)
         )
 
         if bio is not None:
@@ -62,6 +58,16 @@ async def modification_profil(request: Request):
                 WHERE id_utilisateur = ?
                 """,
                 (bio, user_id)
+            )
+
+        if theme:
+            cursor.execute(
+                """
+                UPDATE preferences
+                SET theme_application = ?
+                WHERE id_utilisateur = ?
+                """,
+                (theme, user_id)
             )
 
         connexion.commit()

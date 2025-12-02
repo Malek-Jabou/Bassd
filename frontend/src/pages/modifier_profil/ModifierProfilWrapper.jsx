@@ -10,7 +10,6 @@ export default function ModifierProfilWrapper() {
     const { data, isPending, isError } = useQuery({
         queryKey: ["profil_utilisateur"],
         queryFn: recupererProfilUtilisateur,
-        // i try man
     });
 
     useEffect(() => {
@@ -18,8 +17,9 @@ export default function ModifierProfilWrapper() {
 
         const role = (data.role || "").toLowerCase();
 
-        if (role === "artiste" && data.id_artiste) {
-            navigate(`/artiste/${data.id_artiste}`);
+        if (role === "artiste") {
+            // id_artiste = id_utilisateur
+            navigate(`/artiste/${data.id_utilisateur}`);
         }
     }, [data, navigate]);
 

@@ -17,8 +17,5 @@ export default function BarreRecherche({ setVueActuelle }) {
                 onChange={() => setVueActuelle("search")}
             />
         </div>
-
-        
-
     </>
 }

@@ -13,7 +13,7 @@ async def utilisateur_courant(request: Request):
     cursor = conn.cursor()
 
     try:
-        # Infos de base + profil
+        # Infos de base + profil + préférences (thème)
         cursor.execute("""
             SELECT
                 u.id_utilisateur,
@@ -21,9 +21,11 @@ async def utilisateur_courant(request: Request):
                 u.adresse_courriel,
                 u.role,
                 IFNULL(p.biographie, ''),
-                IFNULL(p.pays, '')
+                IFNULL(p.pays, ''),
+                IFNULL(pr.theme_application, 'sombre')
             FROM utilisateurs u
             LEFT JOIN profils p ON u.id_utilisateur = p.id_utilisateur
+            LEFT JOIN preferences pr ON u.id_utilisateur = pr.id_utilisateur
             WHERE u.id_utilisateur = ?
         """, (user_id,))
         utilisateur = cursor.fetchone()
@@ -38,40 +40,18 @@ async def utilisateur_courant(request: Request):
             role,
             bio,
             pays,
+            theme,
         ) = utilisateur
 
-        result = {
-            "id_utilisateur": id_utilisateur,  
+        return {
+            "id_utilisateur": id_utilisateur,
             "nom_utilisateur": nom_utilisateur,
             "courriel": courriel,
             "role": role,
             "bio": bio,
             "pays": pays,
+            "theme": theme,
         }
-
-        # Si l'utilisateur est artiste, on ajoute ses albums
-        if role == "artiste":
-            cursor.execute("""
-                SELECT id_album, titre, type, date_publication, chemin_image
-                FROM albums
-                WHERE id_artiste = ?
-            """, (user_id,))
-            albums = cursor.fetchall()
-
-            albums_list = [
-                {
-                    "id_album": a[0],
-                    "titre": a[1],
-                    "type": a[2],
-                    "date_publication": a[3],
-                    "chemin_image": a[4],
-                }
-                for a in albums
-            ]
-
-            result["albums"] = albums_list
-
-        return result
 
     except Exception as e:
         print("Erreur utilisateur_courant:", e)

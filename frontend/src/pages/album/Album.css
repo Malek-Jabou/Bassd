@@ -1,43 +1,106 @@
+/* ===========================
+   PAGE ALBUM — LAYOUT GLOBAL
+   =========================== */
+
 .album-page {
-  display: block;          
-  padding-top: 0;      
-  justify-content: flex-start;    
+    min-height: 100vh;
+    padding-top: 80px;
+    padding-bottom: 40px;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    background: transparent;
 }
+
 
 .album-container {
-  width: 70vh;
-  min-height: 30vh;
-  margin: 0 auto; 
+    max-width: 720px;
+    margin: 0 auto;
+    border-radius: 24px;
+    box-shadow: 0 18px 45px rgba(0, 0, 0, 0.45);
+    border: 1px solid rgba(159, 107, 255, 0.35);
+    color: var(--text-color);
 }
+
+.album-container.background-form {
+    background-color: var(--card-bg) !important;
+}
+
 
 .album-cover {
-  width: 220px;
-  height: 220px;
-  object-fit: cover;
-  box-shadow: 0 0 14px rgba(159, 107, 255, 0.4);
-}
-
-.tracks-list .track-item {
-  background: #2A2A2E;
-  color: #C0C0C5;
-  display: flex;
-  justify-content: space-between;
-  transition: 0.2s;
-}
-
-.tracks-list .track-item:hover {
-  background: #3A3A3E;
-  box-shadow: 0 0 10px rgba(159, 107, 255, 0.3);
+    width: 220px;
+    height: 220px;
+    object-fit: cover;
+    border-radius: 18px;
+    box-shadow: 0 0 14px rgba(159, 107, 255, 0.4);
 }
 
 .violet {
-  color: #9F6BFF;
+    color: #9F6BFF;
 }
 
 .gris {
-  color: #C0C0C5;
+    color: var(--muted-text);
 }
 
-.background-form {
-  background: #1A1A1D;
+
+.tracks-list {
+    margin-top: 1rem;
+}
+
+.tracks-list .track-item {
+    background: rgba(255, 255, 255, 0.94);
+    color: #111;
+    display: flex;
+    justify-content: space-between;
+    border-radius: 14px;
+    border: 1px solid rgba(159, 107, 255, 0.25);
+    transition: 0.18s;
+}
+
+.tracks-list .track-item + .track-item {
+    margin-top: 0.4rem;
+}
+
+.tracks-list .track-item:hover {
+    background: #f3ecff;
+    box-shadow: 0 0 10px rgba(159, 107, 255, 0.25);
+}
+
+body.theme-dark .tracks-list .track-item {
+    background: #17171f;
+    color: var(--text-color);
+}
+
+body.theme-dark .tracks-list .track-item:hover {
+    background: #1e1e2a;
+}
+
+
+.track-title {
+    font-weight: 600;
+}
+
+.track-artist {
+    font-size: 0.9rem;
+}
+
+.track-duration {
+    font-size: 0.9rem;
+}
+
+.loading,
+.error {
+    color: var(--text-color);
+    padding: 2rem;
+}
+
+/* ===========================
+   RESPONSIVE
+   =========================== */
+
+@media (max-width: 768px) {
+    .album-container {
+        padding: 2rem 1.5rem !important;
+    }
 }
