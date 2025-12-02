@@ -39,6 +39,7 @@ export default function Joueur_musique({
 
       if (audioRef.current) {
         audioRef.current.src = listeEcoutee[safeIndex].chemin_fichier;
+        audioRef.current.play();
       }
     }
   }, [listeEcoutee, indiceChansonJouee]);
