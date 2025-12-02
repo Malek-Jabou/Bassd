@@ -42,7 +42,7 @@ export default function Joueur_musique({
         audioRef.current.play();
       }
     }
-  }, [listeEcoutee, indiceChansonJouee]);
+  }, [listeEcoutee]);
 
   useEffect(() => {
     if (!audioRef.current) return;
