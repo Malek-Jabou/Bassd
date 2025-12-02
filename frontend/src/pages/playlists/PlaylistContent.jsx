@@ -24,11 +24,15 @@ export default function PlaylistContent({
     setQueue,
     setSelectedTrackId,
     setMusicListIndex,
+    estModalOuvert,
+    setEstModalOuvert,
+    idListe,
+    setIdListe,
+    musiqueAjout,
+    setMusiqueAjout
 }) {
 
-    const [estModalOuvert, setEstModalOuvert] = useState(false);
-    const [idListe, setIdListe] = useState([]);
-    const [musiqueAjout, setMusiqueAjout] = useState(0);
+    
 
 
     if (!selectedPlaylist) {

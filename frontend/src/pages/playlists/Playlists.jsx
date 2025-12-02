@@ -14,6 +14,14 @@ import "./Playlists.css";
 
 export default function Playlist() {
 
+    const [resultatsRecherche, setResultatsRecherche] = useState({});
+
+
+    const [estModalOuvert, setEstModalOuvert] = useState(false);
+    const [idListe, setIdListe] = useState([]);
+    const [musiqueAjout, setMusiqueAjout] = useState(0);
+
+
     const mockMode = false;
 
     const [selectedPlaylistId, setSelectedPlaylistId] = useState(null);
@@ -183,9 +191,25 @@ export default function Playlist() {
                 setQueue={setQueue}
                 setSelectedTrackId={setSelectedTrackId}
                 setMusicListIndex={setMusicListIndex}
+                estModalOuvert={estModalOuvert}
+                setEstModalOuvert={setEstModalOuvert}
+                idListe={idListe}
+                setIdListe={setIdListe}
+                musiqueAjout={musiqueAjout}
+                setMusiqueAjout={setMusiqueAjout}
+
             />,
-        search:
-            <ResultatsRecherche />,
+        search: 
+            <ResultatsRecherche 
+                resultatsRecherche={resultatsRecherche}
+                estModalOuvert={estModalOuvert}
+                setEstModalOuvert={setEstModalOuvert}
+                playlists={playlists} 
+                idListe={idListe}
+                setIdListe={setIdListe}
+                musiqueAjout={musiqueAjout}
+                setMusiqueAjout={setMusiqueAjout}
+            />,
     };
 
     return (
@@ -205,7 +229,7 @@ export default function Playlist() {
                 <div class="dashboard-container sidebar-visible">
                     <div className="dashboard-main-content">
 
-                        <NavigationDashBoard setVueActuelle={setVueActuelle} />
+                    <NavigationDashBoard setVueActuelle={setVueActuelle} setResultatsRecherche={setResultatsRecherche}/>
 
                         {composantesVuePrincipale[vueActuelle]}
                     </div>

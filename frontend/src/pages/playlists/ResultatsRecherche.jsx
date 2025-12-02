@@ -1,12 +1,127 @@
+import Dropdown from "../../components/Dropdown";
+import ModalAjoutVersPlaylist from "./ModalAjoutVersPlaylist";
 
-export default function ResultatsRecherche() {
+import "./ResultatsRecherche.css";
+
+export default function ResultatsRecherche({ 
+    resultatsRecherche,
+    estModalOuvert,
+    setEstModalOuvert, 
+    playlists, 
+    idListe,
+    setIdListe,
+    musiqueAjout,
+    setMusiqueAjout
+}) {
+
+    const gererAjoutMusique = (idMusique) => {
+        setEstModalOuvert(true);
+        setMusiqueAjout(idMusique);
+    }
+
     return <>
+
+        {Object.keys(resultatsRecherche).length === 0 ? 
+            <div className="conteneur-resultats">
+                <span className="resultats-vide">Aucun résultat n'a été trouvé</span>
+            </div>    
     
-        <div>
+        :
 
-            <span>Salut les boys</span>
+            <div className="conteneur-resultats">
 
-        </div>
+                <div className="conteneur-haut-resultats">
 
+
+                    <div className="conteneur-meilleur-resultat">
+                        <span className="header-section">Meilleur résultat</span>
+
+                        {resultatsRecherche["chansons"].length === 0 ?
+                            <div className="meilleur-resultat"></div>
+                        
+                        :
+
+                            <div className="meilleur-resultat">
+                                <img className="image-meilleur-resultat" src={resultatsRecherche["chansons"][0].chemin_image} alt={resultatsRecherche["chansons"][0].titre} />
+                                <div className="titre-meilleur-resultat">{resultatsRecherche["chansons"][0].titre}</div>
+                                <span className="type-resultat">Chanson</span>
+                            </div>
+                    
+                        }
+
+                        
+
+                    </div>
+
+                    <div className="conteneur-resultats-chansons">
+
+                        <span className="header-section">Chansons</span>
+
+
+                        <div className="conteneur-ligne-chansons overflow-y-auto">
+
+                            {resultatsRecherche["chansons"].map((chanson, index) => {
+
+                                const optionsChanson = [
+                                    { titre: "Ajouter à une playlist", onClick: () => {gererAjoutMusique(chanson.id_musique)}, classeIcone: "bi bi-plus-circle" },
+                                ]
+
+
+                                return (
+                                    <div key={index} className="ligne-resultat">
+                                        <img className="image-resultat" src={chanson.chemin_image} alt={chanson.titre} />
+
+                                        <div className="conteneur-titre-artiste">
+                                            <div className="nom-chanson">{chanson.titre}</div>
+                                            <div className="nom-artiste">{chanson.nom_artiste}</div>
+                                        </div>
+
+                                        <span className="duree-chanson">{Math.floor(chanson.duree / 60)}: 
+                                            {Math.floor(chanson.duree % 60).toString().padStart(2, "0")}</span>
+
+
+                                        <Dropdown itemsMenu={optionsChanson} classeIcone={"bi bi-three-dots"}/>
+                                    </div>
+                                )
+                            })}
+                        </div>
+
+                    </div>
+                </div>
+
+                <div className="conteneur-bas-resultats">
+
+                    <span className="header-section">Artistes</span>
+
+                    <div className="conteneur-resultats-artistes overflow-y-auto">
+
+                        {resultatsRecherche["artistes"].map((artiste, index) => {
+                            return (
+
+                                <div key={index} className="artiste">
+                                    <img 
+                                        className="image-artiste" 
+                                        src="/default_profile_picture.jpg" 
+                                        alt="image-artiste"
+                                    ></img>
+
+                                    <span className="nom-artiste">{artiste.nom_artiste}</span>
+                                </div>
+
+                            )
+                        })}
+
+
+                    </div>
+                    
+
+                </div>
+
+            </div>
+        }
+
+
+        {estModalOuvert && <ModalAjoutVersPlaylist setEstModalOuvert={setEstModalOuvert} playlists={playlists}
+                                            idListe={idListe} setIdListe={setIdListe} musiqueAjout={musiqueAjout}/> }
     </>
 }

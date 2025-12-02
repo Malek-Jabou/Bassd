@@ -1,3 +1,4 @@
+from app.services import constructeur_chemin as cc
 
 class Musique:
 
@@ -9,12 +10,13 @@ class Musique:
         self.__duree = duree
         self.__date_publication = date_publication
         self.__paroles = paroles
-        self.__chemin = self.__construire_chemin(chemin_fichier)
+        self.__chemin = cc.construire_chemin(chemin_fichier, cc.URL_FICHIER_MP3, cc.NOM_REP_MP3)
         self.__nom_album = nom_album
         self.__nom_artiste = nom_artiste
         self.__id_artiste = id_artiste
         self.__id_album = id_album
         self.__nom_album = nom_album
+        self.__chemin_image = cc.construire_chemin(chemin_image, cc.URL_FICHIER_PNG, cc.NOM_REP_PNG)
     
     def obtenir_identifiant(self):
         return self.__identifiant
@@ -46,6 +48,9 @@ class Musique:
     def obtenir_nom_album(self):
         return self.__nom_album
     
+    def obtenir_chemin_image(self):
+        return self.__chemin_image
+    
     def convertir_vers_dictionnaire(self):
         return {
             "id_musique": self.obtenir_identifiant(),
@@ -58,13 +63,5 @@ class Musique:
             "nom_artiste": self.obtenir_artiste(),
             "id_album": self.obtenir_id_album(),
             "nom_album": self.obtenir_nom_album(),
+            "chemin_image": self.obtenir_chemin_image(),
         }
-
-    def __construire_chemin(self, chemin):
-        if chemin is None:
-            return ""
-        pos = chemin.find("fichiers_mp3/")
-        if pos != -1:
-            return self.URL_FICHIER_MP3 + chemin[pos + len("fichiers_mp3/"):] 
-        else:
-            return chemin
